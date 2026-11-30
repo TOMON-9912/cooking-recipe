@@ -7,7 +7,7 @@ description: Writes the requirements definition (what to build and why) for one 
 
 設計の前に、何を作るか・なぜ作るかをまとめる。実装しない。設計しない。書くのは `docs/01_requirements/{機能}.md` だけ。
 
-「要件定義の確定」は人間のレビューのあとに成立する。AI は Issue のチェックを付けない。
+レビューは人間がする。文書に草案や確定のステータスは書かない。AI は Issue のチェックを付けない。
 
 このスキルは、要件定義 Issue を作り、そのブランチで要件定義を書く（`docs/05_development/issue-workflow.md`）。次のプロセス（設計）の Issue は作らない。
 
@@ -17,7 +17,7 @@ description: Writes the requirements definition (what to build and why) for one 
 
 1. `git fetch origin` のあと、`develop` にいて、作業ツリーに無関係な変更が無いことを確かめる。違えば止まって聞く
 2. 親 Issue が開いていること（前のプロセスは無い）を確かめる
-3. 親の子 Issue を確かめ（`gh api 'repos/{owner}/{repo}/issues/{親}/sub_issues' --jq '.[] | "\(.number) \(.state) \(.title)"'`）、要件定義 Issue が無ければ作る。タイトルは `docs(requirements): {機能}の要件定義`、本文は骨格のとおり（`gh issue create --parent {親} --title "…" --body-file {ファイル}`）
+3. 要件定義 Issue が無ければ、`.cursor/skills/create-issue/SKILL.md` に従って作る。成果物は `docs/01_requirements/{機能}.md`
 4. `git switch -c docs/{Issue}-requirements-{slug} origin/develop` で作業ブランチを切る。push しない
 
 ## 手順
@@ -32,7 +32,25 @@ description: Writes the requirements definition (what to build and why) for one 
 
 ## 書く章
 
-背景と課題 / なぜ作るか / 利用者と要求 / 要件（`FR-` 機能、`NFR-` 非機能。応える要求を添える）/ スコープ / 前提・決定済み / 受け入れ条件 / 未決・リスク / 設計への申し送り。
+最初から全節を埋めない。要求を整理し、曖昧なところをはっきりさせていく。空の節は残さない。
+
+ファイル先頭の YAML だけをメタデータにし、Obsidian のプロパティにする。本文は通常のマークダウンで書く。ステータスは書かない。
+
+必ず書く: 背景・目的 / 利用者の要求 / 要件（`FR-`。応える要求を添える）/ スコープ・制約 / 受け入れ条件。
+
+必要になったときだけ書く: 非機能要件（`NFR-`）/ 前提・決定済み / 未決・リスク / 関連 Issue・ADR。
+
+設計への申し送りは書かない。このリポジトリは個人開発で、要件定義の目的は何を作るか・なぜ作るかを整理することである。実現方法は設計が要件を読んで決める。要件定義に、設計への依頼事項を残さない。
+
+## 日本語の表現
+
+文章の品質と日本語表現は `.cursor/skills/write-japanese-doc/SKILL.md` に従う。
+
+- **タイトル・見出し**: 口語・話し言葉を避け、名詞句で書く（例: `手順への画像追加を外す` ではなく `レシピ手順の画像追加機能の削除`）
+- **種別の重複排除**: ファイルパスで自明な種別（`（要件定義）` など）を H1 タイトルに重ねて書かない
+- **背景・目的**: 単調な短文のぶつ切りを避け、「現状（As-Is）→ 理由（Why）→ 方針（To-Be）→ 補足（Scope）」の流れで自然に文章を繋ぐ
+- **要求**: 機械的なテンプレート（「〜したい。なぜなら〜」）に縛られず、利用者の意図や困りごとが伝わる自然な文章にする
+- **要件・受け入れ条件**: 単純な否定（「〜できない」など）ではなく、システムの客観的な振る舞いや完了状態を具体的に記述する
 
 ## 混ぜない
 
