@@ -20,7 +20,7 @@ description: Reviews specification and design docs against confirmed requirement
 ## 始める前
 
 1. 対象の設計 Issue（またはブランチ・パス）を確認する。無ければ聞く
-2. 対応する要件定義があること、ステータスが確定していることを確認する。無ければ `/requirements` へ戻し、設計レビューをしない
+2. 対応する要件定義があること、ステータスが確定していることを確認する。無ければ `/requirements` へ戻し、設計レビューをしない。要件定義をスキップした画面の見た目は、`.cursor/skills/write-ui-design/SKILL.md` と `docs/02_design/ui-design` を見る。要件定義が無いことだけでは戻さない
 3. 差分は `git status` / `git diff` で取る。未追跡の設計書も対象に含める
 4. 設計が段階の途中なら、**今の段階のパスだけ**を対象にする（データ系 / バックエンド / フロントエンド）。全ファイルを一度に見ない
 
