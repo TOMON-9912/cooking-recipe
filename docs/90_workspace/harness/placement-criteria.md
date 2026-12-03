@@ -48,7 +48,8 @@
 | 業務ルール | `docs/02_design/domain` |
 | テーブル・RLS | `docs/02_design/database` |
 | 操作の実装メモ | `docs/02_design/application` |
-| 画面 | `docs/02_design/ui` |
+| 画面の説明（既存） | `docs/02_design/ui`。新規の Markdown は足さない（ADR 014） |
+| 画面の大まかな見た目 | `docs/02_design/ui-design` の HTML。見た目だけの変更では ADR を書かない |
 | テスト方針 | `docs/03_test` |
 | 開発手順 | `docs/05_development` |
 | なぜそうしたか | `docs/04_decisions` |

@@ -51,6 +51,7 @@ export default withMermaid(
           { text: "Application", link: "/02_design/application/use-cases" },
           { text: "API", link: "/02_design/api/overview" },
           { text: "UI", link: "/02_design/ui/screen-flow" },
+          { text: "画面の見た目", link: "/02_design/ui-design/README" },
         ],
       },
       { text: "Test", link: "/03_test/strategy" },
