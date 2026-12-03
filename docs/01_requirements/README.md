@@ -69,3 +69,4 @@ GitHub Issue（目的・なぜ・範囲・完了条件）
 | 待ち時間のローディングスピナー | [loading-spinner.md](./loading-spinner.md) | [#53](https://github.com/TOMON-9912/cooking-recipe/issues/53) |
 | レシピ手順の画像追加機能の削除 | [recipe-instruction-image.md](./recipe-instruction-image.md) | [#65](https://github.com/TOMON-9912/cooking-recipe/issues/65) |
 | 家族作成を本人の1件に限る | [family-create-single.md](./family-create-single.md) | [#74](https://github.com/TOMON-9912/cooking-recipe/issues/74) |
+| 開発者だけのドキュメント閲覧 | [developer-docs.md](./developer-docs.md) | [#92](https://github.com/TOMON-9912/cooking-recipe/issues/92) |

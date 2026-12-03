@@ -17,4 +17,4 @@
 | [05_development](./05_development/setup.md) | どう開発するか |
 | [90_workspace](./90_workspace/README.md) | 作業用（harness・learning・QA・reviews・work） |
 
-ローカル閲覧: リポジトリルートで `npm run docs:dev`（VitePress）。`90_workspace` はサイトビルド対象外。
+ローカルでの執筆確認は `npm run docs:dev`（http://localhost:5173/docs/）。アプリの `next dev` では `/docs` を制限しない。公開したサイトでは、開発者のアカウントだけで開く。`90_workspace` はサイトビルド対象外。

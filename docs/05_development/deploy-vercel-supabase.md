@@ -117,6 +117,7 @@ Dashboard → **Project Settings** → **API**
 | `NEXT_PUBLIC_SUPABASE_URL` | o | o | o |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | o | o | o |
 | `NEXT_PUBLIC_SITE_URL` | o | - | - |
+| `DEVELOPER_USER_ID` | o | o | o |
 
 - **Production** … `main` マージ時
 - **Preview** … `develop` や PR ごとのプレビュー URL
@@ -130,6 +131,8 @@ Dashboard → **Project Settings** → **API**
 >
 > Preview はデプロイごとに URL が変わるため未設定にします。未設定時はリクエストのホストから
 > 組み立てられるので、Redirect URLs にプレビュー URL が登録されていれば動作します。
+
+`DEVELOPER_USER_ID` は、ドキュメント（`/docs`）を開いてよいアカウントのユーザー ID です。Supabase の Authentication に出ている UUID を1つだけ入れます。未設定のときは、ログインしていてもドキュメントは開きません。ソースコードには書きません。
 
 テンプレートはリポジトリルートの [`.env.example`](../../.env.example) を参照。
 

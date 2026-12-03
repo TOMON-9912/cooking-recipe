@@ -30,7 +30,8 @@ function serveUiDesignHtml() {
     res: { setHeader: (name: string, value: string) => void },
     next: () => void,
   ) => {
-    const url = (req.url ?? "").split("?")[0];
+    const raw = (req.url ?? "").split("?")[0];
+    const url = raw.startsWith("/docs/") ? raw.slice("/docs".length) : raw;
     if (!url.startsWith(prefix)) return next();
     const rel = decodeURIComponent(url.slice(prefix.length));
     if (rel.includes("..")) return next();
@@ -94,6 +95,8 @@ export default withMermaid(
   title: "食卓手帖 Docs",
   description: "食卓手帖（cooking-recipe）の設計・実装・運用ドキュメント",
   lang: "ja-JP",
+  // アプリの /docs から出す。ローカルの docs:dev も同じパスになる。
+  base: "/docs/",
   lastUpdated: true,
   cleanUrls: true,
   srcExclude: [
