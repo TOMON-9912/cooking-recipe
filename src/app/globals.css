@@ -44,6 +44,28 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+@theme {
+  --animate-float: lp-float 6s ease-in-out infinite;
+  --animate-float-late: lp-float 7s ease-in-out 1.5s infinite;
+  --animate-spin-slow: lp-spin 40s linear infinite;
+
+  @keyframes lp-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes lp-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
 /* 以前の色味: 白・グレー・青アクセント */
 :root {
   --radius: 0.625rem;

@@ -5,7 +5,7 @@ description: Writes only Architecture, database, and ADR for a planned slice who
 
 # 設計を書く
 
-実装しない。テストも書かない。テストは `/implement` がコードと一緒に書く。書くのは次だけ（[ADR 014](../../docs/04_decisions/014-narrow-design-and-test-artifacts.md)）。
+実装しない。テストも書かない。テストは `/implement` がコードと一緒に書く。画面の見た目（HTML）は `.cursor/skills/write-ui-design/SKILL.md`。このスキルでは書かない。書くのは次だけ（[ADR 014](../../docs/04_decisions/014-narrow-design-and-test-artifacts.md)）。
 
 | 書く | 書かない |
 | --- | --- |

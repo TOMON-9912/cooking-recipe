@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Geist, Geist_Mono, Noto_Serif_JP } from "next/font/google";
 import "./globals.css";
 import { createClient } from "@/lib/supabase/server";
+import { AppFrame } from "@/presentation/components/AppFrame";
 import { Header } from "@/presentation/components/Header";
 import { LoadingOverlay } from "@/presentation/components/LoadingOverlay";
 import { APP_NAME, APP_TAGLINE } from "@/constants/app";
@@ -45,11 +46,12 @@ export default async function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${notoSerifJP.variable} antialiased bg-gray-50 min-h-screen flex flex-col`}
       >
-        <Header user={user} />
+        <AppFrame header={<Header user={user} />}>
+          {children}
+        </AppFrame>
         <Suspense fallback={null}>
             <LoadingOverlay />
         </Suspense>
-        <main className="flex-1 pt-16">{children}</main>
         <Toaster />
       </body>
     </html>

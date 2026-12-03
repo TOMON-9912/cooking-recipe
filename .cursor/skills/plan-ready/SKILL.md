@@ -35,11 +35,11 @@ description: Reads a GitHub Issue, determines change types, and lists required d
 
 新機能や、利用者に見える振る舞いの変更では、設計の前に要件定義が要る。理由を書く。
 
-要件定義が不要なとき（挙動不変の整理、文言だけの修正など）は、理由を書く。Issue 上は人間が「要件定義の確定」をチェックする。
+要件定義が不要なとき（挙動不変の整理、文言だけの修正、利用者のできることが変わらない見た目、人間がこのスライスは要件定義不要と言ったとき）は、理由を書く。画面の見た目は `/ui-design`（`.cursor/skills/write-ui-design/SKILL.md`）。見た目だけの変更では ADR を要求しない。
 
 ## 変更種別と docs
 
-新規スライスで要求する設計は Architecture、database、ADR だけ（ADR 014）。domain / application / api / ui と、操作ごとのテスト設計 Markdown は要求しない。既存ファイルは参照してよい。
+新規スライスで要求する設計は Architecture、database、ADR だけ（ADR 014）。画面の見た目を決めるスライスは、それに加えて `docs/02_design/ui-design` の HTML を要求する。domain / application / api / ui の Markdown と、操作ごとのテスト設計 Markdown は要求しない。既存ファイルは参照してよい。
 
 | 種別 | 見る正本 |
 | --- | --- |
@@ -47,6 +47,7 @@ description: Reads a GitHub Issue, determines change types, and lists required d
 | Architecture | `docs/02_design/architecture` |
 | Database | `docs/02_design/database` |
 | ADR | `docs/04_decisions` |
+| 画面の見た目 | `docs/02_design/ui-design` の HTML。見た目を変えるときだけ |
 | Test | Vitest（モック）、Vitest（実 DB）、e2e。手順は `docs/03_test/strategy.md` |
 
 「お気に入りを足す」だけでは種別は決まらない。永続化が要るか、既存概念か、画面だけかを見てから書く。
@@ -80,6 +81,9 @@ description: Reads a GitHub Issue, determines change types, and lists required d
 ### docs/02_design/database
 理由: …
 現状: あり（path） / 不足
+### docs/02_design/ui-design
+見た目を変えるときだけ。理由: …
+現状: あり（path） / 不足 / 不要
 
 ## Specification
 現状: あり（path） / 不足
@@ -100,8 +104,9 @@ description: Reads a GitHub Issue, determines change types, and lists required d
 
 ## 次
 要件定義が不足 → /requirements
-要件は確定済みで設計が不足 → /design
-設計 Issue が閉じている、または設計を作らないと決まっていて要件定義 Issue が閉じている → /implement。テストは /implement がコードと一緒に書く。実装開始のチェックリストは付けない
+要件は確定済み、または要件定義をスキップすると決まっていて、Architecture / database / ADR が不足 → /design
+画面の見た目が不足 → /ui-design
+設計 Issue（画面の見た目だけのスライスでは UI デザイン Issue）が閉じている、または設計を作らないと決まっていて要件定義 Issue が閉じている → /implement。テストは /implement がコードと一緒に書く。実装開始のチェックリストは付けない
 ```
 
 Issue の完了チェックは人間が付ける。AI は `gh` でチェックを更新しない。Issue も閉じない。

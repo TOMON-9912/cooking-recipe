@@ -18,11 +18,11 @@ export default function LpPreviewIndexPage() {
           LP デザイン案
         </h1>
         <p className="mt-3 leading-relaxed text-gray-600">
-          マテリアル案の採用が決まり、その内容は本番 LP（
+          採用した画面は本番 LP（
           <Link href="/" className="underline hover:text-gray-900">
             トップページ
           </Link>
-          ）へ反映済みです。以下は不採用となった案で、比較用に残しています。
+          ）です。以下は、それより前の比較用です。
         </p>
 
         <div className="mt-10 space-y-4">
