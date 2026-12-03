@@ -14,20 +14,26 @@ type GuestLoginButtonProps = {
     helperClassName?: string;
     /** form 要素に適用する Tailwind クラス */
     formClassName?: string;
+    /** 人のアイコンを表示するか */
+    showIcon?: boolean;
 };
 
 const defaultButtonClassName =
     "flex w-full items-center justify-center gap-2 rounded-lg border border-emerald-200 bg-white px-4 py-2 text-emerald-700 transition-colors hover:bg-emerald-50 disabled:opacity-50";
 
 /**
- * ゲスト（匿名）ログイン用ボタン
+ * ゲスト（匿名）ログイン用ボタン。
+ *
  * @param props 表示スタイルのカスタマイズ
+ * @param props.showIcon 人のアイコンを出すか
+ * @returns ゲストログインのフォーム
  */
 export function GuestLoginButton({
     buttonClassName = defaultButtonClassName,
     showHelperText = false,
     helperClassName = "mt-2 text-center text-xs text-gray-500",
     formClassName,
+    showIcon = true,
 }: GuestLoginButtonProps) {
     const [state, formAction, isPending] = useActionState<GuestLoginResult | null, FormData>(
         guestLoginAction,
@@ -46,7 +52,7 @@ export function GuestLoginButton({
                 disabled={isPending}
                 className={buttonClassName}
             >
-                <UserRound className="h-4 w-4" />
+                {showIcon && <UserRound className="h-4 w-4" />}
                 {isPending ? 'ゲストログイン中...' : 'ゲストで試す'}
             </button>
             {showHelperText && (
