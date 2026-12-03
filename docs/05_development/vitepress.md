@@ -6,9 +6,15 @@
 
 | コマンド | 用途 |
 | --- | --- |
-| `npm run docs:dev` | 開発サーバー（通常 http://localhost:5173） |
+| `npm run docs:dev` | 開発サーバー（通常 http://localhost:5173/docs/） |
 | `npm run docs:build` | 静的サイトを `docs/.vitepress/dist` に出力 |
-| `npm run docs:preview` | ビルド結果のプレビュー |
+| `npm run docs:preview` | ビルド結果のプレビュー（http://localhost:4173/docs/） |
+
+## 公開
+
+アプリと同じオリジンの `/docs` で、ビルドしたサイトを出します。公開した環境で読めるのは、環境変数 `DEVELOPER_USER_ID` に入れたアカウントだけです。未設定の公開環境では誰にも出しません。値はソースコードに書きません。手元の `next dev` では、この制限はしません。
+
+`npm run build` は、Next.js のビルドの前に `docs:build` を実行します。ローカルの `next dev` で `/docs` を見るときも、先に `npm run docs:build` が必要です。`90_workspace` はビルドに含まれません。
 
 ## ディレクトリ構成
 

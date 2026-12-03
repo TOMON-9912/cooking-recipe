@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run docs:build && next build",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest",
