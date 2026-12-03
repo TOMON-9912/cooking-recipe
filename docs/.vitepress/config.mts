@@ -1,5 +1,87 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitepress";
 import { withMermaid } from "vitepress-plugin-mermaid";
+
+const uiDesignDir = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "..",
+  "02_design",
+  "ui-design",
+);
+
+/**
+ * docs 配下の確認用 HTML は Markdown ルートにならない。
+ * 開発サーバーとビルド成果物の両方で、同じパスから返す。
+ */
+function serveUiDesignHtml() {
+  const prefix = "/02_design/ui-design/";
+  const types: Record<string, string> = {
+    ".html": "text/html; charset=utf-8",
+    ".webp": "image/webp",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".png": "image/png",
+  };
+
+  const serve = (
+    req: { url?: string },
+    res: { setHeader: (name: string, value: string) => void },
+    next: () => void,
+  ) => {
+    const url = (req.url ?? "").split("?")[0];
+    if (!url.startsWith(prefix)) return next();
+    const rel = decodeURIComponent(url.slice(prefix.length));
+    if (rel.includes("..")) return next();
+    const file = path.resolve(uiDesignDir, rel);
+    if (!file.startsWith(`${uiDesignDir}${path.sep}`)) return next();
+    if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) return next();
+    const ext = path.extname(file).toLowerCase();
+    if (!types[ext]) return next();
+    res.setHeader("Content-Type", types[ext]);
+    fs.createReadStream(file).pipe(res as unknown as NodeJS.WritableStream);
+  };
+
+  const walk = (
+    emit: (name: string, source: Buffer) => void,
+    dir: string,
+    base: string,
+  ) => {
+    for (const name of fs.readdirSync(dir)) {
+      const full = path.join(dir, name);
+      const rel = base ? `${base}/${name}` : name;
+      if (fs.statSync(full).isDirectory()) {
+        walk(emit, full, rel);
+        continue;
+      }
+      const ext = path.extname(name).toLowerCase();
+      if (!types[ext]) continue;
+      emit(`02_design/ui-design/${rel}`, fs.readFileSync(full));
+    }
+  };
+
+  return {
+    name: "serve-ui-design-html",
+    configureServer(server: { middlewares: { use: (fn: typeof serve) => void } }) {
+      server.middlewares.use(serve);
+    },
+    configurePreviewServer(server: { middlewares: { use: (fn: typeof serve) => void } }) {
+      server.middlewares.use(serve);
+    },
+    generateBundle(this: {
+      emitFile: (file: { type: "asset"; fileName: string; source: Buffer }) => void;
+    }) {
+      walk(
+        (fileName, source) => {
+          this.emitFile({ type: "asset", fileName, source });
+        },
+        uiDesignDir,
+        "",
+      );
+    },
+  };
+}
 
 const repo = "https://github.com/TOMON-9912/cooking-recipe";
 
@@ -31,6 +113,7 @@ export default withMermaid(
   },
   mermaid: {},
   vite: {
+    plugins: [serveUiDesignHtml()],
     optimizeDeps: {
       include: ["mermaid"],
     },
@@ -51,6 +134,7 @@ export default withMermaid(
           { text: "Application", link: "/02_design/application/use-cases" },
           { text: "API", link: "/02_design/api/overview" },
           { text: "UI", link: "/02_design/ui/screen-flow" },
+          { text: "画面の見た目", link: "/02_design/ui-design/README" },
         ],
       },
       { text: "Test", link: "/03_test/strategy" },
@@ -152,6 +236,12 @@ export default withMermaid(
             { text: "Overview", link: "/02_design/api/overview" },
             { text: "Recipes", link: "/02_design/api/recipes" },
           ],
+        },
+      ],
+      "/02_design/ui-design/": [
+        {
+          text: "画面の見た目",
+          items: [{ text: "一覧（案Fを採用）", link: "/02_design/ui-design/README" }],
         },
       ],
       "/02_design/ui/": [

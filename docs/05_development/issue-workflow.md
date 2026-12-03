@@ -34,6 +34,7 @@ Issue は、**そのプロセスを始めるとき**に、そのプロセスの 
 | --- | --- | --- | --- | --- |
 | 1 | `/requirements` | 要件定義 Issue | `docs/{Issue}-requirements-{slug}` | `docs/01_requirements`、必要な ADR |
 | 2 | `/design` | 設計 Issue | `docs/{Issue}-design-{slug}` | Architecture、database、必要な ADR（[ADR 014](../04_decisions/014-narrow-design-and-test-artifacts.md)） |
+| 2b | `/ui-design` | 画面の見た目 Issue | `docs/{Issue}-ui-design-{slug}` | `docs/02_design/ui-design` の HTML。ADR は書かない |
 | 3 | `/implement` | 実装 Issue（1 操作 1 つ） | `{種別}/{Issue}-{slug}`（`feature/` `fix/` など） | コードと、その操作に必要な Vitest（モック）、Vitest（実 DB）、e2e |
 
 `{Issue}` は、そのプロセスの子 Issue の番号。`{slug}` は親の機能を表す英語の短い名前。
@@ -51,7 +52,7 @@ Issue は、**そのプロセスを始めるとき**に、そのプロセスの 
 - AI は子 Issue を閉じない。チェックも付けない（人間だけ）
 - 親 Issue は、子がすべて閉じたら人間が閉じる
 - 実装 Issue は、操作ごとに分ける（分け方は、要件定義の「進め方」と設計の操作の一覧に従う。決まっていなければ、案を示して聞く）
-- 要件定義が不要な変更（挙動不変の整理など）は、`/plan` の判定に従い、必要なプロセスだけを回す
+- 要件定義が不要な変更（挙動不変の整理、利用者のできることが変わらない見た目、人間が要件定義不要と言ったスライス）は、`/plan` の判定に従い、必要なプロセスだけを回す。画面の見た目は `/ui-design`
 - 親 Issue は、`/plan` が下書きを出し、ユーザーが OK したあとに作る。親があれば作らない
 
 ### タイトル

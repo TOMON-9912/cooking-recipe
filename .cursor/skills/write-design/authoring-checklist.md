@@ -2,7 +2,7 @@
 
 `write-design` が終わりに読む。プロダクト固有の正解は `docs/01_requirements`〜`docs/04_decisions`。レビュー用の観点は `.cursor/skills/review-design/checklist.md`。
 
-新規に書くのは Architecture、database、ADR だけ（ADR 014）。domain / application / api / ui は足さない。
+新規に書くのは Architecture、database、ADR だけ（ADR 014）。domain / application / api / ui は足さない。画面の見た目は `.cursor/skills/write-ui-design/SKILL.md` で、この点検の対象外。
 
 ## 共通
 

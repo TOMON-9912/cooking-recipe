@@ -33,7 +33,7 @@ Conventional Commits の種別で始める。種別の後ろは名詞句にす�
 | --- | --- |
 | 親 | 目的 / なぜ作るか / 含めること / 含めないこと / 完了条件 |
 | 要件定義 | `docs/05_development/issue-workflow.md` の「要件定義 Issue」。成果物のパスは `/requirements` が決める |
-| 設計 | 同「設計 Issue」。成果物のパスは `/design` が決める |
+| 設計 | 同「設計 Issue」。成果物のパスは `/design` が決める。画面の見た目は `.cursor/skills/write-ui-design/SKILL.md` の骨格 |
 | 実装 | 同「実装 Issue」。完了条件と実装計画の中身は `/implement` が決める。実装開始のチェックリストは書かない |
 
 ## 手順

@@ -17,6 +17,15 @@ alwaysApply: true
 - **情報は重要度順に並べる**（上 → 下、左 → 右。関連は近く、無関係は離す）
 - **CTA の優先順位を視覚で示す**（Primary は 1 つ、Secondary は補助として弱める）
 
+## 見た目の作り方
+
+見た目は **Tailwind のクラス**と **shadcn/ui**（`src/components/ui/`）だけで組む。画面用の CSS は書かない。
+
+- `<style>`、CSS Modules、コンポーネント専用のクラス定義で、色・余白・角丸を書かない
+- 色、余白、角丸、影は Tailwind のクラスで書く。色の値や px を独自に定義しない
+- shadcn/ui にある部品は、そのコンポーネントを使う。調整は `className` の Tailwind だけにし、部品の中の CSS は書き替えない
+- `src/app/globals.css` はテーマトークン用である。画面のレイアウトは足さない
+
 ## コンポーネント使用ルール
 
 - **カード**は「情報のグルーピング」が必要なときだけ使う（カードを並べるだけの画面にしない）
@@ -45,7 +54,7 @@ alwaysApply: true
 
 ## トーン & マナー
 
-- **文言**は親しみやすい口語寄りでよい（堅すぎる説明・機械翻訳調は避ける）
+- **画面の文言**は `.cursor/skills/write-japanese-ui-copy/SKILL.md` と `.cursor/skills/write-japanese-punctuation/SKILL.md` に従う
 - **空状態（Empty State）**には必ず **説明文 + 次の行動（CTA またはリンク）** を置く
 - **過度な装飾**は避ける（強い全面グラデーション、多用の `backdrop-blur`、装飾だらけのヒーロー）
 - **写真・イラスト・アイコン**は「生活感・食・家族」に寄せる。新規では **実写真または `lucide-react`** を優先し、既存画面のプレースホルダーと揃える
@@ -133,5 +142,6 @@ import { Plus, Search, Clock, Users } from "lucide-react";
 - 画面ごとに異なる配色を使わない
 - **同じ画面に複数の Primary ボタンを並べない**
 - shadcn/ui コンポーネントのスタイルを大きく変更しない
-- インラインスタイルを多用しない（Tailwind で表現）
+- インラインスタイルを多用しない（Tailwind のクラスで表現）
+- **画面用の独自 CSS を書かない**（Tailwind と shadcn/ui だけ）
 - **意味のないカードの列だけ**で画面を終えない（情報設計・主目的・導線を必ず設計する）

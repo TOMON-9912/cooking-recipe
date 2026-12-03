@@ -10,7 +10,8 @@
 | [02_design/database](./02_design/database/er-diagram.md) | どういう DB 構造か |
 | [02_design/application](./02_design/application/use-cases.md) | どういう処理構造か |
 | [02_design/api](./02_design/api/overview.md) | API をどう設計したか |
-| [02_design/ui](./02_design/ui/screen-flow.md) | どういう画面か |
+| [02_design/ui](./02_design/ui/screen-flow.md) | どういう画面か（既存の説明） |
+| [02_design/ui-design](./02_design/ui-design/README.md) | 画面の大まかな見た目（HTML） |
 | [03_test](./03_test/strategy.md) | どうテストするか。操作ごとのテスト設計は [03_test/design](./03_test/design/README.md) |
 | [04_decisions](./04_decisions/001-architecture.md) | **なぜその設計にしたか**（ADR） |
 | [05_development](./05_development/setup.md) | どう開発するか |
