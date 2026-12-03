@@ -54,7 +54,7 @@ alwaysApply: true
 
 ## トーン & マナー
 
-- **文言**は親しみやすい口語寄りでよい（堅すぎる説明・機械翻訳調は避ける）
+- **画面の文言**は `.cursor/skills/write-japanese-ui-copy/SKILL.md` と `.cursor/skills/write-japanese-punctuation/SKILL.md` に従う
 - **空状態（Empty State）**には必ず **説明文 + 次の行動（CTA またはリンク）** を置く
 - **過度な装飾**は避ける（強い全面グラデーション、多用の `backdrop-blur`、装飾だらけのヒーロー）
 - **写真・イラスト・アイコン**は「生活感・食・家族」に寄せる。新規では **実写真または `lucide-react`** を優先し、既存画面のプレースホルダーと揃える

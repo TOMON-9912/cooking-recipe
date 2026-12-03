@@ -50,12 +50,12 @@ description: Writes a rough per-screen UI mock as one HTML file with embedded CS
 - `<style>` や、色の値・px による独自 CSS は書かない
 - ファイルを単体で開いて見るときだけ、Tailwind を読む script を `head` に置いてよい。クラス以外のスタイルは足さない
 - shadcn/ui にある部品（ボタン、入力、バッジなど）は、`src/components/ui/` のそのコンポーネントと同じ役割のクラスにする。実装時はコンポーネントを使う
-- HTML コメントは、ローカルで開く `file://` の URL だけにする。案名や説明のコメントは書かない
+- HTML に `file://` やホームディレクトリを含む絶対パスを書かない。コメントは置かない
 - `<title>` に案名（案A など）を入れない
 - `lang="ja"`、charset、viewport を付ける
 - 見出しは 1 画面に `h1` が 1 つ。主ボタンの見た目は 1 つ。補助は枠線か文字とする
-- 文言は、実装済みの機能と、確定した要件にあることだけ。機能を足したくなったら止まって聞く
-- ディレクトリの一覧 `docs/02_design/ui-design/README.md` に、画面名とファイルへの 1 行を足す
+- 画面に出す日本語は `.cursor/skills/write-japanese-ui-copy/SKILL.md` と `.cursor/skills/write-japanese-punctuation/SKILL.md` に従う。実装済みの機能と、確定した要件にあることだけを書く。機能を足したくなったら止まって聞く
+- 確認用の入り口 `docs/02_design/ui-design/index.html` と、VitePress の一覧 `docs/02_design/ui-design/README.md` に、画面名とファイルへの 1 行を足す。画面の中には案の名前を書かない
 
 ## 完了
 

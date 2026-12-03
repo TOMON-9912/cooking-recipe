@@ -25,7 +25,7 @@ description: Guidelines for writing clear, natural, and professional Japanese te
 - ❌ 悪い例: `# レシピ手順の画像追加機能の削除（要件定義）`
 - ⭕ 良い例: `# レシピ手順の画像追加機能の削除`
 
-Issue のタイトルは `.cursor/skills/create-issue/SKILL.md`。この Skill は文書の見出しと本文に使う。
+Issue のタイトルは `.cursor/skills/create-issue/SKILL.md`。この Skill は文書の見出しと本文に使う。画面に出す文言は `.cursor/skills/write-japanese-ui-copy/SKILL.md` と `.cursor/skills/write-japanese-punctuation/SKILL.md`。
 
 ---
 
