@@ -1,39 +1,15 @@
-import { RecipeDetailView } from "@/presentation/components/recipe/RecipeDetailView";
-import { getRecipeById } from "@/infrastructure/repositories/recipe/recipe-read-repository-impl";
-import { getRecipeDetailUsecase } from "@/usecase/recipe/get-recipe-detail-usecase";
-import { getSignedImageUrl } from "@/lib/get-signed-image-url";
-import { createAuthedClient } from "@/lib/supabase/server";
-import { notFound } from "next/navigation";
+import { RecipeDetailScreen } from "@/features/recipe/recipe-detail-screen";
 
 type Props = {
   params: Promise<{ id: string }>;
 };
 
-export default async function RecipeDetailPage({ params }: Props) {
-  const { id } = await params;
-
-  let recipe: Awaited<ReturnType<typeof getRecipeDetailUsecase>>;
-  try {
-    recipe = await getRecipeDetailUsecase(id, { getRecipeById });
-  } catch {
-    notFound();
-  }
-
-  const { user } = await createAuthedClient();
-
-  const thumbnailUrl = recipe.thumbnailPath
-    ? await getSignedImageUrl(recipe.thumbnailPath)
-    : undefined;
-
-  return (
-    <div className="min-h-[calc(100vh-4rem)] bg-gray-50">
-      <div className="w-full max-w-3xl mx-auto px-4 py-6">
-        <RecipeDetailView
-          recipe={recipe}
-          thumbnailUrl={thumbnailUrl}
-          canEdit={recipe.authorId === user.id}
-        />
-      </div>
-    </div>
-  );
+/**
+ * レシピ詳細。
+ *
+ * @param props レシピ ID
+ * @returns 詳細画面
+ */
+export default function RecipeDetailPage({ params }: Props) {
+  return <RecipeDetailScreen params={params} />;
 }

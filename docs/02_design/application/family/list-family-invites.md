@@ -32,11 +32,11 @@ family/page.tsx（オーナーのみ一覧を出す）
 
 | 層 | パス | 役割 |
 | --- | --- | --- |
-| domain | `src/domain/repositories/family/family-invite-repository.ts` | オーナー一覧の契約 |
-| infrastructure | `src/infrastructure/repositories/family/family-invite-repository-impl.ts` | SELECT と snake_case 変換 |
-| usecase | `src/usecase/family/list-family-invites-usecase.ts` | オーナー確認、未使用・期限内に絞る |
+| domain | `src/domain/family/family-invite-repository.ts` | オーナー一覧の契約 |
+| infrastructure | `src/infrastructure/family/family-invite-repository-impl.ts` | SELECT と snake_case 変換 |
+| usecase | `src/application/family/list-family-invites-usecase.ts` | オーナー確認、未使用・期限内に絞る |
 | app | `src/app/family/page.tsx` | 一覧の表示。deps 組み立て |
-| presentation | `src/presentation/components/family/` | 招待一覧（取り消しは別操作） |
+| presentation | `src/features/family/components/` | 招待一覧（取り消しは別操作） |
 
 ### 決めたこと
 

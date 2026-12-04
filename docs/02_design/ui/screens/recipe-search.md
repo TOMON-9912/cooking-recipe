@@ -29,12 +29,12 @@
 
 | #   | ファイルパス                                                                                        | 役割                                                                                                               |
 | --- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| 1   | `src/domain/models/recipe/recipe-search-query.ts`（名前は任意だが用途が分かるもの）                 | 検索条件の値オブジェクト型（キーワード・カテゴリ slug 等）                                                         |
-| 2   | `src/usecase/recipe/search-recipe-summaries-usecase.ts`                                             | 検索結果の `RecipeSummary[]` を取得し、既存と同様にお気に入り ID とマージして `RecipeSummaryWithFavorite[]` を返す |
-| 3   | `src/infrastructure/repositories/recipe/recipe-read-repository-impl.ts`                             | Supabase で `recipe_summaries` に対し条件付き SELECT（キーワード `ilike`、カテゴリ条件など）                       |
+| 1   | `src/domain/recipe/recipe-search-query.ts`（名前は任意だが用途が分かるもの）                 | 検索条件の値オブジェクト型（キーワード・カテゴリ slug 等）                                                         |
+| 2   | `src/application/recipe/search-recipe-summaries-usecase.ts`                                             | 検索結果の `RecipeSummary[]` を取得し、既存と同様にお気に入り ID とマージして `RecipeSummaryWithFavorite[]` を返す |
+| 3   | `src/infrastructure/recipe/recipe-read-repository-impl.ts`                             | Supabase で `recipe_summaries` に対し条件付き SELECT（キーワード `ilike`、カテゴリ条件など）                       |
 | 4   | `src/app/recipe/search/page.tsx`                                                                    | `searchParams` を読み、usecase を呼び、サムネ用プレサイン URL 付与後に一覧を描画                                   |
-| 5   | `src/presentation/components/recipe/RecipeSearchPage.tsx`（または `RecipeSearchForm` + レイアウト） | 検索フォーム・結果グリッド・空状態                                                                                 |
-| 6   | `src/presentation/components/recipe/TopHero.tsx`                                                    | 「レシピ検索」カードを `/recipe/search` への `Link` にし、可能なら `badge` を外す or 文言更新                      |
+| 5   | `src/features/recipe/components/RecipeSearchPage.tsx`（または `RecipeSearchForm` + レイアウト） | 検索フォーム・結果グリッド・空状態                                                                                 |
+| 6   | `src/features/recipe/components/TopHero.tsx`                                                    | 「レシピ検索」カードを `/recipe/search` への `Link` にし、可能なら `badge` を外す or 文言更新                      |
 
 **再利用**
 
@@ -119,10 +119,10 @@
 
 | 参考内容                             | ファイル                                                                                        |
 | ------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| 一覧 + お気に入りの usecase パターン | `src/usecase/recipe/get-recipe-summaries-usecase.ts`                                            |
-| `recipe_summaries` のマッピング      | `src/infrastructure/repositories/recipe/recipe-read-repository-impl.ts` の `getRecipeSummaries` |
+| 一覧 + お気に入りの usecase パターン | `src/application/recipe/get-recipe-summaries-usecase.ts`                                            |
+| `recipe_summaries` のマッピング      | `src/infrastructure/recipe/recipe-read-repository-impl.ts` の `getRecipeSummaries` |
 | プレサイン付き一覧ページ             | `src/app/top/page.tsx`                                                                          |
-| カード・フィルタ UI の雰囲気         | `src/presentation/components/recipe/RecipeListPage.tsx` / `RecipeCard.tsx`                      |
+| カード・フィルタ UI の雰囲気         | `src/features/recipe/components/RecipeListPage.tsx` / `RecipeCard.tsx`                      |
 | ビューに含まれる列・含まれない列     | `docs/02_design/database/tables/recipe_summaries.md`                                                          |
 
 ---

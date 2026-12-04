@@ -34,12 +34,12 @@ family/page.tsx（オーナーのみフォームを出す）
 
 | 層 | パス | 役割 |
 | --- | --- | --- |
-| domain | `src/domain/models/family/family-invite.ts` | 招待の型 |
-| domain | `src/domain/repositories/family/family-invite-repository.ts` | 発行の契約 |
-| infrastructure | `src/infrastructure/repositories/family/family-invite-repository-impl.ts` | `create_family_invite` の呼び出し |
-| usecase | `src/usecase/family/create-family-invite-usecase.ts` | 発行の実行とエラーの意味づけ |
+| domain | `src/domain/family/family-invite.ts` | 招待の型 |
+| domain | `src/domain/family/family-invite-repository.ts` | 発行の契約 |
+| infrastructure | `src/infrastructure/family/family-invite-repository-impl.ts` | `create_family_invite` の呼び出し |
+| usecase | `src/application/family/create-family-invite-usecase.ts` | 発行の実行とエラーの意味づけ |
 | app | `src/app/family/create-family-invite.action.ts` | `createFamilyInviteAction`。deps 組み立て |
-| presentation | `src/presentation/components/family/` | 宛先入力と、案内 URL のコピー |
+| presentation | `src/features/family/components/` | 宛先入力と、案内 URL のコピー |
 
 ### 決めたこと
 

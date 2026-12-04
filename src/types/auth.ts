@@ -1,4 +1,4 @@
-import { User } from "@/domain/repositories/auth-repository";
+import { User } from "@/domain/auth/auth-repository";
 
 export type AuthResult =
     | { success: true; user: User }

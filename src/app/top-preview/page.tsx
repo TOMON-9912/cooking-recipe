@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { TOP_PREVIEW_VARIANTS } from "@/presentation/components/recipe/previews/top-preview-variants";
+import { TOP_PREVIEW_VARIANTS } from "@/features/recipe/components/previews/top-preview-variants";
 
 /**
  * TOP 画面ヒーローのコピー案の一覧ページ。各案の検証ルートへの入口。

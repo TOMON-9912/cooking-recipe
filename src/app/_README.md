@@ -71,7 +71,7 @@ app 層は**外側の層**なので、内側の usecase や domain、および�
 
 ### 依存してよいもの
 
-- **`src/usecase/`** … ユースケースを呼び出します。リポジトリの実装は app 層で組み立てて usecase に deps として渡します
+- **`src/application/`** … ユースケースを呼び出します。リポジトリの実装は app 層で組み立てて usecase に deps として渡します
 - **`src/infrastructure/`** … リポジトリの**実装**を import し、usecase に渡すために使います。また、エラーメッセージの整形（例: `getAuthErrorMessage`）など、インフラ寄りのユーティリティを利用してよいです
 - **`src/domain/`** … 型（`RecipeInput`、`CreateRecipeInput` など）を参照してよいです。Action の入出力を domain の型で揃えます
 - **`src/lib/`** … Supabase のサーバー用クライアント（`createAuthedClient`）など、フレームワーク・外部サービスのラッパー
@@ -95,11 +95,11 @@ app 層は**外側の層**なので、内側の usecase や domain、および�
 // recipe/new/action.ts
 "use server";
 
-import type { CreateRecipeInput, CreateRecipeResult, RecipeInput } from "@/domain/repositories/recipe/recipe-repository";
-import { createRecipe } from "@/infrastructure/repositories/recipe/recipe-repository-impl";
-import { saveIngredients } from "@/infrastructure/repositories/recipe/ingredient-repository-impl";
-import { saveInstructions } from "@/infrastructure/repositories/recipe/instruction-repository-impl";
-import { createRecipeUsecase } from "@/usecase/recipe/create-recipe-usecase";
+import type { CreateRecipeInput, CreateRecipeResult, RecipeInput } from "@/domain/recipe/recipe-repository";
+import { createRecipe } from "@/infrastructure/recipe/recipe-repository-impl";
+import { saveIngredients } from "@/infrastructure/recipe/ingredient-repository-impl";
+import { saveInstructions } from "@/infrastructure/recipe/instruction-repository-impl";
+import { createRecipeUsecase } from "@/application/recipe/create-recipe-usecase";
 import { createAuthedClient } from "@/lib/supabase/server";
 
 export async function createRecipeAction(
@@ -140,7 +140,7 @@ export async function createRecipeAction(
 
 ```tsx
 // recipe/new/page.tsx
-import { RecipeForm } from "@/presentation/components/recipe/RecipeForm";
+import { RecipeForm } from "@/features/recipe/components/RecipeForm";
 
 export default function Page() {
   return (
@@ -184,4 +184,4 @@ export async function createRecipeAction(input: CreateRecipeInput) {
 ## 参照
 
 - クリーンアーキテクチャとディレクトリの対応: `docs/02_design/architecture/data-flow.md`
-- ユースケース層のルール: `src/usecase/_README.md`
+- ユースケース層のルール: `src/application/_README.md`

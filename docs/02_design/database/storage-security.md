@@ -47,9 +47,9 @@ DB に保存するもの: {userId}/{uuid}.{ext}   ← パス
 
 | 役割 | ファイル |
 |------|-----------|
-| 保存契約 | `src/domain/repositories/recipe/recipe-thumbnail-storage.ts` |
-| Storage 実装 | `src/infrastructure/storage/recipe-thumbnail-storage-impl.ts` |
+| 保存契約 | `src/domain/recipe/recipe-thumbnail-storage.ts` |
+| Storage 実装 | `src/infrastructure/recipe/recipe-thumbnail-storage-impl.ts` |
 | 署名 URL | `src/lib/get-signed-image-url.ts` |
-| ルール | `src/usecase/recipe/upload-recipe-thumbnail-usecase.ts` |
+| ルール | `src/application/recipe/upload-recipe-thumbnail-usecase.ts` |
 
 `getSignedImageUrl` は秘密情報と RLS を扱うため、**Server Component / Server Action からのみ**呼ぶ。presentation からの import は ESLint で禁止している。

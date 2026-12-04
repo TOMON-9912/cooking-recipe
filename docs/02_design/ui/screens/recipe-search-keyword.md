@@ -65,7 +65,7 @@
 | 種別 | パス |
 |------|------|
 | マイグレーション | `supabase/migrations/20260406000001_recipe_keyword_search_strpos.sql` |
-| 呼び出し | `src/infrastructure/repositories/recipe/recipe-read-repository-impl.ts` の `getRecipeSummariesBySearchQuery` |
+| 呼び出し | `src/infrastructure/recipe/recipe-read-repository-impl.ts` の `getRecipeSummariesBySearchQuery` |
 
 ## 運用上の注意
 
