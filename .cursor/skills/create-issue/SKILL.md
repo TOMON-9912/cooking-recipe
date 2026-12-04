@@ -11,7 +11,9 @@ description: Creates a GitHub Issue for this repository, including the title and
 
 ## タイトル
 
-Conventional Commits の種別で始める。種別の後ろは名詞句にする。動詞や「〜する」で終えない。種別と、見出しで分かる言葉（要件定義、設計、実装）は重ねない。見出しの日本語は `.cursor/skills/write-japanese-doc/SKILL.md`。
+[Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) の種別に、変更の短い要約を続ける。Issue のタイトルは簡潔にし、不具合は不具合、機能は機能、整理は整理と分かる文面にする。対象の名前だけは要約にならない。
+
+日本語は `.cursor/skills/write-japanese-doc/SKILL.md` の名詞句にする。英語の命令形（Add / Fix）には訳さない。動詞や「〜する」で終えない。末尾に句点を付けない。種別と、見出しで分かる言葉（要件定義、設計、実装）は重ねない。
 
 | 種類 | 先頭 |
 | --- | --- |
@@ -20,10 +22,13 @@ Conventional Commits の種別で始める。種別の後ろは名詞句にす�
 | 設計 | `docs(design):` |
 | 実装 | 親の種別に合わせる（`feat:` / `fix:` など） |
 
-- 悪い例: `fix: 家族の作成を本人の1件に限る`
-- 良い例: `fix: 本人1件の家族作成`
+- 悪い例: `fix: 家族の作成を本人の1件に限る`（文で終えている）
+- 悪い例: `fix: 本人1件の家族作成`（対象だけで、作成を足すのか限るのか分からない）
+- 良い例: `fix: 本人1件への家族作成の制限`
 - 悪い例: `docs(requirements): 家族作成を本人の1件に限る要件定義`
-- 良い例: `docs(requirements): 本人1件の家族作成`
+- 良い例: `docs(requirements): 本人1件への家族作成の制限`
+- 悪い例: `refactor: src のディレクトリ構成`（範囲だけで、何が変わるか分からない）
+- 良い例: `refactor: 画面部品の features ディレクトリへの移動`
 
 ## 本文
 
