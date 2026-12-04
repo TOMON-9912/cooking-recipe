@@ -26,7 +26,7 @@ recipe/[id]/page.tsx
 
 | 層 | パス | 役割 |
 | --- | --- | --- |
-| usecase | `src/usecase/recipe/get-recipe-detail-usecase.ts` | 取得のオーケストレーション |
+| usecase | `src/application/recipe/get-recipe-detail-usecase.ts` | 取得のオーケストレーション |
 | page | `src/app/recipe/[id]/page.tsx` | 署名 URL、作者判定、編集導線 |
 
 usecase はリポジトリの 1 件取得に委譲するだけ。可視性は RLS と画面側の 404 に任せる。

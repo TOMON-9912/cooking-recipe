@@ -1,4 +1,4 @@
-import type { Profile } from "@/domain/models/profile/profile";
+import type { Profile } from "@/domain/profile/profile";
 
 export type CreateProfileResult =
     | { success: true; profile: Profile }

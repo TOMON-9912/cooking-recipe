@@ -32,11 +32,11 @@ family/page.tsx（一覧の各行）
 
 | 層 | パス | 役割 |
 | --- | --- | --- |
-| domain | `src/domain/repositories/family/family-invite-repository.ts` | 取り消しの契約 |
-| infrastructure | `src/infrastructure/repositories/family/family-invite-repository-impl.ts` | `cancel_family_invite` の呼び出し |
-| usecase | `src/usecase/family/cancel-family-invite-usecase.ts` | 取り消しの実行とエラーの意味づけ |
+| domain | `src/domain/family/family-invite-repository.ts` | 取り消しの契約 |
+| infrastructure | `src/infrastructure/family/family-invite-repository-impl.ts` | `cancel_family_invite` の呼び出し |
+| usecase | `src/application/family/cancel-family-invite-usecase.ts` | 取り消しの実行とエラーの意味づけ |
 | app | `src/app/family/cancel-family-invite.action.ts` | `cancelFamilyInviteAction`。deps 組み立て |
-| presentation | `src/presentation/components/family/` | 取り消しボタン（Secondary） |
+| presentation | `src/features/family/components/` | 取り消しボタン（Secondary） |
 
 ### 決めたこと
 

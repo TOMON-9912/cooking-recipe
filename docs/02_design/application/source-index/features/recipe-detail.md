@@ -6,7 +6,7 @@
 
 | パス | 種類 | 関与 | 主要 symbol | 概要 |
 | --- | --- | --- | --- | --- |
-| `src/usecase/recipe/get-recipe-detail-usecase.ts` | usecase | 専用 | `getRecipeDetailUsecase` | |
+| `src/application/recipe/get-recipe-detail-usecase.ts` | usecase | 専用 | `getRecipeDetailUsecase` | |
 | `src/app/recipe/[id]/page.tsx` | page | 専用 | | 404、編集導線 |
 
 ## 関連ドキュメント

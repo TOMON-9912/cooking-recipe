@@ -29,9 +29,9 @@ recipe/new/page.tsx
 
 | 層 | パス | 役割 |
 | --- | --- | --- |
-| usecase | `src/usecase/recipe/create-recipe-usecase.ts` | 検証と本体・関連の保存 |
+| usecase | `src/application/recipe/create-recipe-usecase.ts` | 検証と本体・関連の保存 |
 | app | `src/app/recipe/new/action.ts` | `createRecipeAction`。deps 組み立て |
-| presentation | `src/presentation/components/recipe/RecipeForm.tsx` | 作成モード。成功時 `/recipe/{id}` へ |
+| presentation | `src/features/recipe/components/RecipeForm.tsx` | 作成モード。成功時 `/recipe/{id}` へ |
 
 入口は `/recipe/new`。作成時の関連保存は並列 `Promise.all`。更新のような 1 RPC にはしていない。
 

@@ -210,11 +210,11 @@ await useCase.execute();
 
 | ファイル | 種別 | 説明 |
 |---------|------|------|
-| `src/presentation/components/auth/guest-login-form.tsx` | 新規 | ゲストログイン UI |
+| `src/features/auth/components/guest-login-form.tsx` | 新規 | ゲストログイン UI |
 | `src/app/(auth)/login/guest-login.action.ts` | 新規 | Server Action |
-| `src/usecase/auth/guest-login.usecase.ts` | 新規 | UseCase |
-| `src/domain/repositories/auth-repository.ts` | 変更 | `signInAnonymously` 追加 |
-| `src/infrastructure/repositories/auth-repository-impl.ts` | 変更 | Supabase 呼び出し |
+| `src/application/auth/guest-login.usecase.ts` | 新規 | UseCase |
+| `src/domain/auth-repository.ts` | 変更 | `signInAnonymously` 追加 |
+| `src/infrastructure/auth-repository-impl.ts` | 変更 | Supabase 呼び出し |
 | `src/app/(auth)/login/page.tsx` | 変更 | フォーム配置 |
 | `src/lib/di-container.ts` | 変更 | `getGuestLoginUseCase` |
 | `src/types/auth.ts` | 変更 | `GuestLoginResult` |
@@ -276,8 +276,8 @@ npx supabase db push   # または --local
 
 ```bash
 npm run test:run -- \
-  src/infrastructure/repositories/auth-repository-impl.test.ts \
-  src/usecase/auth/guest-login.usecase.test.ts \
+  src/infrastructure/auth-repository-impl.test.ts \
+  src/application/auth/guest-login.usecase.test.ts \
   src/app/\(auth\)/login/guest-login.action.test.ts \
   src/lib/di-container.test.ts
 ```
@@ -312,7 +312,7 @@ npm run test:run -- \
 | 参考にしたもの | パス |
 |---------------|------|
 | 通常ログイン Action | `src/app/(auth)/login/login.action.ts` |
-| 通常ログイン Form | `src/presentation/components/auth/login-form.tsx` |
-| Auth リポジトリ | `src/infrastructure/repositories/auth-repository-impl.ts` |
+| 通常ログイン Form | `src/features/auth/components/login-form.tsx` |
+| Auth リポジトリ | `src/infrastructure/auth-repository-impl.ts` |
 | 保護ルート | `src/proxy.ts` |
 | プロフィール未作成リダイレクト | `src/app/top/page.tsx` |

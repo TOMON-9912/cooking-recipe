@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import { TopPreviewScreen } from "@/presentation/components/recipe/previews/TopPreviewScreen";
-import { TOP_PREVIEW_VARIANTS } from "@/presentation/components/recipe/previews/top-preview-variants";
+import { TopPreviewScreen } from "@/features/recipe/components/previews/TopPreviewScreen";
+import { TOP_PREVIEW_VARIANTS } from "@/features/recipe/components/previews/top-preview-variants";
 
 type Props = {
   params: Promise<{ variant: string }>;

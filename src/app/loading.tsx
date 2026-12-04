@@ -1,4 +1,4 @@
-import { LoadingSpinner } from "@/presentation/components/LoadingSpinner";
+import { LoadingSpinner } from "@/features/shell/components/LoadingSpinner";
 
 /**
  * 次のページのサーバ描画が終わるまで出す。

@@ -31,9 +31,9 @@ family/page.tsx および family/join/page.tsx
 
 | 層 | パス | 役割 |
 | --- | --- | --- |
-| domain | `src/domain/repositories/family/family-invite-repository.ts` | 自分宛て照会の契約 |
-| infrastructure | `src/infrastructure/repositories/family/family-invite-repository-impl.ts` | `list_my_family_invites` の呼び出し |
-| usecase | `src/usecase/family/list-my-family-invites-usecase.ts` | 本登録確認。空配列は「招待が無い」 |
+| domain | `src/domain/family/family-invite-repository.ts` | 自分宛て照会の契約 |
+| infrastructure | `src/infrastructure/family/family-invite-repository-impl.ts` | `list_my_family_invites` の呼び出し |
+| usecase | `src/application/family/list-my-family-invites-usecase.ts` | 本登録確認。空配列は「招待が無い」 |
 | app | `src/app/family/page.tsx`、`src/app/family/join/page.tsx` | 家族管理での確認と、承認画面の家族名 |
 
 ### 決めたこと

@@ -24,7 +24,8 @@
 > **内側の層は外側の層を知ってはいけない。**
 
 ```
-[外側] app → usecase → domain [内側]
+[外側] app → features → application → domain [内側]
+              features → infrastructure → domain
               依存の向き（外→内のみ）
 ```
 
@@ -38,12 +39,11 @@
 
 | 層 | 料理の例え | このプロジェクト |
 |---|----------|--------------|
-| `domain/models` | メニューの定義（「ラーメンとは何か」） | `Recipe`, `Ingredient` などの型 |
-| `domain/repositories` | 発注書の書式（「食材をこう調達してください」という約束） | リポジトリのインターフェース |
-| `infrastructure` | 実際の仕入れ先・調達方法（Supabase） | リポジトリの実装 |
-| `usecase` | 調理手順（食材を組み合わせて料理を作る工程） | 機能のオーケストレーション |
-| `app` | ウェイター（お客さんの注文を受け取り、厨房に伝える） | Server Actions・ページ |
-| `presentation` | フロアスタッフ（お客さんと直接やりとりする） | UI コンポーネント |
+| `domain` | メニューの定義と、仕入れの書式 | 型、契約、純粋な規則 |
+| `infrastructure` | 実際の仕入れ先（Supabase） | 契約の実装 |
+| `application` | 複数の工程をまとめた調理手順 | 複数段の操作だけ |
+| `features` | フロアと、注文を厨房に通す人 | 画面部品と Server Actions |
+| `app` | 席案内 | page / layout / route だけ |
 
 ### よく出てくる言葉の補足
 
@@ -51,9 +51,9 @@
 |-----|-----|
 | **インターフェース（契約）** | 「こういうことができる何かを用意してください」という TypeScript の型定義。実装は持たない |
 | **依存する（依存している）** | `import` していること。`import { X } from '...'` と書いたら依存している状態 |
-| **依存性の逆転** | 普通は「usecase が infrastructure を使う」が、インターフェースを挟むことで「infrastructure が usecase の要求する形に合わせる」と逆転させるパターン |
-| **オーケストレーション** | 複数の処理を指揮者のように組み合わせて、1 つの機能を作ること（usecase の役割） |
-| **deps（依存）** | usecase が必要とする操作（リポジトリの実装関数など）をオブジェクトにまとめたもの。app 層で組み立てて渡す |
+| **依存性の逆転** | application は infrastructure を import せず、契約だけを知る。実装は features の actions か画面入口が deps で渡す |
+| **オーケストレーション** | 複数の処理を組み合わせて 1 つの機能にすること（application の役割） |
+| **deps（依存）** | application が必要とする操作をオブジェクトにまとめたもの。features の actions か `*-screen.tsx` で組み立てて渡す |
 
 ---
 
@@ -82,15 +82,16 @@
 | 層（外側→内側） | 役割 | 本プロジェクトのディレクトリ |
 |------------------|------|-----------------------------|
 | フレームワーク・ドライバ | UI、HTTP、DB クライアント | Next.js（App Router）、`src/lib/`（Supabase 等） |
-| インターフェースアダプタ | UI と usecase の橋渡し、永続化の**実装** | `src/app/`, `src/presentation/`, `src/infrastructure/` |
-| アプリケーション（ユースケース） | アプリ固有のオーケストレーション | `src/usecase/` |
-| エンティティ・ドメイン | ビジネスルール、型・契約 | `src/domain/`（`models/`, `repositories/` のインターフェース） |
+| 入口 | page / layout / route。中身は features に渡す | `src/app/` |
+| インターフェースアダプタ | 画面、Server Actions、永続化の実装 | `src/features/`、`src/infrastructure/` |
+| アプリケーション | 複数段の操作だけ | `src/application/` |
+| エンティティ・ドメイン | 型、契約、純粋な規則 | `src/domain/{recipe,family,profile,auth}/` |
 
-- **domain** … 最内層。型・エンティティ・リポジトリの**インターフェース（契約）**のみ。  
-- **usecase** … domain に依存。リポジトリは「インターフェース」にだけ依存し、**実装（infra）は import しない**。  
-- **infrastructure** … domain のリポジトリ契約を**実装**する。Supabase 等を呼ぶ。  
-- **app** … Server Actions やページ。usecase を呼び、必要なら **infra を組み立てて usecase に deps として渡す**。  
-- **presentation** … UI コンポーネント。app の Action 等を呼ぶ。
+- **domain** … 最内層。Next.js も Supabase も import しない。  
+- **application** … domain に依存する。infrastructure は import せず、deps で受け取る。  
+- **infrastructure** … domain の契約を実装する。application の deps 型は import してよい。features と app は import しない。  
+- **features** … 画面部品は infrastructure と Supabase を import しない。組み立てるのは `actions/` と `*-screen.tsx` / `*-shell.tsx` だけ。  
+- **app** … page と layout は features を呼ぶ。infrastructure も application も import しない。route（`route.ts`）は HTTP の端なので Supabase を呼んでよい。
 
 ---
 
@@ -100,20 +101,21 @@
 
 ```
 src/
-├── app/                    # Next.js App Router（ルーティング・Server Actions）
-├── presentation/          # UI コンポーネント
-├── usecase/                # ユースケース（オーケストレーション）
-├── domain/                 # ドメイン層
-│   ├── models/             # エンティティ・値オブジェクト（型）
-│   └── repositories/      # リポジトリのインターフェースと入出力型
-├── infrastructure/         # 永続化・外部サービスの実装
-│   ├── repositories/      # リポジトリの実装（Supabase 等）
-│   └── utils/              # インフラ寄りのユーティリティ
-├── lib/                    # 外部クライアントのラッパー（Supabase 等）
-├── types/                  # アプリ全体で使う型（Result 型など）
-├── utils/                  # プレーンなユーティリティ（バリデーション等）
-└── constants/              # 定数（エラーメッセージ等）
+├── app/                    # page / layout / route だけ
+├── features/               # 画面部品、Server Actions、画面入口
+│   └── {recipe,family,auth,profile,landing,shell}/
+├── application/            # 複数段の操作
+├── domain/                 # 型、契約、純粋な規則（関心事ごと）
+│   └── {recipe,family,profile,auth}/
+├── infrastructure/         # Supabase・Storage の実装
+├── components/ui/          # shadcn/ui
+├── lib/                    # Supabase クライアントと cn
+├── types/
+├── utils/
+└── constants/
 ```
+
+決定の全文とトレードオフは [ADR 017](../../04_decisions/017-src-directory-layout.md)。
 
 ### 2.2 依存関係の図（誰が誰を import してよいか）
 
@@ -121,60 +123,53 @@ src/
 flowchart TB
     subgraph outer["外側"]
         app["app/"]
-        presentation["presentation/"]
+        features["features/"]
         infrastructure["infrastructure/"]
     end
 
     subgraph middle["中間"]
-        usecase["usecase/"]
+        application["application/"]
     end
 
     subgraph inner["内側"]
-        domain_models["domain/models/"]
-        domain_repos["domain/repositories/"]
+        domain["domain/"]
     end
 
-    subgraph shared["共有・ユーティリティ"]
+    subgraph shared["共有"]
         lib["lib/"]
-        types["types/"]
-        utils["utils/"]
-        constants["constants/"]
     end
 
-    app --> usecase
-    app --> infrastructure
-    app --> lib
-    app --> types
-    app --> utils
-    presentation --> app
-    presentation --> types
-
-    usecase --> domain_models
-    usecase --> domain_repos
-    usecase --> types
-    usecase --> utils
-    usecase --> constants
-
-    infrastructure --> domain_models
-    infrastructure --> domain_repos
+    app --> features
+    features --> application
+    features --> infrastructure
+    features --> domain
+    application --> domain
+    infrastructure --> domain
     infrastructure --> lib
-
-    domain_repos --> domain_models
+    infrastructure --> application
 
     style inner fill:#e8f5e9
     style middle fill:#e3f2fd
     style outer fill:#fff3e0
 ```
 
-- **domain** … 他層やフレームワークに依存しない（`domain/repositories` → `domain/models` のみ可）。  
-- **usecase** … domain と types/utils/constants に依存。**infrastructure は import しない**（契約だけに依存し、実装は app から deps として渡す）。  
-- **infrastructure** … domain と lib に依存。  
-- **presentation** … app と types に加え、**`@/lib/utils`（`cn` など純 UI 用）** だけ `lib` を import してよい。Supabase 等の `@/lib` は app 経由。  
-- **app** … usecase / infrastructure / lib 等を組み合わせ、**「誰を誰に渡すか」を決める**層。
-
----
+- **domain** … 他層も Next.js も import しない。  
+- **application** … domain と types / utils / constants に依存する。infrastructure と Next.js は import しない。  
+- **infrastructure** … domain と lib に依存する。deps の型は application から import してよい。features と app は import しない。  
+- **features の components** … domain の型と、同じ機能の actions と、`@/lib/utils` を import してよい。infrastructure と Supabase は import しない。  
+- **features の actions と画面入口** … infrastructure を組み立て、application に deps として渡す。  
+- **app の page / layout** … features を呼ぶ。infrastructure と application は import しない。
 
 ## 3. 処理の流れ（何をどこで呼ぶか）
+
+図の中の古い呼び方は、次のディレクトリに読み替える。
+
+| 図の名前 | 今の置き場所 |
+| --- | --- |
+| presentation | `src/features/*/components` |
+| app の Action | `src/features/*/actions` |
+| usecase | `src/application` |
+| domain/models と domain/repositories | `src/domain/{関心事}` |
 
 ### 3.1 認証フロー（サインアップ）— app 層で impl を渡すパターン
 
@@ -426,14 +421,13 @@ sequenceDiagram
 
 ## 5. まとめ
 
-- **依存の向き** … 内側（domain）は外側に依存しない。usecase は domain と「契約」にだけ依存し、**infrastructure は import しない**（実装は app 層で deps として渡す）。  
-- **何をどこで呼ぶか** … 上記の図と表を基準にすると、「この処理はどの層に書くか」「この層からあの層を import してよいか」の判断がしやすい。  
-- **認証** … app 層で impl を生成してコンストラクタに渡し、「usecase → インターフェースのみ」の依存を守る。  
-- **レシピ作成** … usecase が deps（関数の型）を引数で受け取り、app 層で各 impl を deps として渡す形で実装済み。
+- **依存の向き** … 内側（domain）は外側に依存しない。application は domain と契約にだけ依存し、infrastructure は import しない。実装は features の actions か画面入口が deps として渡す。  
+- **何をどこで呼ぶか** … 上記の図と表を基準にする。3 節の古い図は、節の先頭の読み替え表で今のディレクトリに対応する。  
+- **認証とレシピ作成** … application が deps の型を引数で受け取り、features の action が各実装を渡す。
 
-各ディレクトリの詳細なルールは、次の README を参照すること。
+各ディレクトリの README:
 
-- `src/domain/models/_README.md`
-- `src/domain/repositories/_README.md`
-- `src/usecase/_README.md`
-- `src/infrastructure/repositories/_README.md`
+- `src/domain/_README.md`
+- `src/domain/repository-contracts.md`
+- `src/application/_README.md`
+- `src/infrastructure/_README.md`

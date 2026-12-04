@@ -39,11 +39,11 @@ family/join/page.tsx
 
 | 層 | パス | 役割 |
 | --- | --- | --- |
-| domain | `src/domain/repositories/family/family-invite-repository.ts` | 承認の契約 |
-| infrastructure | `src/infrastructure/repositories/family/family-invite-repository-impl.ts` | `approve_family_invite` の呼び出し |
-| usecase | `src/usecase/family/join-family-usecase.ts` | 承認の実行とエラーの意味づけ |
+| domain | `src/domain/family/family-invite-repository.ts` | 承認の契約 |
+| infrastructure | `src/infrastructure/family/family-invite-repository-impl.ts` | `approve_family_invite` の呼び出し |
+| usecase | `src/application/family/join-family-usecase.ts` | 承認の実行とエラーの意味づけ |
 | app | `src/app/family/join/page.tsx`、`join-family.action.ts` | 画面と `joinFamilyAction`（page は未作成。新規） |
-| presentation | `src/presentation/components/family/` | 承認の確認 UI |
+| presentation | `src/features/family/components/` | 承認の確認 UI |
 | DB | `supabase/migrations/` | `family_invites`、`is_permanent_user()`、`family_member_limit()`、`approve_family_invite`、`family_members` の INSERT ポリシー変更 |
 
 ### 決めたこと
