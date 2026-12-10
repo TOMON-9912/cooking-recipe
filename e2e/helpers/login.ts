@@ -25,6 +25,6 @@ export async function loginAsTestUser(page: Page): Promise<void> {
     await page.goto("/login");
     await page.getByLabel("メールアドレス").fill(email);
     await page.getByLabel("パスワード").fill(password);
-    await page.getByRole("button", { name: "ログイン", exact: true }).click();
+    await page.getByRole("button", { name: "ログインする", exact: true }).click();
     await expect(page).toHaveURL(/\/top$/, { timeout: 15_000 });
 }

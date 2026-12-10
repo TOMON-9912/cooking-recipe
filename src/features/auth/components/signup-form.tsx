@@ -12,23 +12,24 @@ export function SignupForm() {
     return (
         <form action={formAction} className="space-y-4 max-w-md mx-auto">
             <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700">メールアドレス</label>
+                <label htmlFor="email" className="block text-sm font-bold text-stone-800">メールアドレス</label>
                 <input
                     id="email"
                     name="email"
+                    type="email"
                     required
-                    className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2"
+                    className="mt-2 block h-12 w-full rounded-md border border-stone-200 px-3 text-base"
                     placeholder="example@example.com" />
             </div>
             <div>
-                <label htmlFor="password" className="block text-sm font-medium text-gray-700">パスワード</label>
+                <label htmlFor="password" className="block text-sm font-bold text-stone-800">パスワード</label>
                 <div className="relative mt-1">
                     <input
                         id="password"
                         name="password"
                         type={showPassword ? "text" : "password"}
                         required
-                        className="block w-full rounded-md border border-gray-300 px-3 py-2 pr-10"
+                        className="block h-12 w-full rounded-md border border-stone-200 px-3 pr-10 text-base"
                         minLength={8}
                         placeholder="8文字以上" />
                     <button
@@ -48,8 +49,8 @@ export function SignupForm() {
                         )}
                     </button>
                 </div>
-                <p className="mt-1 text-sm text-gray-500">
-                    8文字以上で入力してください
+                <p className="mt-2 text-sm text-stone-500">
+                    8文字以上で入力してください。
                 </p>
             </div>
             {state && !state.success && (
@@ -60,9 +61,9 @@ export function SignupForm() {
             <button
                 type="submit"
                 disabled={isPending}
-                className="w-full bg-blue-600 text-white rounded-md px-4 py-2 hover:bg-blue-700 disabled:opacity-50"
+                className="inline-flex h-14 w-full items-center justify-center rounded-full bg-emerald-600 text-lg font-bold text-white hover:bg-emerald-700 disabled:opacity-50"
             >
-                {isPending ? '登録中...' : '新規登録'}
+                {isPending ? '登録中...' : '登録する'}
             </button>
         </form>
     );

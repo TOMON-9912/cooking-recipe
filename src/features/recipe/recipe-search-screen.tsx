@@ -42,7 +42,7 @@ export async function RecipeSearchScreen({ searchParams }: Props) {
     ]);
   } catch {
     return (
-      <div className="min-h-[calc(100vh-4rem)] bg-gray-50 flex items-center justify-center px-4">
+      <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center px-4">
         <div className="text-center space-y-4 max-w-md">
           <p className="text-gray-700 text-lg">検索に失敗しました</p>
           <p className="text-sm text-gray-500">
@@ -54,7 +54,7 @@ export async function RecipeSearchScreen({ searchParams }: Props) {
   }
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-gray-50">
+    <div className="min-h-[calc(100vh-4rem)]">
       <div className="w-full max-w-5xl mx-auto px-4 py-8">
         <RecipeSearchPage
           recipes={recipesWithUrls}

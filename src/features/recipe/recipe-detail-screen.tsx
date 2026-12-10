@@ -26,7 +26,7 @@ export async function RecipeDetailScreen({ params }: Props) {
     : undefined;
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-gray-50">
+    <div className="min-h-[calc(100vh-4rem)]">
       <div className="w-full max-w-3xl mx-auto px-4 py-6">
         <RecipeDetailView
           recipe={recipe}

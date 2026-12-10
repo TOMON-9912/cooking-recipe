@@ -31,16 +31,16 @@ test.describe("ヘッダー導線（ログイン後）", () => {
 
         await expect(page).toHaveURL(/\/family$/);
         await expect(
-            page.getByRole("heading", { name: /家族グループ/ }),
+            page.getByRole("heading", { name: "家族管理" }),
         ).toBeVisible();
     });
 
-    test("「レシピ一覧」からホームへ遷移する", async ({ page }) => {
+    test("「ホーム」からホームへ遷移する", async ({ page }) => {
         await page.goto("/recipe/new");
 
         await page
             .locator("header nav")
-            .getByRole("link", { name: "レシピ一覧" })
+            .getByRole("link", { name: "ホーム" })
             .click();
 
         await expect(page).toHaveURL(/\/top$/);
@@ -54,7 +54,7 @@ test.describe("ヘッダー導線（ログイン後）", () => {
 
         await expect(page).toHaveURL(/\/recipe\/new$/);
         await expect(
-            page.getByRole("heading", { name: "レシピ登録" }),
+            page.getByRole("heading", { name: "レシピの登録" }),
         ).toBeVisible();
     });
 });

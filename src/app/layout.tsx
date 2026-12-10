@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Noto_Serif_JP } from "next/font/google";
+import { Geist, Geist_Mono, Noto_Serif_JP, Zen_Maru_Gothic } from "next/font/google";
 import "./globals.css";
 import { RootShell } from "@/features/shell/root-shell";
 import { APP_NAME, APP_TAGLINE } from "@/constants/app";
@@ -19,6 +19,11 @@ const notoSerifJP = Noto_Serif_JP({
   variable: "--font-noto-serif-jp",
   subsets: ["latin"],
   weight: ["400", "600", "700"],
+});
+
+const zenMaru = Zen_Maru_Gothic({
+  subsets: ["latin"],
+  weight: ["400", "500", "700", "900"],
 });
 
 export const metadata: Metadata = {
@@ -41,7 +46,7 @@ export default function RootLayout({
   return (
     <html lang="jp">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${notoSerifJP.variable} antialiased bg-gray-50 min-h-screen flex flex-col`}
+        className={`${zenMaru.className} ${geistSans.variable} ${geistMono.variable} ${notoSerifJP.variable} antialiased bg-amber-50/60 text-stone-700 min-h-screen flex flex-col`}
       >
         <RootShell>{children}</RootShell>
         <Toaster />

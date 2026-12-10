@@ -66,13 +66,13 @@ test.describe("ローディングスピナー", () => {
 
         await page
             .locator("header")
-            .getByRole("link", { name: "新規登録" })
+            .getByRole("link", { name: "会員登録" })
             .click();
 
         const spinner = page.getByRole("status", { name: "読み込み中" });
         await expect(spinner).toBeVisible();
         await expect(
-            page.getByRole("heading", { name: "アカウント作成" }),
+            page.getByRole("heading", { name: "会員登録" }),
         ).toBeVisible();
         await expect(spinner).toHaveCount(0);
     });
@@ -130,7 +130,7 @@ test.describe("ローディングスピナー", () => {
 
         await page.getByLabel("メールアドレス").fill(email);
         await page.getByLabel("パスワード").fill(password);
-        await page.getByRole("button", { name: "ログイン", exact: true }).click();
+        await page.getByRole("button", { name: "ログインする", exact: true }).click();
 
         await expect(page).not.toHaveURL(/\/login$/);
         await expect(page.getByRole("status", { name: "読み込み中" })).toHaveCount(0);

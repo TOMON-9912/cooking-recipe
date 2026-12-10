@@ -29,7 +29,7 @@ export function CreateProfileForm() {
 
     return (
         <form action={formAction} className="space-y-6">
-            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 space-y-6">
+            <div className="space-y-6 rounded-[2rem] bg-white p-6 shadow-sm">
                 <div className="flex items-center gap-3">
                     <ProfileAvatarIcon
                         iconKey={selectedIcon}
@@ -37,12 +37,9 @@ export function CreateProfileForm() {
                         iconClassName="w-6 h-6"
                     />
                     <div>
-                        <h2 className="text-lg font-semibold text-gray-900">
-                            あなたのプロフィール
+                        <h2 className="text-lg font-black text-stone-900">
+                            {PROFILE_AVATAR_ICON_LABELS[selectedIcon]}
                         </h2>
-                        <p className="text-sm text-gray-500">
-                            家族に表示される名前とアイコンを選びましょう
-                        </p>
                     </div>
                 </div>
 
@@ -106,9 +103,9 @@ export function CreateProfileForm() {
             <Button
                 type="submit"
                 disabled={isPending}
-                className="w-full sm:w-auto px-6 py-3 h-auto bg-emerald-600 hover:bg-emerald-700 focus-visible:ring-emerald-500 rounded-lg font-semibold"
+                className="h-14 w-full rounded-full bg-emerald-600 text-lg font-bold hover:bg-emerald-700 focus-visible:ring-emerald-500 sm:w-auto sm:px-10"
             >
-                {isPending ? "作成中..." : "プロフィールを作成する"}
+                {isPending ? "保存しています..." : "保存する"}
             </Button>
         </form>
     );

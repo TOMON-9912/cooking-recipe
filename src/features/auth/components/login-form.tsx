@@ -14,7 +14,7 @@ export function LoginForm() {
     return (
         <form action={formAction} className="space-y-4 max-w-md mx-auto">
             <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700">
+                <label htmlFor="email" className="block text-sm font-bold text-stone-800">
                     メールアドレス
                 </label>
                 <input
@@ -22,12 +22,12 @@ export function LoginForm() {
                     name="email"
                     type="email"
                     required
-                    className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2"
+                    className="mt-2 block h-12 w-full rounded-md border border-stone-200 px-3 text-base"
                     placeholder="example@example.com"
                 />
             </div>
             <div>
-                <label htmlFor="password" className="block text-sm font-medium text-gray-700">
+                <label htmlFor="password" className="block text-sm font-bold text-stone-800">
                     パスワード
                 </label>
                 <div className="relative mt-1">
@@ -36,7 +36,7 @@ export function LoginForm() {
                         name="password"
                         type={showPassword ? "text" : "password"}
                         required
-                        className="block w-full rounded-md border border-gray-300 px-3 py-2 pr-10"
+                        className="block h-12 w-full rounded-md border border-stone-200 px-3 pr-10 text-base"
                         placeholder="パスワードを入力"
                     />
                     <button
@@ -60,9 +60,9 @@ export function LoginForm() {
             <button
                 type="submit"
                 disabled={isPending}
-                className="w-full bg-blue-600 text-white rounded-md px-4 py-2 hover:bg-blue-700 disabled:opacity-50"
+                className="inline-flex h-14 w-full items-center justify-center rounded-full bg-emerald-600 text-lg font-bold text-white hover:bg-emerald-700 disabled:opacity-50"
             >
-                {isPending ? 'ログイン中...' : 'ログイン'}
+                {isPending ? 'ログイン中...' : 'ログインする'}
             </button>
         </form>
     );

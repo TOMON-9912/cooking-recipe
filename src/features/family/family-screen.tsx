@@ -62,20 +62,14 @@ export async function FamilyScreen() {
         });
     }
 
-    const heading = family
-        ? "家族グループ"
-        : myInvites.length > 0
-          ? "自分宛ての招待"
-          : "家族グループを作る";
-
     return (
-        <div className="min-h-[calc(100vh-4rem)] bg-gray-50">
-            <div className="w-full max-w-3xl mx-auto px-4 py-8 space-y-2">
-                <h1 className="text-2xl font-bold text-gray-900 font-serif">
-                    {heading}
-                </h1>
-                <p className="text-sm text-gray-600">
-                    家族の味を、ここに残すための共有スペースです
+        <div className="min-h-[calc(100vh-4rem)]">
+            <div className="mx-auto w-full max-w-3xl space-y-2 px-4 py-8 sm:px-8">
+                <h1 className="text-3xl font-black text-stone-900">家族管理</h1>
+                <p className="text-base leading-relaxed">
+                    {family
+                        ? `${family.name}のメンバーと招待です。1つの家族グループは6人までです。`
+                        : "家族を作るか、届いている招待から参加できます。"}
                 </p>
             </div>
             <div className="w-full max-w-3xl mx-auto px-4 pb-12 space-y-8">

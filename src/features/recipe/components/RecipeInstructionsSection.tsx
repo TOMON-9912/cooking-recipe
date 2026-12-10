@@ -48,7 +48,7 @@ export function RecipeInstructionsSection({
 
     return (
         <section className="space-y-3">
-            <h2 className="text-base font-semibold text-foreground border-b border-border pb-2">作り方</h2>
+            <h2 className="text-xl font-black text-stone-900">手順</h2>
             <div className="space-y-2">
                 {instructions.map((inst, index) => (
                     <div
@@ -59,10 +59,8 @@ export function RecipeInstructionsSection({
                         onDrop={(e) => handleInstructionDrop(e, index)}
                         onDragEnd={() => setInstructionDraggedIndex(null)}
                         className={cn(
-                            "rounded-lg border transition-all bg-card overflow-hidden flex items-stretch",
-                            instructionDraggedIndex === index
-                                ? "border-primary bg-primary/5 opacity-80"
-                                : "border-border hover:border-muted-foreground/50"
+                            "flex items-stretch overflow-hidden rounded-[2rem] border border-stone-200 bg-white",
+                            instructionDraggedIndex === index && "border-emerald-600 opacity-80"
                         )}
                     >
                         <div className="flex items-center shrink-0 w-10 py-3 pl-3 pr-2 border-r border-border bg-muted/30 cursor-move justify-center">
@@ -105,7 +103,7 @@ export function RecipeInstructionsSection({
                     </div>
                 ))}
             </div>
-            <Button type="button" variant="outline" className="w-full border-dashed" onClick={onAddInstruction}>
+            <Button type="button" variant="outline" className="h-14 w-full rounded-full border-emerald-200 text-emerald-800" onClick={onAddInstruction}>
                 <Plus className="size-4" /> 手順を追加
             </Button>
             <p className="text-xs text-muted-foreground">ドラッグ&ドロップで順番を入れ替えられます</p>

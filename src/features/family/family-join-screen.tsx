@@ -42,14 +42,12 @@ export async function FamilyJoinScreen({ searchParams }: Props) {
         : [];
 
     return (
-        <div className="min-h-[calc(100vh-4rem)] bg-gray-50">
-            <div className="w-full max-w-3xl mx-auto px-4 py-8 space-y-8">
-                <div className="space-y-2">
-                    <h1 className="text-2xl font-bold text-gray-900 font-serif">
-                        家族に参加する
-                    </h1>
-                    <p className="text-sm text-gray-600">
-                        自分宛ての招待を確かめてから参加します
+        <div className="min-h-[calc(100vh-4rem)]">
+            <div className="mx-auto w-full max-w-lg space-y-8 px-4 py-8 sm:px-8">
+                <div className="space-y-3">
+                    <h1 className="text-3xl font-black text-stone-900">家族への参加</h1>
+                    <p className="text-base leading-relaxed">
+                        下の家族名が招待された家族と同じかを確かめてください。同じなら、この家族に参加するを選んでください。
                     </p>
                 </div>
 

@@ -60,16 +60,16 @@ const checkToneClass: Record<CheckTone, string> = {
  */
 function CheckItem({ children, tone }: { children: string; tone: CheckTone }) {
   return (
-    <li className="flex items-center gap-3">
+    <li className="flex items-start gap-3">
       <span
         className={cn(
-          "flex h-7 w-7 items-center justify-center rounded-full",
+          "mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full",
           checkToneClass[tone],
         )}
       >
         <Check className="h-4 w-4" strokeWidth={3} />
       </span>
-      {children}
+      <span className="min-w-0 flex-1 leading-relaxed">{children}</span>
     </li>
   );
 }
@@ -118,23 +118,26 @@ export function LandingPage() {
   return (
     <div className={cn(zenMaru.className, "bg-amber-50/60 text-lg text-stone-700 antialiased")}>
       <header className="sticky top-0 z-50 bg-amber-50/85 backdrop-blur-md">
-          <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-5 sm:px-8">
-            <Link href="/" className="flex items-center gap-3 text-2xl font-black text-stone-900">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-600 text-white">
-                <ChefHat className="h-6 w-6" />
+          <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:h-20 sm:px-8">
+            <Link
+              href="/"
+              className="flex min-w-0 items-center gap-2 whitespace-nowrap text-lg font-black text-stone-900 sm:gap-3 sm:text-2xl"
+            >
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white sm:h-11 sm:w-11">
+                <ChefHat className="h-5 w-5 sm:h-6 sm:w-6" />
               </span>
               食卓手帖
             </Link>
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex shrink-0 items-center gap-2 sm:gap-3">
               <Link
                 href="/login"
-                className="inline-flex h-12 items-center rounded-full border-2 border-stone-300 bg-white px-5 text-base font-bold text-stone-800 transition-colors hover:border-emerald-600 hover:text-emerald-700 sm:px-6"
+                className="inline-flex h-10 items-center whitespace-nowrap rounded-full border-2 border-stone-300 bg-white px-3 text-sm font-bold text-stone-800 transition-colors hover:border-emerald-600 hover:text-emerald-700 sm:h-12 sm:px-6 sm:text-base"
               >
                 ログイン
               </Link>
               <Link
                 href="/signup"
-                className="inline-flex h-12 items-center rounded-full border-2 border-emerald-600 bg-white px-5 text-base font-bold text-emerald-800 transition-colors hover:bg-emerald-50 sm:px-6"
+                className="inline-flex h-10 items-center whitespace-nowrap rounded-full border-2 border-emerald-600 bg-white px-3 text-sm font-bold text-emerald-800 transition-colors hover:bg-emerald-50 sm:h-12 sm:px-6 sm:text-base"
               >
                 会員登録
               </Link>
@@ -312,7 +315,7 @@ export function LandingPage() {
                 <p className="mt-5 text-lg leading-relaxed text-stone-700">
                   材料と手順を決まった欄に書きます。写真も1枚つけられます。
                 </p>
-                <ul className="mt-6 space-y-3 text-lg">
+                <ul className="mt-6 space-y-3 text-base sm:text-lg">
                   <CheckItem tone="emerald">途中までは下書きで保存できます</CheckItem>
                   <CheckItem tone="emerald">和食や洋食のカテゴリも選べます</CheckItem>
                 </ul>
@@ -321,14 +324,14 @@ export function LandingPage() {
 
             <div className="grid items-center gap-12 md:grid-cols-2">
               <Reveal className="md:order-2">
-                <div className="relative">
+                <div className="relative pb-6">
                   <FramedPhoto
                     src="/images/landing/pork-scallion-stirfry.webp"
                     alt="豚肉とねぎの炒めもの"
                     className="aspect-[4/3] rounded-[2.5rem] rounded-tr-[6rem]"
                   />
-                  <div className="absolute -bottom-6 left-6 right-6 flex items-center gap-3 rounded-full bg-white px-6 py-4 shadow-xl sm:left-10 sm:right-auto">
-                    <Search className="h-6 w-6 text-stone-400" />
+                  <div className="absolute bottom-0 left-4 flex items-center gap-3 rounded-full bg-white px-5 py-3 shadow-xl sm:left-10 sm:px-6 sm:py-4">
+                    <Search className="h-6 w-6 shrink-0 text-stone-400" />
                     <span className="text-lg font-bold text-stone-900">豚肉</span>
                     <span className="ml-2 rounded-full bg-emerald-600 px-3 py-1 text-sm font-bold text-white">
                       3件
@@ -346,7 +349,7 @@ export function LandingPage() {
                 <p className="mt-5 text-lg leading-relaxed text-stone-700">
                   料理名ですぐ見つかります。お気に入りだけに絞れます。
                 </p>
-                <ul className="mt-6 space-y-3 text-lg">
+                <ul className="mt-6 space-y-3 text-base sm:text-lg">
                   <CheckItem tone="amber">写真つきで一目で探せる</CheckItem>
                   <CheckItem tone="amber">台所でスマホを見ながら作れます</CheckItem>
                 </ul>
@@ -372,7 +375,7 @@ export function LandingPage() {
                 <p className="mt-5 text-lg leading-relaxed text-stone-700">
                   家族を招待します。承認すると同じレシピ帳が見られます。
                 </p>
-                <ul className="mt-6 space-y-3 text-lg">
+                <ul className="mt-6 space-y-3 text-base sm:text-lg">
                   <CheckItem tone="rose">案内はLINEでも送れます</CheckItem>
                   <CheckItem tone="rose">1つの家族グループは6人までです</CheckItem>
                 </ul>

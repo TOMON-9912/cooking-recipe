@@ -32,7 +32,7 @@ test.describe("ランディングページ", () => {
 
     await expect(page).toHaveURL(/\/signup$/);
     await expect(
-      page.getByRole("heading", { name: "アカウント作成" }),
+      page.getByRole("heading", { name: "会員登録" }),
     ).toBeVisible();
   });
 
