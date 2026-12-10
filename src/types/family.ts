@@ -1,4 +1,4 @@
-import type { Family } from "@/domain/models/family/family";
+import type { Family } from "@/domain/family/family";
 
 export type CreateFamilyResult =
     | { success: true; family: Family }

@@ -15,7 +15,7 @@ async function login(page: Page, user: SeededFamilyUser): Promise<void> {
     await page.goto("/login");
     await page.getByLabel("メールアドレス").fill(user.email);
     await page.getByLabel("パスワード").fill(user.password);
-    await page.getByRole("button", { name: "ログイン", exact: true }).click();
+    await page.getByRole("button", { name: "ログインする", exact: true }).click();
     await expect(page).toHaveURL(/\/(top|profile\/new)$/, { timeout: 15_000 });
 }
 
@@ -52,7 +52,7 @@ test.describe("家族への招待", () => {
             .getByLabel("パスワード")
             .fill(process.env.E2E_TEST_PASSWORD ?? "");
         await page
-            .getByRole("button", { name: "ログイン", exact: true })
+            .getByRole("button", { name: "ログインする", exact: true })
             .click();
 
         await expect(page).toHaveURL(/\/top$/, { timeout: 15_000 });

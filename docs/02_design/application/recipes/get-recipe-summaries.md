@@ -26,7 +26,7 @@ top/page.tsx
 
 | 層 | パス | 役割 |
 | --- | --- | --- |
-| usecase | `src/usecase/recipe/get-recipe-summaries-usecase.ts` | 一覧と印の合成 |
+| usecase | `src/application/recipe/get-recipe-summaries-usecase.ts` | 一覧と印の合成 |
 | page | `src/app/top/page.tsx` | 署名 URL、ヒーロー |
 
 可視性は `recipe_summaries` と RLS。お気に入りの意味は [favorite.md](../../domain/favorite.md)。

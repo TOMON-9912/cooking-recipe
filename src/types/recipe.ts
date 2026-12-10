@@ -1,5 +1,5 @@
-import type { RecipeSummary } from "@/domain/models/recipe/recipe-summary";
-import type { Recipe } from "@/domain/models/recipe/recipe";
+import type { RecipeSummary } from "@/domain/recipe/recipe-summary";
+import type { Recipe } from "@/domain/recipe/recipe";
 
 /** レシピサマリー + お気に入りフラグ + 署名 URL（トップ画面で使用） */
 export type RecipeSummaryWithFavorite = RecipeSummary & {

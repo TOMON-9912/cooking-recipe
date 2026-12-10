@@ -9,7 +9,7 @@ import {
     UtensilsCrossed,
     type LucideIcon,
 } from "lucide-react";
-import type { ProfileAvatarIconKey } from "@/domain/models/profile/profile";
+import type { ProfileAvatarIconKey } from "@/domain/profile/profile";
 
 /** 既定アイコンの表示ラベル */
 export const PROFILE_AVATAR_ICON_LABELS: Record<ProfileAvatarIconKey, string> = {
@@ -36,4 +36,4 @@ export const PROFILE_AVATAR_ICONS: Record<ProfileAvatarIconKey, LucideIcon> = {
 };
 
 /** プロフィール作成フォームのデフォルトアイコン */
-export const DEFAULT_PROFILE_AVATAR_ICON: ProfileAvatarIconKey = "user";
+export const DEFAULT_PROFILE_AVATAR_ICON: ProfileAvatarIconKey = "chef-hat";

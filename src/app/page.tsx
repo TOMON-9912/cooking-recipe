@@ -1,4 +1,4 @@
-import { LandingPage } from "@/presentation/components/landing/LandingPage";
+import { LandingPage } from "@/features/landing/components/LandingPage";
 
 /**
  * 公開トップ。ヘッダーはランディング側のものを使う。

@@ -6,10 +6,10 @@
 
 | パス | 種類 | 関与 | 主要 symbol | 概要 |
 | --- | --- | --- | --- | --- |
-| `src/usecase/recipe/update-recipe-usecase.ts` | usecase | 専用 | `updateRecipeUsecase` | |
+| `src/application/recipe/update-recipe-usecase.ts` | usecase | 専用 | `updateRecipeUsecase` | |
 | `src/app/recipe/[id]/edit/action.ts` | action | 専用 | `updateRecipeAction` | |
 | `src/app/recipe/[id]/edit/page.tsx` | page | 専用 | | 作者以外 404 |
-| `src/presentation/components/recipe/RecipeForm.tsx` | component | 共用 | | `recipe-create` でも使用 |
+| `src/features/recipe/components/RecipeForm.tsx` | component | 共用 | | `recipe-create` でも使用 |
 
 ## データベース
 

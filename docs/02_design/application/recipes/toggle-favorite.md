@@ -26,7 +26,7 @@ top/action.ts（toggleFavoriteAction）
 
 | 層 | パス | 役割 |
 | --- | --- | --- |
-| usecase | `src/usecase/recipe/toggle-favorite-usecase.ts` | トグル |
+| usecase | `src/application/recipe/toggle-favorite-usecase.ts` | トグル |
 | app | `src/app/top/action.ts` | deps、revalidate |
 
 ドメインは [favorite.md](../../domain/favorite.md)。
