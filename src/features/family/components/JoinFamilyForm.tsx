@@ -29,14 +29,12 @@ export function JoinFamilyForm({ invites, selectedInviteId }: Props) {
 
     return (
         <form action={formAction} className="space-y-4">
-            <fieldset className="space-y-3">
-                <legend className="text-sm font-medium text-gray-900">
-                    参加する家族
-                </legend>
+            <fieldset className="space-y-3 rounded-[2rem] bg-white p-6 shadow-sm">
+                <legend className="text-sm font-bold text-amber-700">招待</legend>
                 {invites.map((invite) => (
                     <label
                         key={invite.id}
-                        className="flex items-start gap-3 rounded-lg border border-gray-100 bg-white p-4"
+                        className="flex items-start gap-3"
                     >
                         <input
                             type="radio"
@@ -46,7 +44,7 @@ export function JoinFamilyForm({ invites, selectedInviteId }: Props) {
                             className="mt-1"
                         />
                         <span>
-                            <span className="block text-sm font-medium text-gray-900">
+                            <span className="block text-2xl font-black text-stone-900">
                                 {invite.familyName}
                             </span>
                             <span className="block text-sm text-gray-500">
@@ -62,7 +60,7 @@ export function JoinFamilyForm({ invites, selectedInviteId }: Props) {
             <Button
                 type="submit"
                 disabled={isPending}
-                className="px-6 py-3 h-auto bg-emerald-600 hover:bg-emerald-700 rounded-lg font-semibold"
+                className="h-14 w-full rounded-full bg-emerald-600 text-lg font-bold hover:bg-emerald-700"
             >
                 {isPending ? "参加しています..." : "この家族に参加する"}
             </Button>

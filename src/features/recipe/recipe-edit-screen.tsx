@@ -32,10 +32,10 @@ export async function RecipeEditScreen({ params }: Props) {
     : undefined;
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-gray-50">
-      <div className="w-full max-w-3xl mx-auto px-4 py-6 space-y-2">
-        <h1 className="text-2xl font-bold text-gray-900">レシピを編集</h1>
-        <p className="text-sm text-gray-600">内容を直して、家族のレシピ帳に残します</p>
+    <div className="min-h-[calc(100vh-4rem)]">
+      <div className="mx-auto w-full max-w-3xl space-y-2 px-4 py-8 sm:px-8">
+        <h1 className="text-3xl font-black text-stone-900">レシピの編集</h1>
+        <p className="text-base leading-relaxed">内容を直して保存します。</p>
       </div>
       <div className="w-full max-w-3xl mx-auto px-4 pb-12">
         <RecipeForm recipe={recipe} thumbnailUrl={thumbnailUrl} />

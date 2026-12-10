@@ -49,9 +49,7 @@ export function RecipeIngredientsSection({
 
     return (
         <section className="space-y-3">
-            <h2 className="text-base font-semibold text-foreground border-b border-border pb-2">
-                材料 <span className="text-destructive">*</span>
-            </h2>
+            <h2 className="text-xl font-black text-stone-900">材料</h2>
             <div className="space-y-2">
                 {ingredients.map((ing, index) => (
                     <div
@@ -62,14 +60,26 @@ export function RecipeIngredientsSection({
                         onDrop={(e) => handleDrop(e, index)}
                         onDragEnd={handleDragEnd}
                         className={cn(
-                            "flex items-center gap-3 p-3 rounded-lg border transition-all bg-card",
-                            draggedIndex === index ? "border-primary bg-primary/5 opacity-80" : "border-border hover:border-muted-foreground/50"
+                            "space-y-3 rounded-[2rem] border border-stone-200 bg-white p-4",
+                            draggedIndex === index && "border-emerald-600 opacity-80"
                         )}
                     >
-                        <div className="cursor-move text-muted-foreground hover:text-foreground shrink-0">
-                            <GripVertical className="size-5" />
+                        <div className="flex items-center justify-between">
+                            <div className="cursor-move text-stone-400">
+                                <GripVertical className="size-5" />
+                            </div>
+                            {ingredients.length > 1 && (
+                                <Button
+                                    type="button"
+                                    variant="ghost"
+                                    onClick={() => onRemoveIngredient(ing.id)}
+                                    className="text-stone-500 hover:text-rose-600"
+                                >
+                                    削除
+                                </Button>
+                            )}
                         </div>
-                        <div className="flex-1 grid grid-cols-12 gap-2 min-w-0">
+                        <div className="space-y-3">
                             <Input
                                 value={ing.name}
                                 onChange={(e) =>
@@ -78,44 +88,38 @@ export function RecipeIngredientsSection({
                                     )
                                 }
                                 placeholder="材料名"
-                                className="col-span-6"
+                                aria-label="材料名"
+                                className="h-12"
                             />
-                            <Input
-                                value={ing.quantity}
-                                onChange={(e) =>
-                                    onIngredientsChange((prev) =>
-                                        prev.map((v) => (v.id === ing.id ? { ...v, quantity: e.target.value } : v))
-                                    )
-                                }
-                                placeholder="量"
-                                className="col-span-3"
-                            />
-                            <Input
-                                value={ing.unit}
-                                onChange={(e) =>
-                                    onIngredientsChange((prev) =>
-                                        prev.map((v) => (v.id === ing.id ? { ...v, unit: e.target.value } : v))
-                                    )
-                                }
-                                placeholder="単位"
-                                className="col-span-2"
-                            />
+                            <div className="grid grid-cols-2 gap-3">
+                                <Input
+                                    value={ing.quantity}
+                                    onChange={(e) =>
+                                        onIngredientsChange((prev) =>
+                                            prev.map((v) => (v.id === ing.id ? { ...v, quantity: e.target.value } : v))
+                                        )
+                                    }
+                                    placeholder="数量"
+                                    aria-label="数量"
+                                    className="h-12"
+                                />
+                                <Input
+                                    value={ing.unit}
+                                    onChange={(e) =>
+                                        onIngredientsChange((prev) =>
+                                            prev.map((v) => (v.id === ing.id ? { ...v, unit: e.target.value } : v))
+                                        )
+                                    }
+                                    placeholder="単位"
+                                    aria-label="単位"
+                                    className="h-12"
+                                />
+                            </div>
                         </div>
-                        {ingredients.length > 1 && (
-                            <Button
-                                type="button"
-                                variant="ghost"
-                                size="icon-sm"
-                                onClick={() => onRemoveIngredient(ing.id)}
-                                className="shrink-0 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
-                            >
-                                ×
-                            </Button>
-                        )}
                     </div>
                 ))}
             </div>
-            <Button type="button" variant="outline" className="w-full border-dashed" onClick={onAddIngredient}>
+            <Button type="button" variant="outline" className="h-14 w-full rounded-full border-emerald-200 text-emerald-800" onClick={onAddIngredient}>
                 <Plus className="size-4" /> 材料を追加
             </Button>
             <p className="text-xs text-muted-foreground">ドラッグ&ドロップで順番を入れ替えられます</p>

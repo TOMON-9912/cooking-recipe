@@ -12,20 +12,17 @@ type Props = {
   onFavoriteToggled: (recipeId: string, isFavorited: boolean) => void;
 };
 
-const placeholderEmojis = ["🍛", "🍲", "🥘", "🍜", "🍳", "🥗", "🍙", "🍤"];
-
-function getPlaceholderEmoji(id: string) {
-  let hash = 0;
-  for (let i = 0; i < id.length; i++) {
-    hash = (hash << 5) - hash + id.charCodeAt(i);
-  }
-  return placeholderEmojis[Math.abs(hash) % placeholderEmojis.length];
-}
-
+/**
+ * 検索結果のレシピカード。
+ *
+ * @param props.recipe レシピの概要
+ * @param props.onFavoriteToggled お気に入りが変わったとき
+ * @returns レシピカード
+ */
 export function RecipeCard({ recipe, onFavoriteToggled }: Props) {
   return (
     <Link href={`/recipe/${recipe.id}`} className="block group">
-      <div className="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 h-full flex flex-col">
+      <div className="flex h-full flex-col overflow-hidden rounded-[2rem] bg-white shadow-sm transition-all duration-300 hover:shadow-lg">
         {/* サムネイル */}
         <div className="relative aspect-[4/3] w-full overflow-hidden">
           {recipe.thumbnailUrl ? (
@@ -37,11 +34,7 @@ export function RecipeCard({ recipe, onFavoriteToggled }: Props) {
               className="object-cover group-hover:scale-105 transition-transform duration-500"
             />
           ) : (
-            <div className="w-full h-full bg-gradient-to-br from-emerald-50 via-amber-50 to-orange-50 flex items-center justify-center">
-              <span className="text-5xl opacity-60 group-hover:scale-110 transition-transform duration-300">
-                {getPlaceholderEmoji(recipe.id)}
-              </span>
-            </div>
+            <div className="h-full w-full bg-amber-100" />
           )}
           {/* オーバーレイのお気に入りボタン */}
           <div className="absolute top-3 right-3">

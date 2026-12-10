@@ -36,4 +36,4 @@ export const PROFILE_AVATAR_ICONS: Record<ProfileAvatarIconKey, LucideIcon> = {
 };
 
 /** プロフィール作成フォームのデフォルトアイコン */
-export const DEFAULT_PROFILE_AVATAR_ICON: ProfileAvatarIconKey = "user";
+export const DEFAULT_PROFILE_AVATAR_ICON: ProfileAvatarIconKey = "chef-hat";

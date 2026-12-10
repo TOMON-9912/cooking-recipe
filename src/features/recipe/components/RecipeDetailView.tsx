@@ -23,7 +23,7 @@ export function RecipeDetailView({ recipe, thumbnailUrl, canEdit }: Props) {
     <div className="space-y-6">
       <div className="space-y-3">
         <div className="flex items-start justify-between gap-4">
-          <h1 className="text-2xl font-bold text-gray-900">{recipe.title}</h1>
+          <h1 className="text-3xl font-black leading-snug text-stone-900 sm:text-4xl">{recipe.title}</h1>
           {canEdit && (
             <Link
               href={`/recipe/${recipe.id}/edit`}

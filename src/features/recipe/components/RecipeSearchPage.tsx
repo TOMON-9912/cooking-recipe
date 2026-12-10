@@ -29,11 +29,9 @@ export function RecipeSearchPage({
   return (
     <div className="space-y-8">
       <header className="space-y-2">
-        <h1 className="text-2xl font-bold text-gray-900 font-serif">
-          条件を入れてレシピを探す
-        </h1>
-        <p className="text-sm text-gray-500">
-          キーワードはタイトル・説明に含まれるものを表示します。カテゴリは任意です。
+        <h1 className="text-3xl font-black text-stone-900">レシピ検索</h1>
+        <p className="text-base leading-relaxed">
+          キーワードはタイトルと説明から探します。カテゴリは任意です。
         </p>
       </header>
 
@@ -41,7 +39,7 @@ export function RecipeSearchPage({
         key={formKey}
         method="get"
         action="/recipe/search"
-        className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 space-y-4"
+        className="space-y-4 rounded-[2rem] bg-white p-5 shadow-sm sm:p-6"
       >
         <div className="space-y-2">
           <label
@@ -55,7 +53,7 @@ export function RecipeSearchPage({
             name="q"
             type="search"
             defaultValue={initialKeyword}
-            placeholder="例: カレー、スープ"
+            placeholder="肉じゃが"
             className="rounded-md"
             autoComplete="off"
           />
@@ -66,7 +64,7 @@ export function RecipeSearchPage({
             htmlFor="search-category"
             className="text-sm font-medium text-gray-700"
           >
-            カテゴリ（任意）
+            カテゴリ
           </label>
           <select
             id="search-category"
@@ -86,7 +84,7 @@ export function RecipeSearchPage({
         <div className="pt-2">
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-emerald-600 text-white font-semibold rounded-lg hover:bg-emerald-700 transition-colors w-full sm:w-auto"
+            className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-emerald-600 text-lg font-bold text-white hover:bg-emerald-700 sm:w-auto sm:px-10"
           >
             <Search className="w-5 h-5" />
             検索する
@@ -106,7 +104,7 @@ export function RecipeSearchPage({
                 条件に一致するレシピがありませんでした
               </p>
               <p className="text-sm text-gray-500 max-w-sm mx-auto">
-                別のキーワードやカテゴリを試すか、トップの一覧から探してみてください。
+                別のキーワードやカテゴリを試してください。
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
                 <Link

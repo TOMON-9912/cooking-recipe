@@ -24,18 +24,18 @@ test.describe("認証画面の導線", () => {
     await page.goto("/login");
 
     // ヘッダーにも同名リンクがあるため、本文（main）内のリンクを使う
-    await page.getByRole("main").getByRole("link", { name: "新規登録" }).click();
+    await page.getByRole("main").getByRole("link", { name: "会員登録" }).click();
 
     await expect(page).toHaveURL(/\/signup$/);
     await expect(
-      page.getByRole("heading", { name: "アカウント作成" }),
+      page.getByRole("heading", { name: "会員登録" }),
     ).toBeVisible();
   });
 
   test("新規登録画面からログイン画面へ戻れる", async ({ page }) => {
     await page.goto("/signup");
 
-    await page.getByRole("main").getByRole("link", { name: "ログイン" }).click();
+    await page.getByRole("main").getByRole("link", { name: "ログインする" }).click();
 
     await expect(page).toHaveURL(/\/login$/);
     await expect(page.getByRole("heading", { name: "ログイン" })).toBeVisible();

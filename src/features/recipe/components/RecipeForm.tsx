@@ -262,19 +262,10 @@ export function RecipeForm({ recipe, thumbnailUrl }: Props) {
                     <p className="text-sm text-destructive text-center">{error}</p>
                 )}
 
-                <section className="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-4 border-t border-border">
-                    <Button
-                        type="button"
-                        variant="outline"
-                        className="order-2 sm:order-1"
-                        disabled={isPending}
-                        onClick={() => handleSubmit(true)}
-                    >
-                        {isPending ? "保存中..." : draftLabel}
-                    </Button>
+                <section className="flex flex-col gap-3 pt-4">
                     <Button
                         type="submit"
-                        className="order-1 sm:order-2 bg-emerald-600 hover:bg-emerald-700 focus-visible:ring-emerald-500"
+                        className="h-14 w-full rounded-full bg-emerald-600 text-lg font-bold hover:bg-emerald-700 focus-visible:ring-emerald-500 sm:w-auto sm:px-10"
                         disabled={isPending}
                     >
                         {isPending
@@ -282,6 +273,15 @@ export function RecipeForm({ recipe, thumbnailUrl }: Props) {
                                 ? "保存中..."
                                 : "登録中..."
                             : submitLabel}
+                    </Button>
+                    <Button
+                        type="button"
+                        variant="outline"
+                        className="h-14 w-full rounded-full border-emerald-200 text-emerald-800 sm:w-auto sm:px-10"
+                        disabled={isPending}
+                        onClick={() => handleSubmit(true)}
+                    >
+                        {isPending ? "保存中..." : draftLabel}
                     </Button>
                 </section>
                 </CardContent>
