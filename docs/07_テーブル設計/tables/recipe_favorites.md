@@ -1,3 +1,8 @@
+---
+aside: false
+pageClass: table-doc-page
+---
+
 # recipe_favorites テーブル
 
 ## 概要
@@ -31,22 +36,74 @@
 
 ## RLS
 
-### SELECT
+<RlsTable>
+<RlsRow operation="SELECT">
+<template #condition>
 
-- **users can select own favorites** — `user_id = auth.uid()`
+- 本人のお気に入りのみ
 
-### INSERT
+</template>
+<template #sql>
 
-- **users can insert own favorites** — `user_id = auth.uid()`
+```sql
+alter policy "users can select own favorites"
+on "public"."recipe_favorites"
+to public
+using (
+  (user_id = auth.uid())
+);
+```
 
-### UPDATE
+</template>
+</RlsRow>
+<RlsRow operation="INSERT">
+<template #condition>
 
-- ポリシーなし
+- 本人の行のみ
 
-### DELETE
+</template>
+<template #sql>
 
-- **users can delete own favorites** — `user_id = auth.uid()`
+```sql
+alter policy "users can insert own favorites"
+on "public"."recipe_favorites"
+to public
+with check (
+  (user_id = auth.uid())
+);
+```
+
+</template>
+</RlsRow>
+<RlsRow operation="UPDATE">
+<template #condition>
+
+- 許可しない
+
+</template>
+</RlsRow>
+<RlsRow operation="DELETE">
+<template #condition>
+
+- 本人のお気に入りのみ
+
+</template>
+<template #sql>
+
+```sql
+alter policy "users can delete own favorites"
+on "public"."recipe_favorites"
+to public
+using (
+  (user_id = auth.uid())
+);
+```
+
+</template>
+</RlsRow>
+</RlsTable>
 
 ## 設計上の補足
 
-お気に入り一覧取得時は `recipes` と JOIN し、削除済み・権限外レシピは結果から除外する。
+- お気に入り一覧取得時は `recipes` と JOIN し、削除済み・権限外レシピは結果から除外する
+- お気に入りの ON/OFF は INSERT と DELETE で表現するため UPDATE ポリシーは置かない

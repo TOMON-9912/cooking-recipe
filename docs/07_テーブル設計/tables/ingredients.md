@@ -1,3 +1,8 @@
+---
+aside: false
+pageClass: table-doc-page
+---
+
 # ingredients テーブル
 
 ## 概要
@@ -31,22 +36,86 @@
 
 ## RLS
 
-### SELECT
+<RlsTable>
+<RlsRow operation="SELECT">
+<template #condition>
 
-- **authenticated users can select ingredients** — ログイン済みユーザー
+- ログイン済みユーザー
 
-### INSERT
+</template>
+<template #sql>
 
-- **no direct insert on ingredients** — 常に拒否（サーバー側で正規化して登録）
+```sql
+alter policy "authenticated users can select ingredients"
+on "public"."ingredients"
+to public
+using (
+  (auth.uid() IS NOT NULL)
+);
+```
 
-### UPDATE
+</template>
+</RlsRow>
+<RlsRow operation="INSERT">
+<template #condition>
 
-- **no direct update on ingredients** — 常に拒否
+- 許可しない
 
-### DELETE
+</template>
+<template #sql>
 
-- **no direct delete on ingredients** — 常に拒否
+```sql
+alter policy "no direct insert on ingredients"
+on "public"."ingredients"
+to public
+with check (
+  false
+);
+```
+
+</template>
+</RlsRow>
+<RlsRow operation="UPDATE">
+<template #condition>
+
+- 許可しない
+
+</template>
+<template #sql>
+
+```sql
+alter policy "no direct update on ingredients"
+on "public"."ingredients"
+to public
+using (
+  false
+);
+```
+
+</template>
+</RlsRow>
+<RlsRow operation="DELETE">
+<template #condition>
+
+- 許可しない
+
+</template>
+<template #sql>
+
+```sql
+alter policy "no direct delete on ingredients"
+on "public"."ingredients"
+to public
+using (
+  false
+);
+```
+
+</template>
+</RlsRow>
+</RlsTable>
 
 ## 設計上の補足
 
-レシピ上の表示名は `recipe_ingredients.name` に保持し、マスター未紐づけでもレシピ登録できる。
+- レシピ上の表示名は `recipe_ingredients.name` に保持し、マスター未紐づけでもレシピ登録できる
+- INSERT / UPDATE / DELETE はサービスロール（サーバー側での正規化登録）・マイグレーションのみで管理する

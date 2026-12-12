@@ -1,3 +1,8 @@
+---
+aside: false
+pageClass: table-doc-page
+---
+
 # profiles テーブル
 
 ## 概要
@@ -33,22 +38,75 @@
 
 ## RLS
 
-### SELECT
+<RlsTable>
+<RlsRow operation="SELECT">
+<template #condition>
 
-- **users can select own or same family profiles** — 自分、または `is_same_family(id)` が true のユーザー
+- 本人のプロフィール
+- 同じ家族メンバーのプロフィール
 
-### INSERT
+</template>
+<template #sql>
 
-- **users can insert own profile** — `id = auth.uid()`
+```sql
+alter policy "users can select own or same family profiles"
+on "public"."profiles"
+to public
+using (
+  (id = auth.uid()) or is_same_family(id)
+);
+```
 
-### UPDATE
+</template>
+</RlsRow>
+<RlsRow operation="INSERT">
+<template #condition>
 
-- **users can update own profile** — `id = auth.uid()`
+- 本人の行のみ
 
-### DELETE
+</template>
+<template #sql>
 
-- ポリシーなし（Auth ユーザー削除に CASCADE）
+```sql
+alter policy "users can insert own profile"
+on "public"."profiles"
+to public
+with check (
+  (id = auth.uid())
+);
+```
+
+</template>
+</RlsRow>
+<RlsRow operation="UPDATE">
+<template #condition>
+
+- 本人のみ
+
+</template>
+<template #sql>
+
+```sql
+alter policy "users can update own profile"
+on "public"."profiles"
+to public
+using (
+  (id = auth.uid())
+);
+```
+
+</template>
+</RlsRow>
+<RlsRow operation="DELETE">
+<template #condition>
+
+- 許可しない
+
+</template>
+</RlsRow>
+</RlsTable>
 
 ## 設計上の補足
 
-メールアドレス・パスワード・ゲスト判定などは **`auth.users`**（アプリからは Auth API）。家族内で見せる名前・アイコンだけを **`profiles`** に保持する。
+- メールアドレス・パスワード・ゲスト判定などは **`auth.users`**（アプリからは Auth API）。家族内で見せる名前・アイコンだけを **`profiles`** に保持する
+- DELETE ポリシーは置かず、Auth ユーザー削除時の `ON DELETE CASCADE` で削除する

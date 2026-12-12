@@ -1,3 +1,8 @@
+---
+aside: false
+pageClass: table-doc-page
+---
+
 # family_members テーブル
 
 ## 概要
@@ -32,22 +37,62 @@
 
 ## RLS
 
-### SELECT
+<RlsTable>
+<RlsRow operation="SELECT">
+<template #condition>
 
-- **members can select family members** — `family_id ∈ get_my_family_ids()`
+- 自分が所属している家族のメンバー
 
-### INSERT
+</template>
+<template #sql>
 
-- ポリシーなし
+```sql
+alter policy "members can select family members"
+on "public"."family_members"
+to public
+using (
+  (family_id in (select get_my_family_ids()))
+);
+```
 
-### UPDATE
+</template>
+</RlsRow>
+<RlsRow operation="INSERT">
+<template #condition>
 
-- ポリシーなし
+- 許可しない
 
-### DELETE
+</template>
+</RlsRow>
+<RlsRow operation="UPDATE">
+<template #condition>
 
-- **users can leave families** — `user_id = auth.uid()`
+- 許可しない
+
+</template>
+</RlsRow>
+<RlsRow operation="DELETE">
+<template #condition>
+
+- 本人の所属レコードのみ
+
+</template>
+<template #sql>
+
+```sql
+alter policy "users can leave families"
+on "public"."family_members"
+to public
+using (
+  (user_id = auth.uid())
+);
+```
+
+</template>
+</RlsRow>
+</RlsTable>
 
 ## 設計上の補足
 
-承認時の人数上限は、`approve_family_invite` が家族行をロックして拒否する（join-family.md）。
+- 承認時の人数上限は、`approve_family_invite` が家族行をロックして拒否する
+- INSERT は直接許可せず、`create_family` / `approve_family_invite` 経由のみ。DELETE は家族からの脱退用

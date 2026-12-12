@@ -1,3 +1,8 @@
+---
+aside: false
+pageClass: table-doc-page
+---
+
 # accessible_recipe_ids ビュー
 
 ## 概要
@@ -28,15 +33,38 @@
 
 ## RLS
 
-ビュー自体に RLS はない。評価時に `recipes` の SELECT ポリシー（作者の全件 + 家族の公開レシピ）が適用される。
+ビュー自体に RLS はない。評価時に基底テーブル `recipes` の SELECT ポリシー（作者の全件 + 家族の公開レシピ）が適用される。
 
-### SELECT
+<RlsTable>
+<RlsRow operation="SELECT">
+<template #condition>
 
-- 上記のとおり `recipes` RLS に従う
+- 基底テーブル `recipes` の SELECT ポリシーに従う
 
-### INSERT / UPDATE / DELETE
+</template>
+</RlsRow>
+<RlsRow operation="INSERT">
+<template #condition>
 
-- 不可（ビュー定義に DML なし）
+- 許可しない
+
+</template>
+</RlsRow>
+<RlsRow operation="UPDATE">
+<template #condition>
+
+- 許可しない
+
+</template>
+</RlsRow>
+<RlsRow operation="DELETE">
+<template #condition>
+
+- 許可しない
+
+</template>
+</RlsRow>
+</RlsTable>
 
 ## 設計上の補足
 

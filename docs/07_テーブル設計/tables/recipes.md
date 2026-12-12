@@ -1,3 +1,8 @@
+---
+aside: false
+pageClass: table-doc-page
+---
+
 # recipes テーブル
 
 ## 概要
@@ -38,22 +43,99 @@
 
 ## RLS
 
-### SELECT
+<RlsTable>
+<RlsRow operation="SELECT">
+<template #condition>
 
-- **authors can select own recipes** — `author_id = auth.uid()`
-- **family members can select published recipes** — `is_draft = false` かつ作者と同じ家族（`family_members` の EXISTS）
+- 自分が作成したレシピ（下書き含む）
+- 同じ家族メンバーが作成した公開レシピ
 
-### INSERT
+</template>
+<template #sql>
 
-- **authenticated users can insert recipes** — `author_id = auth.uid()`
+```sql
+alter policy "authors can select own recipes"
+on "public"."recipes"
+to public
+using (
+  (author_id = auth.uid())
+);
 
-### UPDATE
+alter policy "family members can select published recipes"
+on "public"."recipes"
+to public
+using (
+  (is_draft = false)
+  and exists (
+    select 1
+    from family_members fm_self
+    join family_members fm_a on fm_self.family_id = fm_a.family_id
+    where fm_self.user_id = auth.uid()
+      and fm_a.user_id = recipes.author_id
+  )
+);
+```
 
-- **authors can update own recipes** — `author_id = auth.uid()`（家族メンバーによる更新は不可。`20260913000003`）
+</template>
+</RlsRow>
+<RlsRow operation="INSERT">
+<template #condition>
 
-### DELETE
+- 作成者が本人のレシピ
 
-- **authors can delete own recipes** — `author_id = auth.uid()`（家族メンバーによる削除は不可。`20260913000003`）
+</template>
+<template #sql>
+
+```sql
+alter policy "authenticated users can insert recipes"
+on "public"."recipes"
+to public
+with check (
+  (author_id = auth.uid())
+);
+```
+
+</template>
+</RlsRow>
+<RlsRow operation="UPDATE">
+<template #condition>
+
+- 作成者本人
+
+</template>
+<template #sql>
+
+```sql
+alter policy "authors can update own recipes"
+on "public"."recipes"
+to public
+using (
+  (author_id = auth.uid())
+);
+```
+
+</template>
+</RlsRow>
+<RlsRow operation="DELETE">
+<template #condition>
+
+- 作成者本人
+
+</template>
+<template #sql>
+
+```sql
+alter policy "authors can delete own recipes"
+on "public"."recipes"
+to public
+using (
+  (author_id = auth.uid())
+);
+```
+
+</template>
+</RlsRow>
+</RlsTable>
 
 ## 設計上の補足
 

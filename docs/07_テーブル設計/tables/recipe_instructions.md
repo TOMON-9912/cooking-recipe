@@ -1,3 +1,8 @@
+---
+aside: false
+pageClass: table-doc-page
+---
+
 # recipe_instructions テーブル
 
 ## 概要
@@ -34,21 +39,103 @@
 
 ## RLS
 
-### SELECT
+<RlsTable>
+<RlsRow operation="SELECT">
+<template #condition>
 
-- **users can select accessible recipe instructions** — `accessible_recipe_ids` 経由
+- 閲覧可能なレシピの調理手順
 
-### INSERT
+</template>
+<template #sql>
 
-- **authors can insert recipe instructions** — 対象レシピの作者のみ
+```sql
+alter policy "users can select accessible recipe instructions"
+on "public"."recipe_instructions"
+to public
+using (
+  exists (
+    select 1
+    from accessible_recipe_ids
+    where id = recipe_instructions.recipe_id
+  )
+);
+```
 
-### UPDATE
+</template>
+</RlsRow>
+<RlsRow operation="INSERT">
+<template #condition>
 
-- **authors can update own recipe instructions** — 対象レシピの作者のみ（`20260913000003`）
+- 対象レシピの作成者本人
 
-### DELETE
+</template>
+<template #sql>
 
-- **authors can delete own recipe instructions** — 対象レシピの作者のみ（`20260913000003`）
+```sql
+alter policy "authors can insert recipe instructions"
+on "public"."recipe_instructions"
+to public
+with check (
+  exists (
+    select 1
+    from recipes r
+    where r.id = recipe_instructions.recipe_id
+      and r.author_id = auth.uid()
+  )
+);
+```
+
+</template>
+</RlsRow>
+<RlsRow operation="UPDATE">
+<template #condition>
+
+- 対象レシピの作成者本人
+
+</template>
+<template #sql>
+
+```sql
+alter policy "authors can update own recipe instructions"
+on "public"."recipe_instructions"
+to public
+using (
+  exists (
+    select 1
+    from recipes r
+    where r.id = recipe_instructions.recipe_id
+      and r.author_id = auth.uid()
+  )
+);
+```
+
+</template>
+</RlsRow>
+<RlsRow operation="DELETE">
+<template #condition>
+
+- 対象レシピの作成者本人
+
+</template>
+<template #sql>
+
+```sql
+alter policy "authors can delete own recipe instructions"
+on "public"."recipe_instructions"
+to public
+using (
+  exists (
+    select 1
+    from recipes r
+    where r.id = recipe_instructions.recipe_id
+      and r.author_id = auth.uid()
+  )
+);
+```
+
+</template>
+</RlsRow>
+</RlsTable>
 
 ## 設計上の補足
 

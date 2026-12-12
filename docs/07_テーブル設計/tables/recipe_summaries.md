@@ -1,3 +1,8 @@
+---
+aside: false
+pageClass: table-doc-page
+---
+
 # recipe_summaries ビュー
 
 ## 概要
@@ -38,13 +43,38 @@
 
 ## RLS
 
-### SELECT
+ビュー自体に RLS はない。評価時に基底テーブル `recipes` および JOIN 先の RLS が適用される。
 
-- 基底 `recipes` および JOIN 先の RLS に従い、閲覧可能なレシピのみ行が返る
+<RlsTable>
+<RlsRow operation="SELECT">
+<template #condition>
 
-### INSERT / UPDATE / DELETE
+- 基底テーブル `recipes` および JOIN 先の RLS に従う
 
-- 不可
+</template>
+</RlsRow>
+<RlsRow operation="INSERT">
+<template #condition>
+
+- 許可しない
+
+</template>
+</RlsRow>
+<RlsRow operation="UPDATE">
+<template #condition>
+
+- 許可しない
+
+</template>
+</RlsRow>
+<RlsRow operation="DELETE">
+<template #condition>
+
+- 許可しない
+
+</template>
+</RlsRow>
+</RlsTable>
 
 ## 設計上の補足
 

@@ -1,3 +1,8 @@
+---
+aside: false
+pageClass: table-doc-page
+---
+
 # families テーブル
 
 ## 概要
@@ -31,21 +36,62 @@
 
 ## RLS
 
-### SELECT
+<RlsTable>
+<RlsRow operation="SELECT">
+<template #condition>
 
-- **members can select own families** — `id ∈ get_my_family_ids()` または `owner_id = auth.uid()`（作成直後メンバー未登録時の閲覧用、`20260622000001`）
+- 所属している家族
+- 自分がオーナーの家族
 
-### INSERT
+</template>
+<template #sql>
 
-- ポリシーなし
+```sql
+alter policy "members can select own families"
+on "public"."families"
+to public
+using (
+  (id in (select get_my_family_ids()))
+  or (owner_id = auth.uid())
+);
+```
 
-### UPDATE
+</template>
+</RlsRow>
+<RlsRow operation="INSERT">
+<template #condition>
 
-- **owner can update family** — `owner_id = auth.uid()`
+- 許可しない
 
-### DELETE
+</template>
+</RlsRow>
+<RlsRow operation="UPDATE">
+<template #condition>
 
-- ポリシーなし（オーナー削除時 CASCADE 等は Auth / バッチ側）
+- 家族のオーナー本人
+
+</template>
+<template #sql>
+
+```sql
+alter policy "owner can update family"
+on "public"."families"
+to public
+using (
+  (owner_id = auth.uid())
+);
+```
+
+</template>
+</RlsRow>
+<RlsRow operation="DELETE">
+<template #condition>
+
+- 許可しない
+
+</template>
+</RlsRow>
+</RlsTable>
 
 ## DB 関数
 
@@ -57,4 +103,6 @@
 
 ## 設計上の補足
 
-メンバー所属は `family_members`。RLS ヘルパー `get_my_family_ids()` / `is_same_family()` は [006-rls-helper-functions.md](../../10_ADR/006_RLSヘルパー関数.md) を参照。
+- メンバー所属は `family_members`。RLS ヘルパー `get_my_family_ids()` / `is_same_family()` は [ADR 006](../../10_ADR/006_RLSヘルパー関数.md) を参照
+- SELECT に `owner_id = auth.uid()` を含めるのは、作成直後でメンバー未登録の瞬間でも閲覧できるようにするため
+- INSERT は直接許可せず、DB 関数 `create_family` 経由のみ。DELETE も直接許可せず、オーナー削除時の `ON DELETE CASCADE` 等で削除する

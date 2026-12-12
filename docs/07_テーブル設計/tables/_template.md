@@ -1,3 +1,8 @@
+---
+aside: false
+pageClass: table-doc-page
+---
+
 # {table_or_view} テーブル
 
 <!--
@@ -33,21 +38,48 @@
 
 ## RLS
 
-### SELECT
+<RlsTable>
+<RlsRow operation="SELECT">
+<template #condition>
 
--
+- 誰がどの行を閲覧できるかを日本語で書く
 
-### INSERT
+</template>
+<template #sql>
 
--
+```sql
+alter policy "policy name"
+on "public"."table_name"
+to public
+using (
+  ...
+);
+```
 
-### UPDATE
+</template>
+</RlsRow>
+<RlsRow operation="INSERT">
+<template #condition>
 
--
+- 許可しない
 
-### DELETE
+</template>
+</RlsRow>
+<RlsRow operation="UPDATE">
+<template #condition>
 
--
+- 許可しない
+
+</template>
+</RlsRow>
+<RlsRow operation="DELETE">
+<template #condition>
+
+- 許可しない
+
+</template>
+</RlsRow>
+</RlsTable>
 
 ## 設計上の補足
 

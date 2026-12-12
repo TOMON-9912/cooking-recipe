@@ -44,6 +44,7 @@ description: Writes only Architecture, database, and ADR for a planned slice who
 - 不変条件は database で閉じる。制約、RLS（変えてよい列まで）、検証付きの `security definer` 関数のいずれか。usecase だけの説明で終えない
 - `security definer` を出すなら、関数名、`GRANT EXECUTE` の相手、`search_path` を ADR 006 に合わせて書く
 - 同時実行で破れる条件は、破りうる操作のすべてで同じ閉じ方を指す。決められないなら止まって聞く
+- 自明な前提は書かない（例: RLS が通常セッションに適用されることは前提のため、「通常セッションからの〜」「クライアントからの〜」といった冗長・誤解を招く表現は避け、特権経路があるときだけ「サービスロール・マイグレーションのみで管理する」のように簡潔に書く）
 
 ## テーブル定義
 

@@ -1,3 +1,8 @@
+---
+aside: false
+pageClass: table-doc-page
+---
+
 # family_invites テーブル
 
 ## 概要
@@ -37,26 +42,57 @@
 
 - `used_by` と `used_at` は両方 NULL か、両方 NOT NULL
 - 使用済み（`used_at` が NOT NULL）と取り消し済み（`revoked_at` が NOT NULL）は同時に立てない
-- 宛先の期限内未使用の一意は、部分 UNIQUE に `now()` を書けないため制約にしない。発行用 DB 関数 `create_family_invite` が家族行をロックしてから拒否する。クライアントの直 INSERT はポリシー無しで通さない（FR-15）
+- 宛先の期限内未使用の一意は、部分 UNIQUE に `now()` を書けないため制約にしない。発行用 DB 関数 `create_family_invite` が家族行をロックしてから拒否する。直接 INSERT はポリシー無しで通さない（FR-15）
 
 ## RLS
 
-### SELECT
+<RlsTable>
+<RlsRow operation="SELECT">
+<template #condition>
 
-- **owner can select own family invites** — `family_id` の家族の `owner_id = auth.uid()`。オーナー一覧（宛先と期限）用
-- 宛先本人は、このテーブルを直接 SELECT しない。家族名の照会は `list_my_family_invites()`（list-my-family-invites.md）
+- 招待先家族のオーナー本人
 
-### INSERT
+</template>
+<template #sql>
 
-- ポリシーなし。発行は `create_family_invite` だけが行う。直 INSERT では重ね発行を防げないため
+```sql
+alter policy "owner can select own family invites"
+on "public"."family_invites"
+to public
+using (
+  exists (
+    select 1
+    from families
+    where families.id = family_invites.family_id
+      and families.owner_id = auth.uid()
+  )
+);
+```
 
-### UPDATE
+</template>
+</RlsRow>
+<RlsRow operation="INSERT">
+<template #condition>
 
-- ポリシーなし。取り消しは `cancel_family_invite`（`revoked_at` のみ）、使用済み化は `approve_family_invite` だけが行う。直 UPDATE では宛先や `used_*` を書き換えられないようにする
+- 許可しない
 
-### DELETE
+</template>
+</RlsRow>
+<RlsRow operation="UPDATE">
+<template #condition>
 
-- ポリシーなし
+- 許可しない
+
+</template>
+</RlsRow>
+<RlsRow operation="DELETE">
+<template #condition>
+
+- 許可しない
+
+</template>
+</RlsRow>
+</RlsTable>
 
 ## DB 関数
 
@@ -76,4 +112,4 @@
 ## 設計上の補足
 
 - 期限切れ・使用済み・取り消し済みの行は残す。一覧 UI には出さない。削除バッチは作らない
-- 直接変更と関数経由の正: SELECT はオーナーの RLS。INSERT / UPDATE は上表の関数だけ
+- 直接変更と関数経由の正: SELECT はオーナーの RLS（招待宛先本人は `list_my_family_invites()` 経由）。INSERT は `create_family_invite`、UPDATE は `cancel_family_invite` / `approve_family_invite` のみ

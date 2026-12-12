@@ -1,3 +1,8 @@
+---
+aside: false
+pageClass: table-doc-page
+---
+
 # recipe_categories テーブル
 
 ## 概要
@@ -31,21 +36,86 @@
 
 ## RLS
 
-### SELECT
+<RlsTable>
+<RlsRow operation="SELECT">
+<template #condition>
 
-- **users can select accessible recipe categories** — `recipe_id` が `accessible_recipe_ids` に含まれる
+- 閲覧可能なレシピの紐付け
 
-### INSERT
+</template>
+<template #sql>
 
-- **authors can insert recipe categories** — 対象レシピの `author_id = auth.uid()`
+```sql
+alter policy "users can select accessible recipe categories"
+on "public"."recipe_categories"
+to public
+using (
+  exists (
+    select 1
+    from accessible_recipe_ids
+    where id = recipe_categories.recipe_id
+  )
+);
+```
 
-### UPDATE
+</template>
+</RlsRow>
+<RlsRow operation="INSERT">
+<template #condition>
 
-- ポリシーなし
+- 対象レシピの作成者本人
 
-### DELETE
+</template>
+<template #sql>
 
-- **authors can delete own recipe categories** — 対象レシピの作者のみ（`20260913000003`。以前は閲覧可能なら誰でも削除可だった）
+```sql
+alter policy "authors can insert recipe categories"
+on "public"."recipe_categories"
+to public
+with check (
+  exists (
+    select 1
+    from recipes r
+    where r.id = recipe_categories.recipe_id
+      and r.author_id = auth.uid()
+  )
+);
+```
+
+</template>
+</RlsRow>
+<RlsRow operation="UPDATE">
+<template #condition>
+
+- 許可しない
+
+</template>
+</RlsRow>
+<RlsRow operation="DELETE">
+<template #condition>
+
+- 対象レシピの作成者本人
+
+</template>
+<template #sql>
+
+```sql
+alter policy "authors can delete own recipe categories"
+on "public"."recipe_categories"
+to public
+using (
+  exists (
+    select 1
+    from recipes r
+    where r.id = recipe_categories.recipe_id
+      and r.author_id = auth.uid()
+  )
+);
+```
+
+</template>
+</RlsRow>
+</RlsTable>
 
 ## 設計上の補足
 
