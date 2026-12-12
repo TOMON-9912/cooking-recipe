@@ -183,5 +183,5 @@ export async function createRecipeAction(input: CreateRecipeInput) {
 
 ## 参照
 
-- クリーンアーキテクチャとディレクトリの対応: `docs/02_design/architecture/data-flow.md`
+- クリーンアーキテクチャとディレクトリの対応: `docs/01_システム構成/data-flow.md`
 - ユースケース層のルール: `src/application/_README.md`

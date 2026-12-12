@@ -248,6 +248,7 @@ export default withMermaid(
           text: "リファレンス",
           items: [
             { text: "VitePress", link: "/98_リファレンス/vitepress" },
+            { text: "deps パターンと層の役割", link: "/98_リファレンス/アーキテクチャ/depsパターンと層の役割" },
             { text: "ドメインの書き方", link: "/98_リファレンス/domain-writing-guide" },
             { text: "ゲスト削除", link: "/98_リファレンス/guest-cleanup-batch-operations" },
             { text: "メール確認", link: "/98_リファレンス/tips/email-confirmation-and-auth-callback" },
