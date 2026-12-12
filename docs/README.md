@@ -16,7 +16,7 @@
 | [98_リファレンス](./98_リファレンス/vitepress.md) | 書き方、VitePress、個別の手順 |
 | [99_workspace](./99_workspace/README.md) | 作業用（harness・learning・QA・reviews・work） |
 
-ローカルでの執筆確認は `npm run docs:dev`（http://localhost:5173/docs/）。アプリの `next dev` では `/docs` を制限しない。公開したサイトでは、開発者のアカウントだけで開く。`99_workspace` はサイトビルド対象外。
+ローカルでの執筆確認は `npm run docs:dev`（http://localhost:5173/docs/）。アプリと Supabase とドキュメントをまとめて起動するときは `npm run dev:start`、終了は `npm run dev:stop` です。手順は [環境構築](./02_環境構築/setup.md) の「開発サーバーの開始と終了」にあります。アプリの `next dev` では `/docs` を制限しない。公開したサイトでは、開発者のアカウントだけで開く。`99_workspace` はサイトビルド対象外。
 
 <script setup>
 const showLocalUrls = import.meta.env.DEV;

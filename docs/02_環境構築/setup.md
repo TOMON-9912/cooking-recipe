@@ -107,6 +107,36 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=<上記の anon key>
 
 ---
 
+## 開発サーバーの開始と終了
+
+日常の開発は、プロジェクトルートで次を実行します。先に Docker Desktop を起動しておいてください。
+
+```bash
+npm run dev:start
+```
+
+中で、次の3つを順に実行します。
+
+1. `supabase start`
+2. `npm run dev`（http://localhost:3000）
+3. `npm run docs:dev`（http://localhost:5173/docs/）
+
+2 と 3 は起動したままなので、1 が終わったあと同時に動かします。
+
+このコマンドを実行したターミナルで Ctrl+C すると、Next.js と VitePress だけ止まります。Supabase は起動したままです。
+
+開発を終えて3つとも止めるときは、次を実行します。
+
+```bash
+npm run dev:stop
+```
+
+Next.js、VitePress、`supabase stop` の順に止めます。DB のデータは残ります。コンテナごと消す `supabase stop --no-backup` は使いません。
+
+画面の URL は、VitePress の「ローカルで開く URL」（`docs/02_環境構築/local-urls.md`）にまとめてあります。このページは `npm run docs:dev` のときだけ開き、公開したドキュメントには含まれません。
+
+---
+
 ## 主要コマンド一覧
 
 | コマンド                                    | 説明                                                                         |
@@ -214,7 +244,7 @@ type RecipeRow = Database['public']['Tables']['recipes']['Row']
 
 ## npm scripts への追加（推奨）
 
-`package.json` に以下のスクリプトを追加しておくと便利です。
+起動と終了は、上の `dev:start` と `dev:stop` を使います。マイグレーションと型生成を npm script にしたいときは、次を追加しておくと便利です。
 
 ```json
 {
