@@ -51,12 +51,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-docs/99_workspace/QA/*
-docs/99_workspace/reviews/*
-!docs/99_workspace/reviews/00_レビュー観点.md
-!docs/99_workspace/reviews/findings/
-!docs/99_workspace/reviews/findings/**
-docs/99_workspace/work/*
+# 作業用。ファイルは残すが、Git の追跡対象にはしない
+docs/99_workspace/
 docs/recipe_create/*
 docs/top/*
 .obsidian/
