@@ -11,7 +11,7 @@ hero:
       link: /README
     - theme: alt
       text: 開発セットアップ
-      link: /02_環境構築/setup
+      link: /02_環境構築/ローカル環境構築
 
 features:
   - title: 要件
@@ -19,16 +19,16 @@ features:
     link: /04_要件/README
   - title: システム構成
     details: 層構造とデータの流れ
-    link: /01_システム構成/overview
+    link: /01_システム構成/アーキテクチャ概要
   - title: ドメイン
     details: レシピと家族
-    link: /01_システム構成/domain/overview
+    link: /01_システム構成/ドメイン/ドメイン概要
   - title: テーブル設計
     details: ER 図とテーブル定義
-    link: /06_テーブル設計/er-diagram
+    link: /06_テーブル設計/ER図
   - title: ADR
     details: なぜその設計にしたか
-    link: /09_ADR/001-architecture
+    link: /09_ADR/001_Nextjs_AppRouter採用
 ---
 
 ディレクトリの役割は [README](./README.md) の表を参照してください。

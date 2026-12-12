@@ -90,7 +90,7 @@ const repo = "https://github.com/TOMON-9912/cooking-recipe";
 // build やそれ以外では除外し、デプロイした /docs に載せない。
 const excludeLocalUrls = process.argv.includes("dev")
   ? []
-  : ["**/02_環境構築/local-urls.md"];
+  : ["**/02_環境構築/ローカルURL一覧.md"];
 
 /**
  * VitePress 設定。docs/ の新ディレクトリ構成に合わせたナビ・サイドバー。
@@ -107,8 +107,8 @@ export default withMermaid(
   cleanUrls: true,
   srcExclude: [
     "**/04_要件/_template.md",
-    "**/08_テスト/design/_template.md",
-    "**/01_システム構成/domain/_template.md",
+    "**/08_テスト/テスト設計/_template.md",
+    "**/01_システム構成/ドメイン/_template.md",
     "**/06_テーブル設計/tables/_template.md",
     "**/09_ADR/_template.md",
     "**/99_workspace/**",
@@ -131,18 +131,18 @@ export default withMermaid(
   themeConfig: {
     siteTitle: "食卓手帖",
     nav: [
-      { text: "システム構成", link: "/01_システム構成/overview" },
+      { text: "システム構成", link: "/01_システム構成/アーキテクチャ概要" },
       { text: "要件", link: "/04_要件/README" },
       { text: "UIデザイン", link: "/05_UIデザイン/README" },
-      { text: "テーブル設計", link: "/06_テーブル設計/er-diagram" },
-      { text: "テスト", link: "/08_テスト/strategy" },
-      { text: "ADR", link: "/09_ADR/001-architecture" },
+      { text: "テーブル設計", link: "/06_テーブル設計/ER図" },
+      { text: "テスト", link: "/08_テスト/テスト戦略" },
+      { text: "ADR", link: "/09_ADR/001_Nextjs_AppRouter採用" },
       {
         text: "開発",
         items: [
-          { text: "環境構築", link: "/02_環境構築/setup" },
-          { text: "開発規約", link: "/03_開発規約/conventions" },
-          { text: "リファレンス", link: "/98_リファレンス/vitepress" },
+          { text: "環境構築", link: "/02_環境構築/ローカル環境構築" },
+          { text: "開発規約", link: "/03_開発規約/コーディング規約" },
+          { text: "リファレンス", link: "/98_リファレンス/VitePress/使い方とコマンド" },
         ],
       },
       { text: "リポジトリ", link: repo },
@@ -152,15 +152,15 @@ export default withMermaid(
         {
           text: "システム構成",
           items: [
-            { text: "概要", link: "/01_システム構成/overview" },
-            { text: "データの流れ", link: "/01_システム構成/data-flow" },
-            { text: "システムコンテキスト", link: "/01_システム構成/system-context" },
-            { text: "境界", link: "/01_システム構成/api-boundary" },
-            { text: "ドメイン", link: "/01_システム構成/domain/overview" },
-            { text: "Recipe", link: "/01_システム構成/domain/recipe" },
-            { text: "User", link: "/01_システム構成/domain/user" },
-            { text: "Family", link: "/01_システム構成/domain/family" },
-            { text: "Favorite", link: "/01_システム構成/domain/favorite" },
+            { text: "概要", link: "/01_システム構成/アーキテクチャ概要" },
+            { text: "データの流れ", link: "/01_システム構成/データの流れ" },
+            { text: "システムコンテキスト", link: "/01_システム構成/システムコンテキスト" },
+            { text: "境界", link: "/01_システム構成/API境界" },
+            { text: "ドメイン", link: "/01_システム構成/ドメイン/ドメイン概要" },
+            { text: "Recipe", link: "/01_システム構成/ドメイン/レシピ" },
+            { text: "User", link: "/01_システム構成/ドメイン/ユーザーと認証" },
+            { text: "Family", link: "/01_システム構成/ドメイン/家族" },
+            { text: "Favorite", link: "/01_システム構成/ドメイン/お気に入り" },
           ],
         },
       ],
@@ -169,7 +169,7 @@ export default withMermaid(
           text: "要件",
           items: [
             { text: "書き方", link: "/04_要件/README" },
-            { text: "家族へのメンバー追加", link: "/04_要件/family-member-join" },
+            { text: "家族へのメンバー追加", link: "/04_要件/家族グループへのメンバー追加" },
           ],
         },
       ],
@@ -183,8 +183,8 @@ export default withMermaid(
         {
           text: "テーブル設計",
           items: [
-            { text: "ER 図", link: "/06_テーブル設計/er-diagram" },
-            { text: "PostgreSQL 型", link: "/06_テーブル設計/postgresql-types-and-settings" },
+            { text: "ER 図", link: "/06_テーブル設計/ER図" },
+            { text: "PostgreSQL 型", link: "/06_テーブル設計/PostgreSQL型と設定" },
             { text: "Tables 一覧", link: "/06_テーブル設計/tables/README" },
             { text: "profiles", link: "/06_テーブル設計/tables/profiles" },
             { text: "families", link: "/06_テーブル設計/tables/families" },
@@ -205,20 +205,20 @@ export default withMermaid(
       "/07_外部サービス/": [
         {
           text: "外部サービス",
-          items: [{ text: "Storage セキュリティ", link: "/07_外部サービス/storage-security" }],
+          items: [{ text: "Storage セキュリティ", link: "/07_外部サービス/Storage画像セキュリティ設計" }],
         },
       ],
       "/08_テスト/": [
         {
           text: "テスト",
           items: [
-            { text: "方針", link: "/08_テスト/strategy" },
-            { text: "範囲", link: "/08_テスト/test-scope" },
-            { text: "単体テスト観点表", link: "/08_テスト/viewpoints-unit" },
-            { text: "結合テスト（E2E）観点表", link: "/08_テスト/viewpoints-e2e" },
-            { text: "E2E Playwright", link: "/08_テスト/e2e-playwright" },
-            { text: "Incident: 家族 RLS", link: "/08_テスト/incidents/family-create-rls-select" },
-            { text: "テスト設計の一覧", link: "/08_テスト/design/README" },
+            { text: "方針", link: "/08_テスト/テスト戦略" },
+            { text: "範囲", link: "/08_テスト/テストスコープ" },
+            { text: "単体テスト観点表", link: "/08_テスト/単体テスト観点表" },
+            { text: "結合テスト（E2E）観点表", link: "/08_テスト/結合テスト観点表" },
+            { text: "E2E Playwright", link: "/08_テスト/E2EテストPlaywright" },
+            { text: "Incident: 家族 RLS", link: "/08_テスト/障害記録/家族作成RLS不整合" },
+            { text: "テスト設計の一覧", link: "/08_テスト/テスト設計/README" },
           ],
         },
       ],
@@ -226,8 +226,8 @@ export default withMermaid(
         {
           text: "環境構築",
           items: [
-            { text: "ローカル", link: "/02_環境構築/setup" },
-            { text: "デプロイ", link: "/02_環境構築/deploy-vercel-supabase" },
+            { text: "ローカル", link: "/02_環境構築/ローカル環境構築" },
+            { text: "デプロイ", link: "/02_環境構築/本番デプロイ手順" },
           ],
         },
       ],
@@ -235,24 +235,37 @@ export default withMermaid(
         {
           text: "開発規約",
           items: [
-            { text: "コーディング", link: "/03_開発規約/conventions" },
-            { text: "Issue", link: "/03_開発規約/issue-workflow" },
-            { text: "Git", link: "/03_開発規約/git-branch-workflow" },
-            { text: "GitHub Actions", link: "/03_開発規約/github-actions-workflow" },
-            { text: "依存の向き", link: "/03_開発規約/eslint-clean-architecture" },
+            { text: "コーディング", link: "/03_開発規約/コーディング規約" },
+            { text: "Issue", link: "/03_開発規約/Issue起点の開発フロー" },
+            { text: "Git", link: "/03_開発規約/Gitブランチ運用" },
+            { text: "GitHub Actions", link: "/03_開発規約/GitHubActionsワークフロー" },
+            { text: "依存の向き", link: "/03_開発規約/ESLint依存方向チェック" },
           ],
         },
       ],
       "/98_リファレンス/": [
         {
-          text: "リファレンス",
+          text: "VitePress",
           items: [
-            { text: "VitePress", link: "/98_リファレンス/vitepress" },
+            { text: "使い方とコマンド", link: "/98_リファレンス/VitePress/使い方とコマンド" },
+            { text: "ページの追加と構成", link: "/98_リファレンス/VitePress/ページの追加と構成" },
+            { text: "図表の書き方", link: "/98_リファレンス/VitePress/図表の書き方" },
+            { text: "ビルドと公開", link: "/98_リファレンス/VitePress/ビルドと公開" },
+          ],
+        },
+        {
+          text: "アーキテクチャ・設計",
+          items: [
             { text: "deps パターンと層の役割", link: "/98_リファレンス/アーキテクチャ/depsパターンと層の役割" },
-            { text: "ドメインの書き方", link: "/98_リファレンス/domain-writing-guide" },
-            { text: "ゲスト削除", link: "/98_リファレンス/guest-cleanup-batch-operations" },
-            { text: "メール確認", link: "/98_リファレンス/tips/email-confirmation-and-auth-callback" },
-            { text: "画像アップロード", link: "/98_リファレンス/tips/image-upload-with-supabase-storage" },
+            { text: "ドメイン設計書の書き方", link: "/98_リファレンス/ドメイン設計書の書き方" },
+          ],
+        },
+        {
+          text: "運用・技術メモ",
+          items: [
+            { text: "ゲスト削除バッチ運用手順", link: "/98_リファレンス/ゲスト削除バッチ運用手順" },
+            { text: "メール確認と認証コールバック", link: "/98_リファレンス/技術メモ/メール確認と認証コールバック" },
+            { text: "画像アップロードとSupabaseStorage", link: "/98_リファレンス/技術メモ/画像アップロードとSupabaseStorage" },
           ],
         },
       ],
@@ -260,23 +273,23 @@ export default withMermaid(
         {
           text: "ADR",
           items: [
-            { text: "001 Next.js", link: "/09_ADR/001-architecture" },
-            { text: "002 Supabase", link: "/09_ADR/002-supabase" },
-            { text: "003 Vercel", link: "/09_ADR/003-vercel" },
-            { text: "004 Playwright", link: "/09_ADR/004-playwright" },
-            { text: "005 家族機能", link: "/09_ADR/005-family-feature" },
-            { text: "006 RLS ヘルパー", link: "/09_ADR/006-rls-helper-functions" },
-            { text: "007 ゲストログイン", link: "/09_ADR/007-guest-login" },
-            { text: "008 画像保存先", link: "/09_ADR/008-image-storage" },
-            { text: "009 AI 開発ハーネス", link: "/09_ADR/009-ai-dev-harness" },
-            { text: "010 Issue 起点フロー", link: "/09_ADR/010-issue-centered-dev-flow" },
-            { text: "011 家族への招待と承認", link: "/09_ADR/011-family-invite-link" },
-            { text: "012 要件定義を設計の前に", link: "/09_ADR/012-requirements-before-design" },
-            { text: "013 プロセスごとの Issue", link: "/09_ADR/013-issue-per-process" },
-            { text: "014 設計とテストの成果物", link: "/09_ADR/014-narrow-design-and-test-artifacts" },
-            { text: "015 実装開始チェックリスト", link: "/09_ADR/015-drop-implementation-start-checklist" },
-            { text: "016 家族作成は本人の1件", link: "/09_ADR/016-family-create-single" },
-            { text: "017 src のディレクトリ", link: "/09_ADR/017-src-directory-layout" },
+            { text: "001 Next.js", link: "/09_ADR/001_Nextjs_AppRouter採用" },
+            { text: "002 Supabase", link: "/09_ADR/002_Supabase採用" },
+            { text: "003 Vercel", link: "/09_ADR/003_Vercel採用" },
+            { text: "004 Playwright", link: "/09_ADR/004_Playwright採用" },
+            { text: "005 家族機能", link: "/09_ADR/005_家族機能設計" },
+            { text: "006 RLS ヘルパー", link: "/09_ADR/006_RLSヘルパー関数採用" },
+            { text: "007 ゲストログイン", link: "/09_ADR/007_ゲストログイン" },
+            { text: "008 画像保存先", link: "/09_ADR/008_レシピ画像の保存先" },
+            { text: "009 AI 開発ハーネス", link: "/09_ADR/009_AI開発ハーネス" },
+            { text: "010 Issue 起点フロー", link: "/09_ADR/010_Issue起点の開発フロー" },
+            { text: "011 家族への招待と承認", link: "/09_ADR/011_家族への招待と承認" },
+            { text: "012 要件定義を設計の前に", link: "/09_ADR/012_要件定義を設計の前に置く" },
+            { text: "013 プロセスごとの Issue", link: "/09_ADR/013_プロセスごとのIssue分割" },
+            { text: "014 設計とテストの成果物", link: "/09_ADR/014_設計とテストの成果物を絞る" },
+            { text: "015 実装開始チェックリスト", link: "/09_ADR/015_実装開始チェックリスト廃止" },
+            { text: "016 家族作成は本人の1件", link: "/09_ADR/016_家族作成は本人1件に制限" },
+            { text: "017 src のディレクトリ", link: "/09_ADR/017_srcディレクトリ構成見直し" },
           ],
         },
       ],

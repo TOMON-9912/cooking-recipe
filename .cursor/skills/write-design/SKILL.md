@@ -5,7 +5,7 @@ description: Writes only Architecture, database, and ADR for a planned slice who
 
 # 設計を書く
 
-実装しない。テストも書かない。テストは `/implement` がコードと一緒に書く。画面の見た目（HTML）は `.cursor/skills/write-ui-design/SKILL.md`。このスキルでは書かない。書くのは次だけ（[ADR 014](../../docs/09_ADR/014-narrow-design-and-test-artifacts.md)）。
+実装しない。テストも書かない。テストは `/implement` がコードと一緒に書く。画面の見た目（HTML）は `.cursor/skills/write-ui-design/SKILL.md`。このスキルでは書かない。書くのは次だけ（[ADR 014](../../docs/09_ADR/014_設計とテストの成果物を絞る.md)）。
 
 | 書く | 書かない |
 | --- | --- |
@@ -17,7 +17,7 @@ description: Writes only Architecture, database, and ADR for a planned slice who
 
 `docs/99_workspace/work/` への下書きは、閉じた Issue の代わりにしない。正本は `docs/01_システム構成`〜`docs/09_ADR`。
 
-このスキルは、設計 Issue を作り、そのブランチで設計を書く（`docs/03_開発規約/issue-workflow.md`）。次のプロセス（テスト）の Issue は作らない。
+このスキルは、設計 Issue を作り、そのブランチで設計を書く（`docs/03_開発規約/Issue起点の開発フロー.md`）。次のプロセス（テスト）の Issue は作らない。
 
 点検は [authoring-checklist.md](authoring-checklist.md)。レビュー観点の正は `.cursor/skills/review-design/checklist.md`。
 
@@ -30,7 +30,7 @@ description: Writes only Architecture, database, and ADR for a planned slice who
 
 ## 始め方
 
-`docs/03_開発規約/issue-workflow.md` の「各プロセスの始め方」に従う。
+`docs/03_開発規約/Issue起点の開発フロー.md` の「各プロセスの始め方」に従う。
 
 1. `git fetch origin` のあと、`develop` にいて、作業ツリーに無関係な変更が無いことを確かめる。違えば止まって聞く
 2. 要件定義 Issue が閉じていることを確かめる（`gh issue view {番号} --json state`）。開いていれば止まって聞く

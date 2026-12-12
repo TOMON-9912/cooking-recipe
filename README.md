@@ -17,7 +17,7 @@ Next.js 16 &nbsp;|&nbsp; React 19 &nbsp;|&nbsp; TypeScript &nbsp;|&nbsp; Supabas
 
 未ログインではランディングページ（`/`）が表示されます。レシピの登録・家族機能などはアカウント作成後に利用できます。
 
-デプロイ手順・環境構成は [`docs/02_環境構築/deploy-vercel-supabase.md`](./docs/02_環境構築/deploy-vercel-supabase.md) を参照してください。
+デプロイ手順・環境構成は [`docs/02_環境構築/本番デプロイ手順.md`](./docs/02_環境構築/本番デプロイ手順.md) を参照してください。
 
 設計・ADR・テーブル定義などは **`npm run docs:dev`** で VitePress サイトとして閲覧できます（`docs/` 配下）。
 
@@ -157,7 +157,7 @@ src/
 将来的な技術変更に耐えられる構造を採用しています。
 
 > アーキテクチャの全体図・依存関係・CRUD フローの詳細:  
-> → [`docs/01_システム構成/data-flow.md`](./docs/01_システム構成/data-flow.md)
+> → [`docs/01_システム構成/データの流れ.md`](./docs/01_システム構成/データの流れ.md)
 
 ---
 
@@ -206,7 +206,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-本番・検証環境へのデプロイ手順は [`docs/02_環境構築/deploy-vercel-supabase.md`](./docs/02_環境構築/deploy-vercel-supabase.md) を参照してください。
+本番・検証環境へのデプロイ手順は [`docs/02_環境構築/本番デプロイ手順.md`](./docs/02_環境構築/本番デプロイ手順.md) を参照してください。
 
 ### テストの実行
 

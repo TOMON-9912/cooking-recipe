@@ -62,10 +62,10 @@ GitHub Issue（目的・なぜ・範囲・完了条件）
 
 | 機能 | ファイル | Issue |
 | --- | --- | --- |
-| 家族グループへのメンバー追加 | [family-member-join.md](./family-member-join.md) | [#37](https://github.com/TOMON-9912/cooking-recipe/issues/37) |
-| Node.js のセキュリティ更新への追従 | [node-security-update.md](./node-security-update.md) | [#46](https://github.com/TOMON-9912/cooking-recipe/issues/46) |
-| 2026年11月の Node.js セキュリティ更新への追従 | [node-november-security-update.md](./node-november-security-update.md) | [#58](https://github.com/TOMON-9912/cooking-recipe/issues/58) |
-| 待ち時間のローディングスピナー | [loading-spinner.md](./loading-spinner.md) | [#53](https://github.com/TOMON-9912/cooking-recipe/issues/53) |
-| レシピ手順の画像追加機能の削除 | [recipe-instruction-image.md](./recipe-instruction-image.md) | [#65](https://github.com/TOMON-9912/cooking-recipe/issues/65) |
-| 家族作成を本人の1件に限る | [family-create-single.md](./family-create-single.md) | [#74](https://github.com/TOMON-9912/cooking-recipe/issues/74) |
-| 開発者だけのドキュメント閲覧 | [developer-docs.md](./developer-docs.md) | [#92](https://github.com/TOMON-9912/cooking-recipe/issues/92) |
+| 家族グループへのメンバー追加 | [family-member-join.md](./家族グループへのメンバー追加.md) | [#37](https://github.com/TOMON-9912/cooking-recipe/issues/37) |
+| Node.js のセキュリティ更新への追従 | [node-security-update.md](./Nodejsセキュリティ更新.md) | [#46](https://github.com/TOMON-9912/cooking-recipe/issues/46) |
+| 2026年11月の Node.js セキュリティ更新への追従 | [node-november-security-update.md](./Nodejs2026年11月セキュリティ更新.md) | [#58](https://github.com/TOMON-9912/cooking-recipe/issues/58) |
+| 待ち時間のローディングスピナー | [loading-spinner.md](./ローディングスピナー表示.md) | [#53](https://github.com/TOMON-9912/cooking-recipe/issues/53) |
+| レシピ手順の画像追加機能の削除 | [recipe-instruction-image.md](./レシピ手順の画像追加UI削除.md) | [#65](https://github.com/TOMON-9912/cooking-recipe/issues/65) |
+| 家族作成を本人の1件に限る | [family-create-single.md](./家族作成を本人1件に制限.md) | [#74](https://github.com/TOMON-9912/cooking-recipe/issues/74) |
+| 開発者だけのドキュメント閲覧 | [developer-docs.md](./開発者向けドキュメント閲覧.md) | [#92](https://github.com/TOMON-9912/cooking-recipe/issues/92) |

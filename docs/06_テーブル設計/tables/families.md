@@ -49,7 +49,7 @@
 
 ## DB 関数
 
-`security definer`、`set search_path = public, pg_temp`。`EXECUTE` は `authenticated` のみ（[ADR 016](../../09_ADR/016-family-create-single.md)）。
+`security definer`、`set search_path = public, pg_temp`。`EXECUTE` は `authenticated` のみ（[ADR 016](../../09_ADR/016_家族作成は本人1件に制限.md)）。
 
 | 関数 | 引数 | 戻り | 内容 |
 | --- | --- | --- | --- |
@@ -57,4 +57,4 @@
 
 ## 設計上の補足
 
-メンバー所属は `family_members`。RLS ヘルパー `get_my_family_ids()` / `is_same_family()` は [006-rls-helper-functions.md](../../09_ADR/006-rls-helper-functions.md) を参照。
+メンバー所属は `family_members`。RLS ヘルパー `get_my_family_ids()` / `is_same_family()` は [006-rls-helper-functions.md](../../09_ADR/006_RLSヘルパー関数採用.md) を参照。

@@ -7,7 +7,7 @@ description: Writes a rough per-screen UI mock as one HTML file with embedded CS
 
 実装しない。`src/` は変えない。画面の大まかな見た目を、1 画面 1 つの HTML に書く。クラスは Tailwind だけを使い、`<style>` で独自の CSS を書かない。画面のレイアウトを SVG の座標で描かない。
 
-画面説明の Markdown は足さない（[ADR 014](../../docs/09_ADR/014-narrow-design-and-test-artifacts.md)）。Architecture、database、ADR が要るときは `/design`。このスキルでは書かない。
+画面説明の Markdown は足さない（[ADR 014](../../docs/09_ADR/014_設計とテストの成果物を絞る.md)）。Architecture、database、ADR が要るときは `/design`。このスキルでは書かない。
 
 正本の置き場は `docs/05_UIデザイン/{画面}.html`。画面の見た目だけの変更では ADR を書かない。
 
@@ -22,7 +22,7 @@ description: Writes a rough per-screen UI mock as one HTML file with embedded CS
 
 ## 始め方
 
-`docs/03_開発規約/issue-workflow.md` の「各プロセスの始め方」に従う。
+`docs/03_開発規約/Issue起点の開発フロー.md` の「各プロセスの始め方」に従う。
 
 1. `git fetch origin` のあと、`develop` にいて、作業ツリーに無関係な変更が無いことを確かめる。違えば止まって聞く
 2. 要件定義をスキップしないスライスでは、要件定義 Issue が閉じていることを確かめる。開いていれば止まって聞く

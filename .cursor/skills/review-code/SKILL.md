@@ -10,7 +10,7 @@ description: Reviews application code against project architecture, naming, and 
 ## 参照（本文はここにコピーしない）
 
 - 観点一覧: `docs/99_workspace/reviews/00_レビュー観点.md`
-- 依存・層: `.cursor/rules/clean-architecture.mdc`、`docs/01_システム構成/overview.md`
+- 依存・層: `.cursor/rules/clean-architecture.mdc`、`docs/01_システム構成/アーキテクチャ概要.md`
 - 命名: `.cursor/rules/file-naming.mdc`
 - スタイル: `.cursor/rules/code-style.mdc`
 - UI: `.cursor/rules/ui-design.mdc`

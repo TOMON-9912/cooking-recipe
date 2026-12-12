@@ -12,9 +12,9 @@ description: Reviews specification and design docs against confirmed requirement
 ## 参照（本文はここにコピーしない）
 
 - 観点の詳細: [checklist.md](checklist.md)
-- 要件・仕様・設計の分け方: `.cursor/skills/write-design/SKILL.md`、`docs/98_リファレンス/domain-writing-guide.md`
+- 要件・仕様・設計の分け方: `.cursor/skills/write-design/SKILL.md`、`docs/98_リファレンス/ドメイン設計書の書き方.md`
 - 対象機能の正本: `docs/04_要件`〜`docs/09_ADR` の該当ページ
-- ひな形: `docs/01_システム構成/domain/_template.md`、`docs/06_テーブル設計/tables/_template.md`、`docs/09_ADR/_template.md`
+- ひな形: `docs/01_システム構成/ドメイン/_template.md`、`docs/06_テーブル設計/tables/_template.md`、`docs/09_ADR/_template.md`
 - ハーネス候補: `.cursor/skills/record-improvement-candidate/SKILL.md`
 
 ## 始める前

@@ -9,11 +9,11 @@ description: Writes the requirements definition (what to build and why) for one 
 
 レビューは人間がする。文書に草案や確定のステータスは書かない。AI は Issue のチェックを付けない。
 
-このスキルは、要件定義 Issue を作り、そのブランチで要件定義を書く（`docs/03_開発規約/issue-workflow.md`）。次のプロセス（設計）の Issue は作らない。
+このスキルは、要件定義 Issue を作り、そのブランチで要件定義を書く（`docs/03_開発規約/Issue起点の開発フロー.md`）。次のプロセス（設計）の Issue は作らない。
 
 ## 始め方（手順の前）
 
-`docs/03_開発規約/issue-workflow.md` の「各プロセスの始め方」に従う。
+`docs/03_開発規約/Issue起点の開発フロー.md` の「各プロセスの始め方」に従う。
 
 1. `git fetch origin` のあと、`develop` にいて、作業ツリーに無関係な変更が無いことを確かめる。違えば止まって聞く
 2. 親 Issue が開いていること（前のプロセスは無い）を確かめる

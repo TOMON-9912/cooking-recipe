@@ -48,7 +48,7 @@ description: Reads a GitHub Issue, determines change types, and lists required d
 | Database | `docs/06_テーブル設計` |
 | ADR | `docs/09_ADR` |
 | 画面の見た目 | `docs/05_UIデザイン` の HTML。見た目を変えるときだけ |
-| Test | Vitest（モック）、Vitest（実 DB）、e2e。手順は `docs/08_テスト/strategy.md` |
+| Test | Vitest（モック）、Vitest（実 DB）、e2e。手順は `docs/08_テスト/テスト戦略.md` |
 
 「お気に入りを足す」だけでは種別は決まらない。永続化が要るか、既存概念か、画面だけかを見てから書く。
 

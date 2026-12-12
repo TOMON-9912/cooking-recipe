@@ -2,7 +2,7 @@
 
 ## 概要
 
-家族オーナーが発行する、宛先指定の招待。1 件 = 1 人宛て。秘密のトークンは持たない。方針は [ADR 011](../../09_ADR/011-family-invite-link.md)。
+家族オーナーが発行する、宛先指定の招待。1 件 = 1 人宛て。秘密のトークンは持たない。方針は [ADR 011](../../09_ADR/011_家族への招待と承認.md)。
 
 ## カラム定義
 
@@ -60,7 +60,7 @@
 
 ## DB 関数
 
-いずれも `security definer`、`set search_path = public, pg_temp`（[ADR 006](../../09_ADR/006-rls-helper-functions.md)）。`GRANT EXECUTE` は `authenticated` のみ。`public` と `anon` には付けない（既定の PUBLIC 権限は外す）。
+いずれも `security definer`、`set search_path = public, pg_temp`（[ADR 006](../../09_ADR/006_RLSヘルパー関数採用.md)）。`GRANT EXECUTE` は `authenticated` のみ。`public` と `anon` には付けない（既定の PUBLIC 権限は外す）。
 
 | 関数 | 引数 | 戻り | 検証の要点 |
 | --- | --- | --- | --- |
