@@ -7,7 +7,7 @@ description: Creates a GitHub pull request with gh for this repository. Use when
 
 明示の依頼があるときだけ出す。「続けて」「お願い」だけでは出さない。コミットだけの依頼では出さない。
 
-常時制約は `.cursor/rules/git-workflow.mdc`。マージの方向は `docs/05_development/git-branch-workflow.md`。ブランチ名と `Closes` の対象は `docs/05_development/issue-workflow.md`。
+常時制約は `.cursor/rules/git-workflow.mdc`。マージの方向は `docs/03_開発規約/git-branch-workflow.md`。ブランチ名と `Closes` の対象は `docs/03_開発規約/issue-workflow.md`。
 
 ## 出す前
 

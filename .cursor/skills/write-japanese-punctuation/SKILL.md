@@ -1,6 +1,6 @@
 ---
 name: write-japanese-punctuation
-description: Sets Japanese punctuation for screen copy and UI rules. Use when writing UI text, landing copy, button labels, headings, or editing .cursor/rules/ui-design.mdc and docs/02_design/ui-design.
+description: Sets Japanese punctuation for screen copy and UI rules. Use when writing UI text, landing copy, button labels, headings, or editing .cursor/rules/ui-design.mdc and docs/05_UIデザイン.
 ---
 
 # 句読点

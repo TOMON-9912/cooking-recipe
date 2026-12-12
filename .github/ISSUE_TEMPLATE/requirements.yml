@@ -1,5 +1,5 @@
 name: 要件定義（子）
-description: 親 Issue の要件定義。何を・なぜ作るかを docs/01_requirements に書く。通常は /requirements が作る。
+description: 親 Issue の要件定義。何を・なぜ作るかを docs/04_要件 に書く。通常は /requirements が作る。
 title: "docs(requirements): "
 body:
   - type: input
@@ -21,7 +21,7 @@ body:
     attributes:
       label: 成果物
       description: docs のパスだけ。本文は貼らない。
-      placeholder: docs/01_requirements/{機能}.md
+      placeholder: docs/04_要件/{機能}.md
     validations:
       required: true
   - type: checkboxes

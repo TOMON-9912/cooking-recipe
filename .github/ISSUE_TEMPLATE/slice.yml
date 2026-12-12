@@ -18,8 +18,8 @@ body:
 
         例: `feat: 家族グループへのメンバー追加` / `fix: 確認メールのリンク先`
 
-        要件定義・設計の本文は `docs/01_requirements`〜`docs/04_decisions` に置く。変更種別は作成時は空でよい（`/plan` で確定する）。
-        要件定義・設計・テスト設計・実装の Issue は、この Issue の子として、各プロセスの開始時に Skill（`/requirements` `/design` `/test-design` `/implement`）が作る（`docs/05_development/issue-workflow.md`）。
+        要件定義・設計の本文は `docs/04_要件`〜`docs/09_ADR` に置く。変更種別は作成時は空でよい（`/plan` で確定する）。
+        要件定義・設計・テスト設計・実装の Issue は、この Issue の子として、各プロセスの開始時に Skill（`/requirements` `/design` `/test-design` `/implement`）が作る（`docs/03_開発規約/issue-workflow.md`）。
   - type: dropdown
     id: type
     attributes:

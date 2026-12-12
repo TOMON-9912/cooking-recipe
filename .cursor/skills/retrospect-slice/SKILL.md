@@ -11,8 +11,8 @@ description: After a slice, splits findings into harness candidates or learning 
 
 | 問い | 行き先 |
 | --- | --- |
-| 今の Rule / Skill / docs なら防げたか | `record-improvement-candidate` → `docs/90_workspace/harness/candidates/` |
-| 人間が次に練習することか | `docs/90_workspace/learning/gaps/YYYYMMDD-short-description.md` |
+| 今の Rule / Skill / docs なら防げたか | `record-improvement-candidate` → `docs/99_workspace/harness/candidates/` |
+| 人間が次に練習することか | `docs/99_workspace/learning/gaps/YYYYMMDD-short-description.md` |
 
 両方あり得る。GitHub Issue にはしない。
 

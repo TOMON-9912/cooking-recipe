@@ -15,7 +15,7 @@ description: Implements one GitHub Issue end-to-end under Clean Architecture. Us
 
 1. 設計 Issue が閉じていれば実装してよい。画面の見た目だけのスライスでは、UI デザイン Issue が設計 Issue である。設計を作らないと決まっていて設計 Issue が無いときは、要件定義 Issue が閉じている。要件定義をスキップすると決まっているときは、要件定義 Issue を求めない
 2. 実装 Issue（番号または URL）がある。親 Issue、要件定義 Issue、設計 Issue は対象にしない。無いときは、下の「実装 Issue がまだ無いとき」へ作り、止まらず続ける
-3. 必要な正本がある。画面の見た目を変えるスライスでは `docs/02_design/ui-design` の HTML。要件定義をスキップしたスライスでは要件定義書を求めない
+3. 必要な正本がある。画面の見た目を変えるスライスでは `docs/05_UIデザイン` の HTML。要件定義をスキップしたスライスでは要件定義書を求めない
 4. 未確定の判断が無い
 
 AI は Issue を閉じない。閉じたことにしない。要件定義や、必要な database 設計が無いからスコープを短く宣言して着手する、ことはしない。
@@ -23,7 +23,7 @@ AI は Issue を閉じない。閉じたことにしない。要件定義や、�
 止まる例:
 
 ```text
-DB 変更が必要なのに docs/02_design/database に該当設計がありません。
+DB 変更が必要なのに docs/06_テーブル設計 に該当設計がありません。
 実装を開始しません。/design で DB 設計を確定してください。
 ```
 
@@ -32,7 +32,7 @@ DB 変更が必要なのに docs/02_design/database に該当設計がありま�
 設計 Issue（画面の見た目だけのスライスでは UI デザイン Issue）が閉じていること、または設計を作らないと決まっていて要件定義 Issue が閉じていることを確かめてから、実装 Issue を作る。要件定義をスキップすると決まっているときは、要件定義 Issue が無くても、UI デザイン Issue が閉じていれば作る。テストだけの Issue は待たない。開いていれば止まって聞く。
 
 1. `git fetch origin` のあと、`develop` にいて、作業ツリーに無関係な変更が無いことを確かめる。違えば止まって聞く
-2. 操作の分け方は、要件定義の「進め方」と `docs/02_design/application` の操作の一覧に従う。決まっていない、または複数の案があるときは、案を示して AskQuestion で聞いて止まる
+2. 操作の分け方は、要件定義の「進め方」に従う。決まっていない、または複数の案があるときは、案を示して AskQuestion で聞いて止まる
 3. 同じ操作の実装 Issue が無ければ、操作ごとに 1 つずつ `.cursor/skills/create-issue/SKILL.md` に従って作る。完了条件は要件定義の受け入れ条件のうちその操作の分。実装計画（スライス / 触る層 / 主なパス / 検証コマンド）はここで書く。実装開始条件のチェックリストは書かない
 4. 作った Issue の番号と URL を示し、実装へ進む。チェックリストの記入を待たない
 
@@ -56,7 +56,7 @@ domain/models → domain/repositories → infrastructure → usecase → app →
 | app | Action で deps 組み立て、認証・パース・エラー整形、単体テスト |
 | presentation | UI。Action だけ呼ぶ |
 
-参考: `src/usecase/recipe/`、`src/usecase/family/create-family-usecase.ts`、`docs/02_design/application/family/create-family.md`
+参考: `src/usecase/recipe/`、`src/usecase/family/create-family-usecase.ts`
 
 ## テスト
 

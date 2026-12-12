@@ -1,6 +1,6 @@
 # 設計書レビュー観点
 
-`review-design` が読む。プロダクト固有の正解は `docs/01_requirements`〜`docs/04_decisions` を正とし、ここにコピーしない。
+`review-design` が読む。プロダクト固有の正解は `docs/04_要件`〜`docs/09_ADR` を正とし、ここにコピーしない。
 
 ## 1. 標準
 

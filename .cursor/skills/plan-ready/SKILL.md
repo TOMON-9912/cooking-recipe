@@ -14,7 +14,7 @@ description: Reads a GitHub Issue, determines change types, and lists required d
 ## 手順
 
 1. Issue の目的 / なぜ作るか / 含めること / 含めないこと / 完了条件を読む
-2. 既存の `docs/01_requirements`〜`docs/04_decisions` と、関係する実装を必要な分だけ見る
+2. 既存の `docs/04_要件`〜`docs/09_ADR` と、関係する実装を必要な分だけ見る
 3. 変更種別を確定する（作成時のチェックを正解扱いしない）
 4. 必要な Requirements / Specification / Design / Test Design を、**理由つき**で出す。変更しない層は要求しない
 5. 不足があれば列挙して、戻る先を示す。**要件定義の不足は `/requirements` が先。設計は要件が確定してから**
@@ -39,16 +39,16 @@ description: Reads a GitHub Issue, determines change types, and lists required d
 
 ## 変更種別と docs
 
-新規スライスで要求する設計は Architecture、database、ADR だけ（ADR 014）。画面の見た目を決めるスライスは、それに加えて `docs/02_design/ui-design` の HTML を要求する。domain / application / api / ui の Markdown と、操作ごとのテスト設計 Markdown は要求しない。既存ファイルは参照してよい。
+新規スライスで要求する設計は Architecture、database、ADR だけ（ADR 014）。画面の見た目を決めるスライスは、それに加えて `docs/05_UIデザイン` の HTML を要求する。ドメインの新規、操作メモ、API メモ、画面説明の Markdown、操作ごとのテスト設計 Markdown は要求しない。
 
 | 種別 | 見る正本 |
 | --- | --- |
-| Requirements | `docs/01_requirements` |
-| Architecture | `docs/02_design/architecture` |
-| Database | `docs/02_design/database` |
-| ADR | `docs/04_decisions` |
-| 画面の見た目 | `docs/02_design/ui-design` の HTML。見た目を変えるときだけ |
-| Test | Vitest（モック）、Vitest（実 DB）、e2e。手順は `docs/03_test/strategy.md` |
+| Requirements | `docs/04_要件` |
+| Architecture | `docs/01_システム構成` |
+| Database | `docs/06_テーブル設計` |
+| ADR | `docs/09_ADR` |
+| 画面の見た目 | `docs/05_UIデザイン` の HTML。見た目を変えるときだけ |
+| Test | Vitest（モック）、Vitest（実 DB）、e2e。手順は `docs/08_テスト/strategy.md` |
 
 「お気に入りを足す」だけでは種別は決まらない。永続化が要るか、既存概念か、画面だけかを見てから書く。
 
@@ -78,10 +78,10 @@ description: Reads a GitHub Issue, determines change types, and lists required d
 現状: あり（path） / 不足 / 不要
 
 ## Required Design
-### docs/02_design/database
+### docs/06_テーブル設計
 理由: …
 現状: あり（path） / 不足
-### docs/02_design/ui-design
+### docs/05_UIデザイン
 見た目を変えるときだけ。理由: …
 現状: あり（path） / 不足 / 不要
 

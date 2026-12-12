@@ -1,6 +1,6 @@
 ---
 name: review-design
-description: Reviews specification and design docs against confirmed requirements, with extra weight on authorization, RLS, PII, secrets, and information leakage. Use when reviewing docs/02_design, a design Issue, running /review-design, or when the user asks for a design review.
+description: Reviews specification and design docs against confirmed requirements, with extra weight on authorization, RLS, PII, secrets, and information leakage. Use when reviewing docs/01_システム構成 or docs/06_テーブル設計, a design Issue, running /review-design, or when the user asks for a design review.
 ---
 
 # 設計書レビュー
@@ -12,15 +12,15 @@ description: Reviews specification and design docs against confirmed requirement
 ## 参照（本文はここにコピーしない）
 
 - 観点の詳細: [checklist.md](checklist.md)
-- 要件・仕様・設計の分け方: `.cursor/skills/write-design/SKILL.md`、`docs/02_design/domain/writing-guide.md`
-- 対象機能の正本: `docs/01_requirements`〜`docs/04_decisions` の該当ページ
-- ひな形: `docs/02_design/**/_template.md`
+- 要件・仕様・設計の分け方: `.cursor/skills/write-design/SKILL.md`、`docs/98_リファレンス/domain-writing-guide.md`
+- 対象機能の正本: `docs/04_要件`〜`docs/09_ADR` の該当ページ
+- ひな形: `docs/01_システム構成/domain/_template.md`、`docs/06_テーブル設計/tables/_template.md`、`docs/09_ADR/_template.md`
 - ハーネス候補: `.cursor/skills/record-improvement-candidate/SKILL.md`
 
 ## 始める前
 
 1. 対象の設計 Issue（またはブランチ・パス）を確認する。無ければ聞く
-2. 対応する要件定義があること、ステータスが確定していることを確認する。無ければ `/requirements` へ戻し、設計レビューをしない。要件定義をスキップした画面の見た目は、`.cursor/skills/write-ui-design/SKILL.md` と `docs/02_design/ui-design` を見る。要件定義が無いことだけでは戻さない
+2. 対応する要件定義があること、ステータスが確定していることを確認する。無ければ `/requirements` へ戻し、設計レビューをしない。要件定義をスキップした画面の見た目は、`.cursor/skills/write-ui-design/SKILL.md` と `docs/05_UIデザイン` を見る。要件定義が無いことだけでは戻さない
 3. 差分は `git status` / `git diff` で取る。未追跡の設計書も対象に含める
 4. 設計が段階の途中なら、**今の段階のパスだけ**を対象にする（データ系 / バックエンド / フロントエンド）。全ファイルを一度に見ない
 
@@ -36,7 +36,7 @@ description: Reviews specification and design docs against confirmed requirement
 
 ## 記録ファイル
 
-置き場: `docs/90_workspace/reviews/findings/`
+置き場: `docs/99_workspace/reviews/findings/`
 
 **レビュー 1 回 = ファイル 1 つ。** 指摘の数だけファイルを増やさない。同じ Issue を日を空けて再レビューするときは、日時が違う別ファイルにする。
 
