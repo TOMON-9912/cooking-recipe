@@ -40,11 +40,24 @@ const showLocalUrls = import.meta.env.DEV;
     <h2>ローカル環境</h2>
     <span class="local-env-badge">開発サーバー（docs:dev）限定表示</span>
   </div>
-  <p class="local-env-note">
-    起動は <code>npm run dev:start</code>、終了は <code>npm run dev:stop</code> です。DB 接続文字列や REST / S3 などの詳細は
-    <a href="./02_環境構築/ローカルURL一覧">ローカル URL 一覧</a>
-    を参照してください。
-  </p>
+<div class="local-env-commands">
+<div class="local-env-command">
+<p class="local-env-command-label">起動</p>
+
+```sh
+npm run dev:start
+```
+
+</div>
+<div class="local-env-command">
+<p class="local-env-command-label">終了</p>
+
+```sh
+npm run dev:stop
+```
+
+</div>
+</div>
   <div class="local-env-grid">
     <div class="local-env-group">
       <h3>Next.js</h3>
@@ -119,10 +132,22 @@ const showLocalUrls = import.meta.env.DEV;
   background-color: var(--vp-c-brand-soft);
 }
 
-.local-env-note {
-  margin: 0 0 1.25rem;
-  font-size: 0.9rem;
+.local-env-commands {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.local-env-command-label {
+  margin: 0 0 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
   color: var(--vp-c-text-2);
+}
+
+.local-env-command :deep(div[class*="language-"]) {
+  margin: 0;
 }
 
 .local-env-grid {
