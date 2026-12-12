@@ -9,11 +9,11 @@ description: Writes one harness improvement candidate file from a review finding
 
 ## 置き場
 
-`docs/99_workspace/harness/candidates/YYYYMMDD-short-description.md`
+`docs/97_ハーネス/candidates/YYYYMMDD-short-description.md`
 
 - `short-description` は英小文字とハイフン
-- ひな形: `docs/99_workspace/harness/candidate-template.md`
-- 置き場の判断: `docs/99_workspace/harness/placement-criteria.md`
+- ひな形: `docs/97_ハーネス/candidate-template.md`
+- 置き場の判断: `docs/97_ハーネス/placement-criteria.md`
 
 ## 手順
 

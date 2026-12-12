@@ -142,6 +142,7 @@ export default withMermaid(
         items: [
           { text: "環境構築", link: "/02_環境構築/ローカル環境構築" },
           { text: "開発規約", link: "/03_開発規約/コーディング規約" },
+          { text: "ハーネス", link: "/97_ハーネス/README" },
           { text: "リファレンス", link: "/98_リファレンス/VitePress/使い方とコマンド" },
         ],
       },
@@ -240,6 +241,17 @@ export default withMermaid(
             { text: "Git", link: "/03_開発規約/Gitブランチ運用" },
             { text: "GitHub Actions", link: "/03_開発規約/GitHubActionsワークフロー" },
             { text: "依存の向き", link: "/03_開発規約/ESLint依存方向チェック" },
+          ],
+        },
+      ],
+      "/97_ハーネス/": [
+        {
+          text: "ハーネス",
+          items: [
+            { text: "運用", link: "/97_ハーネス/README" },
+            { text: "配置", link: "/97_ハーネス/placement-criteria" },
+            { text: "採否", link: "/97_ハーネス/adoption-criteria" },
+            { text: "候補のひな形", link: "/97_ハーネス/candidate-template" },
           ],
         },
       ],

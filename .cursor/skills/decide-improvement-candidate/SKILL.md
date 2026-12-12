@@ -7,12 +7,12 @@ description: Applies a human Adopt, Defer, or Reject decision to one improvement
 
 人間が **ファイル** と **Adopt / Defer / Reject** を指定したときだけ動く。AI が結果を選ばない。指定が無ければ聞いて止める。
 
-基準の説明: `docs/99_workspace/harness/adoption-criteria.md`
-配置: `docs/99_workspace/harness/placement-criteria.md`
+基準の説明: `docs/97_ハーネス/adoption-criteria.md`
+配置: `docs/97_ハーネス/placement-criteria.md`
 
 ## 共通
 
-1. 指定された `docs/99_workspace/harness/candidates/*.md` を読む
+1. 指定された `docs/97_ハーネス/candidates/*.md` を読む
 2. 候補の Decision 欄を更新する（結果・日付・理由・実際に変えたファイル）
 3. Status を `adopted` / `deferred` / `rejected` にする
 

@@ -15,7 +15,7 @@ ADR 009 のハーネスは、学びを候補として残すところまでを決
 - **変更種別** は Issue 作成時の必須入力にしない。`/plan` が既存仕様とコードを見て確定する
 - **実装開始** は Issue の実装開始条件が揃い、仕様書・設計書のレビューのあと、ユーザーが Cursor 上で承認を明示したときだけ
 - 設計の執筆は `/design`。`implement-feature` は Ready 済み Issue の実装だけを行う
-- ハーネス改善は `docs/99_workspace/harness/candidates/`。学習の隙間は `docs/99_workspace/learning/`。どちらも Issue にしない
+- ハーネス改善は `docs/97_ハーネス/candidates/`。学習の隙間は `docs/99_workspace/learning/`。どちらも Issue にしない
 - GitHub Project の列は一覧用であり、Ready の正本にしない（導入は後回し）
 
 ## なぜ Ready を Issue とチャットに分けるか
@@ -46,5 +46,5 @@ ADR 009 のハーネスは、学びを候補として残すところまでを決
 - [ADR 009](./009_AI開発ハーネス.md)
 - [ADR 012 要件定義を設計の前に置く](./012_要件定義を設計の前に置く.md)
 - [ADR 013 プロセスごとに子 Issue を切る](./013_プロセスごとのIssue分割.md)
-- 運用: `docs/99_workspace/harness/README.md`
+- 運用: `docs/97_ハーネス/README.md`
 - Issue と docs の分担: `docs/03_開発規約/Issue起点の開発フロー.md`
