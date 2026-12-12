@@ -1,20 +1,27 @@
 # 食卓手帖 — ドキュメント
 
-番号は、読む順（何を作るか → どう作るか → どう確かめるか → なぜそうしたか）に対応する。
+番号は、文書の種類です。
 
 | 場所 | 役割 |
 | --- | --- |
-| [01_requirements](./01_requirements/README.md) | **何を作るか、なぜ作るか**（要件定義。設計の前に書く） |
-| [02_design/architecture](./02_design/architecture/overview.md) | どういう構造か |
-| [02_design/domain](./02_design/domain/overview.md) | どういうドメインモデルか（仕様） |
-| [02_design/database](./02_design/database/er-diagram.md) | どういう DB 構造か |
-| [02_design/application](./02_design/application/use-cases.md) | どういう処理構造か |
-| [02_design/api](./02_design/api/overview.md) | API をどう設計したか |
-| [02_design/ui](./02_design/ui/screen-flow.md) | どういう画面か（既存の説明） |
-| [02_design/ui-design](./02_design/ui-design/README.md) | 画面の大まかな見た目（HTML） |
-| [03_test](./03_test/strategy.md) | どうテストするか。操作ごとのテスト設計は [03_test/design](./03_test/design/README.md) |
-| [04_decisions](./04_decisions/001-architecture.md) | **なぜその設計にしたか**（ADR） |
-| [05_development](./05_development/setup.md) | どう開発するか |
-| [90_workspace](./90_workspace/README.md) | 作業用（harness・learning・QA・reviews・work） |
+| [01_システム構成](./01_システム構成/overview.md) | システムコンテキスト、層、データの流れ、ドメインの語彙 |
+| [02_環境構築](./02_環境構築/setup.md) | ローカルと、Vercel への載せ方 |
+| [03_開発規約](./03_開発規約/conventions.md) | コーディング、Git、Issue、CI、依存の向き |
+| [04_要件](./04_要件/README.md) | **何を作るか、なぜ作るか** |
+| [05_UIデザイン](./05_UIデザイン/README.md) | 画面の見た目（HTML） |
+| [06_テーブル設計](./06_テーブル設計/er-diagram.md) | ER 図とテーブル定義 |
+| [07_外部サービス](./07_外部サービス/storage-security.md) | Supabase Storage のセキュリティ |
+| [08_テスト](./08_テスト/strategy.md) | テストの方針と、操作ごとのテスト設計 |
+| [09_ADR](./09_ADR/001-architecture.md) | **なぜその設計にしたか** |
+| [98_リファレンス](./98_リファレンス/vitepress.md) | 書き方、VitePress、個別の手順 |
+| [99_workspace](./99_workspace/README.md) | 作業用（harness・learning・QA・reviews・work） |
 
-ローカルでの執筆確認は `npm run docs:dev`（http://localhost:5173/docs/）。アプリの `next dev` では `/docs` を制限しない。公開したサイトでは、開発者のアカウントだけで開く。`90_workspace` はサイトビルド対象外。
+ローカルでの執筆確認は `npm run docs:dev`（http://localhost:5173/docs/）。アプリの `next dev` では `/docs` を制限しない。公開したサイトでは、開発者のアカウントだけで開く。`99_workspace` はサイトビルド対象外。
+
+<script setup>
+const showLocalUrls = import.meta.env.DEV;
+</script>
+
+<p v-if="showLocalUrls">
+  <a href="./02_環境構築/local-urls">ローカルで開く URL</a>は、この開発サーバーにだけあります。公開したサイトには含まれません。
+</p>

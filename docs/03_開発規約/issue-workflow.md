@@ -1,0 +1,148 @@
+# Issue 起点の開発
+
+判断理由は [ADR 010](../09_ADR/010-issue-centered-dev-flow.md)、[ADR 013](../09_ADR/013-issue-per-process.md)、[ADR 015](../09_ADR/015-drop-implementation-start-checklist.md)。手順の本体は `.cursor/skills/`（`/plan` `/requirements` `/design` `/implement` など）。テストは `/implement` に含める。
+
+## 責務
+
+| 置き場 | 正とするもの |
+| --- | --- |
+| GitHub Issue（親） | 開発対象。目的 / なぜ作るか / 含めること / 含めないこと / 完了条件 |
+| GitHub Issue（プロセス別の子） | そのプロセスの進み具合と完了条件。各子 Issue に、ブランチと PR が 1 つずつ対応する。実装を始める条件は、設計 Issue が閉じていること。設計を作らないときは、要件定義 Issue が閉じていること |
+| Cursor チャット | 作業の依頼。実装開始の追加承認は置かない |
+| `docs/01_システム構成`〜`docs/09_ADR`、`docs/98_リファレンス` | 要件、構成、テーブル、テスト、ADR、手順の本文 |
+| GitHub Project | 一覧。使う場合も、Issue が閉じていることの代わりにしない |
+
+Issue に DB・画面・usecase の本文や、テストケース一覧を書かない。リンクとチェックだけ置く。
+
+## プロセスごとの Issue・ブランチ・PR
+
+1 つの開発対象（親 Issue）を、プロセスごとの子 Issue（GitHub の sub-issue）に分ける。**1 プロセス = 1 Issue = 1 ブランチ = 1 PR**。前のプロセスの PR がマージされてから、次のプロセスを始める。
+
+```text
+develop にいる
+  → 親 Issue                                    /plan が下書きを作り、あなたの OK のあとに作る
+  → /requirements   要件定義 Issue → ブランチ → 作業 → PR → マージ → Issue を閉じる
+  → /design         設計 Issue     → ブランチ → 作業 → PR → マージ → Issue を閉じる
+  → /implement      前の Issue が閉じていることを確かめる
+                    → 実装 Issue（操作ごと。コードと 3 種のテスト）
+                    → ブランチ → 実装とテスト → PR → マージ → Issue を閉じる
+```
+
+Issue は、**そのプロセスを始めるとき**に、そのプロセスの Skill が作る。前のプロセスの PR のマージを待ってから作る。
+
+| 順 | Skill | 作る子 Issue | 作業ブランチ | PR に入れるもの |
+| --- | --- | --- | --- | --- |
+| 1 | `/requirements` | 要件定義 Issue | `docs/{Issue}-requirements-{slug}` | `docs/04_要件`、必要な ADR |
+| 2 | `/design` | 設計 Issue | `docs/{Issue}-design-{slug}` | Architecture、database、必要な ADR（[ADR 014](../09_ADR/014-narrow-design-and-test-artifacts.md)） |
+| 2b | `/ui-design` | 画面の見た目 Issue | `docs/{Issue}-ui-design-{slug}` | `docs/05_UIデザイン` の HTML。ADR は書かない |
+| 3 | `/implement` | 実装 Issue（1 操作 1 つ） | `{種別}/{Issue}-{slug}`（`feature/` `fix/` など） | コードと、その操作に必要な Vitest（モック）、Vitest（実 DB）、e2e |
+
+`{Issue}` は、そのプロセスの子 Issue の番号。`{slug}` は親の機能を表す英語の短い名前。
+
+### 各プロセスの始め方
+
+1. **場所を確かめる:** `git fetch origin` のあと、`develop` にいて、作業ツリーに無関係な変更が無いことを確かめる。違えば、止まって聞く
+2. **前のプロセスが終わっているか:** 前のプロセスの子 Issue が閉じていることを確かめる（`gh issue view {番号} --json state`）。開いていれば、止まって聞く（PR が未マージのことが多い）
+3. **Issue を作る:** `.cursor/skills/create-issue/SKILL.md` に従う
+4. **ブランチを切る:** `git switch -c {ブランチ名} origin/develop`。ローカルだけで、push しない
+5. 作業する。終わったら、触ったファイルと PR 案（本文に `Closes #{そのプロセスの Issue}`）を示す。commit・push・PR は、依頼があるときだけ
+
+### 守ること
+
+- AI は子 Issue を閉じない。チェックも付けない（人間だけ）
+- 親 Issue は、子がすべて閉じたら人間が閉じる
+- 実装 Issue は、操作ごとに分ける（分け方は、要件定義の「進め方」と設計の操作の一覧に従う。決まっていなければ、案を示して聞く）
+- 要件定義が不要な変更（挙動不変の整理、利用者のできることが変わらない見た目、人間が要件定義不要と言ったスライス）は、`/plan` の判定に従い、必要なプロセスだけを回す。画面の見た目は `/ui-design`
+- 親 Issue は、`/plan` が下書きを出し、ユーザーが OK したあとに作る。親があれば作らない
+
+### タイトル
+
+`.cursor/skills/create-issue/SKILL.md` に従う。テストは実装のコミットに含める。
+
+## Issue 本文の骨格
+
+GitHub 上で人が作るときのひな形は `.github/ISSUE_TEMPLATE/`。AI が `gh` で作るときは、同じ項目で本文を書く。親の目的を再掲せず、docs の本文を貼らない。
+
+### 要件定義 Issue
+
+```markdown
+親: #{親}
+
+## 目的
+この要件定義で、何を決めるか（1〜2 文）
+
+## 成果物
+- docs/04_要件/{機能}.md
+
+## 完了条件
+- [ ] 要件定義書が書かれている
+- [ ] 未決が決まっている、または設計に送ると要件定義書に明記されている
+- [ ] 要件定義のレビュー
+- [ ] 要件定義の確定
+```
+
+### 設計 Issue
+
+```markdown
+親: #{親}
+前提: 要件定義 #{要件定義 Issue}
+
+## 目的
+この設計で、何を決めるか（1〜2 文）
+
+## 成果物
+書く場所（docs のパスだけ）
+- Architecture（構造が変わるとき）/ database / ADR
+
+## 完了条件
+- [ ] 必要な Architecture、database、ADR が書かれている
+- [ ] 設計のレビュー
+- [ ] レビュー後に、設計の Skill を見直した
+```
+
+### 実装 Issue
+
+```markdown
+親: #{親}
+前提: 要件定義 #{…}、設計 #{…}
+
+## 目的
+この操作で何を実現するか（1〜3 文）
+
+## 含めること
+## 含めないこと
+## 完了条件
+利用者から見て終わった状態。要件定義の受け入れ条件のうち、この操作の分。加えて、その操作に必要な Vitest（モック）、Vitest（実 DB）、e2e
+
+## 設計のリンク
+正本のパスだけ
+
+## 実装計画
+スライス / 触る層 / 主なパス / 検証コマンド
+```
+
+## 実装を始める条件
+
+実装開始条件のチェックリストは置かない（[ADR 015](../09_ADR/015-drop-implementation-start-checklist.md)）。
+
+- 設計 Issue があるときは、その Issue が閉じている
+- 設計を作らないと決まっていて、設計 Issue が無いときは、要件定義 Issue が閉じている
+- どちらも閉じていなければ実装しない
+
+要件定義は設計より先に書く（[ADR 012](../09_ADR/012-requirements-before-design.md)）。テストは実装 Issue の完了条件に含める。AI は Issue を閉じない。完了のチェックも付けない。
+
+変更種別は、親の作成時は空でよい。`/plan` が理由つきで確定する。
+
+## 文言の境界
+
+| 種類 | 書くこと | 書かないこと |
+| --- | --- | --- |
+| Requirements | 何を・なぜ作るか（利用者の要求と要件） | テーブル、画面部品、関数名、手順 |
+| Specification | 要件を満たすためのルール・状態・権限 | 要求の理由（要件定義へ）、テーブル、実装手順 |
+| Design | システム内部でどう実現するか | ユーザー向けの「何ができるか」の再掲だけ |
+| Test Design | 何をどう検証するか | AC のコピー、実装の擬似コード |
+| 完了条件（Issue） | 利用者から見て終わった状態 | 設計・テストケースの本文 |
+
+## BACKLOG.md
+
+Inbox のまま残す。着手する仕事の正は Issue。全件移行はしない。
