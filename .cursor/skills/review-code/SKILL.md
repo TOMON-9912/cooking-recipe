@@ -14,7 +14,7 @@ description: Reviews application code against project architecture, naming, and 
 - 命名: `.cursor/rules/file-naming.mdc`
 - スタイル: `.cursor/rules/code-style.mdc`
 - UI: `.cursor/rules/ui-design.mdc`
-- 対象機能の正本: `docs/04_要件`〜`docs/09_ADR` の該当ページ
+- 対象機能の正本: `docs/04_要件`〜`docs/10_ADR` の該当ページ
 
 ## 手順
 

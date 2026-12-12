@@ -1,8 +1,8 @@
 # AI 開発ハーネス
 
-チャットで指示し、Issue から設計を経て実装し、学びを **人間の採否を経て** 次回へ残す作業領域。プロダクト仕様の正本ではない。正本は `docs/01_システム構成`〜`docs/09_ADR`。
+チャットで指示し、Issue から設計を経て実装し、学びを **人間の採否を経て** 次回へ残す作業領域。プロダクト仕様の正本ではない。正本は `docs/01_システム構成`〜`docs/10_ADR`。
 
-判断の理由は [ADR 009](../09_ADR/009_AI開発ハーネス.md)、[ADR 010](../09_ADR/010_Issue起点の開発フロー.md)、[ADR 012](../09_ADR/012_要件定義を設計の前に置く.md)、[ADR 013](../09_ADR/013_プロセスごとのIssue分割.md)、[ADR 015](../09_ADR/015_実装開始チェックリスト廃止.md)。Issue と docs の分担は [issue-workflow.md](../03_開発規約/Issue起点の開発フロー.md)。
+判断の理由は [ADR 009](../10_ADR/009_AI開発ハーネス.md)、[ADR 010](../10_ADR/010_Issue起点フロー.md)、[ADR 012](../10_ADR/012_要件定義の先行実施.md)、[ADR 013](../10_ADR/013_プロセス別Issue分割.md)、[ADR 015](../10_ADR/015_開始チェックリスト廃止.md)。Issue と docs の分担は [issue-workflow.md](../03_開発規約/Issue運用フロー.md)。
 
 ## 目的
 
@@ -48,7 +48,7 @@ AI は Issue を閉じない。完了のチェックも付けない。閉じた�
 | `.cursor/rules/` | 常時の不変条件 |
 | `.cursor/skills/` | 工程の手順 |
 | `.cursor/commands/` | 工程の入口 |
-| `docs/04_要件`〜`09_ADR` | Requirements / Specification / Design / Test Design / Decision |
+| `docs/04_要件`〜`10_ADR` | Requirements / Specification / Design / Test Design / Decision |
 | このディレクトリ | ハーネス運用と改善候補 |
 | `../99_workspace/learning/` | Learning Gap（人間の練習） |
 
@@ -62,16 +62,16 @@ AI は Issue を閉じない。完了のチェックも付けない。閉じた�
 | Documentation | このアプリで何が正しいか | AI の操作手順 |
 | Candidate | 1 件のハーネス学び | 採否の自己決定、Learning Gap |
 
-詳細は [placement-criteria.md](./placement-criteria.md)。
+詳細は [配置基準.md](./配置基準.md)。
 
 ## 改善候補
 
 1 件 1 ファイル: `candidates/YYYYMMDD-short-description.md`  
-ひな形: [candidate-template.md](./candidate-template.md)
+ひな形: [候補テンプレート.md](./候補テンプレート.md)
 
 - **Source:** `human-review` / `ai-review` / `ai-gap`
 - **Target:** `Rule` / `Skill` / `Documentation` / `Judgment`
-- AI は作成まで。採否は人間。基準は [adoption-criteria.md](./adoption-criteria.md)
+- AI は作成まで。採否は人間。基準は [採否基準.md](./採否基準.md)
 
 回数だけで Rule 化しない。GitHub Issue にはしない。
 

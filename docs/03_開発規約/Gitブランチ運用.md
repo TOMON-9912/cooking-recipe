@@ -344,6 +344,6 @@ git checkout feature/new-feature
 
 ## 関連ドキュメント
 
-- [GitHub Actions ワークフローの導入](./GitHubActionsワークフロー.md)
+- [GitHub Actions ワークフローの導入](./GitHubActions.md)
 - [GitHub Actions のドキュメント](https://docs.github.com/ja/actions)
 - [Git Flow について](https://nvie.com/posts/a-successful-git-branching-model/)

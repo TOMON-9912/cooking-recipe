@@ -5,7 +5,7 @@ description: Creates a GitHub Issue for this repository, including the title and
 
 # Issue を作る
 
-親 Issue と、プロセスごとの子 Issue を作る。本文の骨格は `docs/03_開発規約/Issue起点の開発フロー.md`。AI は Issue を閉じない。チェックも付けない。
+親 Issue と、プロセスごとの子 Issue を作る。本文の骨格は `docs/03_開発規約/Issue運用フロー.md`。AI は Issue を閉じない。チェックも付けない。
 
 同じ内容の Issue が既にあれば作らない。
 
@@ -37,7 +37,7 @@ description: Creates a GitHub Issue for this repository, including the title and
 | 種類 | 書くこと |
 | --- | --- |
 | 親 | 目的 / なぜ作るか / 含めること / 含めないこと / 完了条件 |
-| 要件定義 | `docs/03_開発規約/Issue起点の開発フロー.md` の「要件定義 Issue」。成果物のパスは `/requirements` が決める |
+| 要件定義 | `docs/03_開発規約/Issue運用フロー.md` の「要件定義 Issue」。成果物のパスは `/requirements` が決める |
 | 設計 | 同「設計 Issue」。成果物のパスは `/design` が決める。画面の見た目は `.cursor/skills/write-ui-design/SKILL.md` の骨格 |
 | 実装 | 同「実装 Issue」。完了条件と実装計画の中身は `/implement` が決める。実装開始のチェックリストは書かない |
 

@@ -1,14 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { defineConfig } from "vitepress";
+import { defineConfig, type DefaultTheme } from "vitepress";
 import { withMermaid } from "vitepress-plugin-mermaid";
 
-const uiDesignDir = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "..",
-  "05_UIデザイン",
-);
+const docsRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const uiDesignDir = path.join(docsRoot, "05_UIデザイン");
+const isDev = process.argv.includes("dev");
 
 /**
  * docs 配下の確認用 HTML は Markdown ルートにならない。
@@ -84,236 +82,176 @@ function serveUiDesignHtml() {
   };
 }
 
+/** サブディレクトリ名の表示ラベル上書き（英語フォルダを自然な日本語にする） */
+const SUBDIR_LABELS: Record<string, string> = {
+  tables: "テーブル定義",
+  images: "画像素材",
+};
+
+/** サイドバー上で先頭に固定したいファイル名（優先順） */
+const PRIORITY_FILES = ["README.md", "概要.md", "アーキテクチャ概要.md", "ER図.md"];
+
+function formatFileLabel(fileName: string): string {
+  if (fileName === "README.md") return "一覧・概要";
+  const stem = fileName.replace(/\.md$/, "");
+  // 番号プレフィックス（001_... や 20260927_...）を見やすくスペース区切りにする
+  return stem.replace(/^(\d+)_/, "$1 ");
+}
+
+function compareEntries(a: string, b: string): number {
+  const ia = PRIORITY_FILES.indexOf(a);
+  const ib = PRIORITY_FILES.indexOf(b);
+  if (ia !== -1 && ib !== -1) return ia - ib;
+  if (ia !== -1) return -1;
+  if (ib !== -1) return 1;
+  return a.localeCompare(b, "ja", { numeric: true });
+}
+
+function shouldExcludeFile(relFromDocs: string, fileName: string): boolean {
+  if (!fileName.endsWith(".md")) return true;
+  if (fileName.startsWith("_")) return true;
+  if (!isDev && relFromDocs === "02_環境構築/ローカルURL一覧.md") return true;
+  return false;
+}
+
+/**
+ * 指定ディレクトリ配下の Markdown ファイルを再帰的に走査し、
+ * VitePress のサイドバー項目を自動生成する。
+ */
+function buildSidebarItems(dirAbs: string, relFromDocs: string): DefaultTheme.SidebarItem[] {
+  const entries = fs.readdirSync(dirAbs, { withFileTypes: true });
+
+  const mdFiles = entries
+    .filter((e) => e.isFile() && !shouldExcludeFile(`${relFromDocs}/${e.name}`, e.name))
+    .map((e) => e.name)
+    .sort(compareEntries);
+
+  const subDirs = entries
+    .filter((e) => e.isDirectory() && !e.name.startsWith("."))
+    .map((e) => e.name)
+    .sort((a, b) => a.localeCompare(b, "ja", { numeric: true }));
+
+  const items: DefaultTheme.SidebarItem[] = mdFiles.map((fileName) => ({
+    text: formatFileLabel(fileName),
+    link: `/${relFromDocs}/${fileName.replace(/\.md$/, "")}`,
+  }));
+
+  for (const sub of subDirs) {
+    const subRel = `${relFromDocs}/${sub}`;
+    const subItems = buildSidebarItems(path.join(dirAbs, sub), subRel);
+    if (subItems.length === 0) continue;
+    items.push({
+      text: SUBDIR_LABELS[sub] ?? sub,
+      collapsed: false,
+      items: subItems,
+    });
+  }
+
+  return items;
+}
+
+/**
+ * docs/ 直下の番号付きディレクトリ（99_workspace を除く）から
+ * themeConfig.sidebar を自動生成する。
+ */
+function buildAutoSidebar(): DefaultTheme.SidebarMulti {
+  const sidebar: DefaultTheme.SidebarMulti = {};
+  const topDirs = fs
+    .readdirSync(docsRoot, { withFileTypes: true })
+    .filter(
+      (e) =>
+        e.isDirectory() &&
+        !e.name.startsWith(".") &&
+        e.name !== "99_workspace" &&
+        /^\d+_/.test(e.name),
+    )
+    .map((e) => e.name)
+    .sort((a, b) => a.localeCompare(b, "ja", { numeric: true }));
+
+  for (const dirName of topDirs) {
+    const items = buildSidebarItems(path.join(docsRoot, dirName), dirName);
+    if (items.length === 0) continue;
+    const sectionTitle = dirName.replace(/^\d+_/, "");
+    sidebar[`/${dirName}/`] = [
+      {
+        text: sectionTitle,
+        items,
+      },
+    ];
+  }
+
+  return sidebar;
+}
+
 const repo = "https://github.com/TOMON-9912/cooking-recipe";
 
 // DB URL を含むローカル接続先は、vitepress dev のときだけページにする。
 // build やそれ以外では除外し、デプロイした /docs に載せない。
-const excludeLocalUrls = process.argv.includes("dev")
-  ? []
-  : ["**/02_環境構築/ローカルURL一覧.md"];
+const excludeLocalUrls = isDev ? [] : ["**/02_環境構築/ローカルURL一覧.md"];
 
 /**
- * VitePress 設定。docs/ の新ディレクトリ構成に合わせたナビ・サイドバー。
+ * VitePress 設定。サイドバーは docs/ 配下の構成から自動生成する。
  * ```mermaid フェンスは withMermaid が描画する。ER 図は <ErDiagram> のまま。
  */
 export default withMermaid(
   defineConfig({
-  title: "食卓手帖 Docs",
-  description: "食卓手帖（cooking-recipe）の設計・実装・運用ドキュメント",
-  lang: "ja-JP",
-  // アプリの /docs から出す。ローカルの docs:dev も同じパスになる。
-  base: "/docs/",
-  lastUpdated: true,
-  cleanUrls: true,
-  srcExclude: [
-    "**/04_要件/_template.md",
-    "**/08_テスト/テスト設計/_template.md",
-    "**/01_システム構成/ドメイン/_template.md",
-    "**/06_テーブル設計/tables/_template.md",
-    "**/09_ADR/_template.md",
-    "**/99_workspace/**",
-    ...excludeLocalUrls,
-  ],
-  ignoreDeadLinks: true,
-  markdown: {
-    lineNumbers: true,
-  },
-  mermaid: {},
-  vite: {
-    plugins: [serveUiDesignHtml()],
-    optimizeDeps: {
-      include: ["mermaid"],
-    },
-    ssr: {
-      noExternal: ["mermaid"],
-    },
-  },
-  themeConfig: {
-    siteTitle: "食卓手帖",
-    nav: [
-      { text: "システム構成", link: "/01_システム構成/アーキテクチャ概要" },
-      { text: "要件", link: "/04_要件/README" },
-      { text: "UIデザイン", link: "/05_UIデザイン/README" },
-      { text: "テーブル設計", link: "/06_テーブル設計/ER図" },
-      { text: "テスト", link: "/08_テスト/テスト戦略" },
-      { text: "ADR", link: "/09_ADR/001_Nextjs_AppRouter採用" },
-      {
-        text: "開発",
-        items: [
-          { text: "環境構築", link: "/02_環境構築/ローカル環境構築" },
-          { text: "開発規約", link: "/03_開発規約/コーディング規約" },
-          { text: "ハーネス", link: "/97_ハーネス/README" },
-          { text: "リファレンス", link: "/98_リファレンス/VitePress/使い方とコマンド" },
-        ],
-      },
-      { text: "リポジトリ", link: repo },
+    title: "食卓手帖 Docs",
+    description: "食卓手帖（cooking-recipe）の設計・実装・運用ドキュメント",
+    lang: "ja-JP",
+    // アプリの /docs から出す。ローカルの docs:dev も同じパスになる。
+    base: "/docs/",
+    lastUpdated: true,
+    cleanUrls: true,
+    srcExclude: [
+      "**/_template.md",
+      "**/99_workspace/**",
+      ...excludeLocalUrls,
     ],
-    sidebar: {
-      "/01_システム構成/": [
-        {
-          text: "システム構成",
-          items: [
-            { text: "概要", link: "/01_システム構成/アーキテクチャ概要" },
-            { text: "データの流れ", link: "/01_システム構成/データの流れ" },
-            { text: "システムコンテキスト", link: "/01_システム構成/システムコンテキスト" },
-            { text: "境界", link: "/01_システム構成/API境界" },
-            { text: "ドメイン", link: "/01_システム構成/ドメイン/ドメイン概要" },
-            { text: "Recipe", link: "/01_システム構成/ドメイン/レシピ" },
-            { text: "User", link: "/01_システム構成/ドメイン/ユーザーと認証" },
-            { text: "Family", link: "/01_システム構成/ドメイン/家族" },
-            { text: "Favorite", link: "/01_システム構成/ドメイン/お気に入り" },
-          ],
-        },
-      ],
-      "/04_要件/": [
-        {
-          text: "要件",
-          items: [
-            { text: "書き方", link: "/04_要件/README" },
-            { text: "家族へのメンバー追加", link: "/04_要件/家族グループへのメンバー追加" },
-          ],
-        },
-      ],
-      "/05_UIデザイン/": [
-        {
-          text: "UIデザイン",
-          items: [{ text: "一覧", link: "/05_UIデザイン/README" }],
-        },
-      ],
-      "/06_テーブル設計/": [
-        {
-          text: "テーブル設計",
-          items: [
-            { text: "ER 図", link: "/06_テーブル設計/ER図" },
-            { text: "PostgreSQL 型", link: "/06_テーブル設計/PostgreSQL型と設定" },
-            { text: "Tables 一覧", link: "/06_テーブル設計/tables/README" },
-            { text: "profiles", link: "/06_テーブル設計/tables/profiles" },
-            { text: "families", link: "/06_テーブル設計/tables/families" },
-            { text: "family_members", link: "/06_テーブル設計/tables/family_members" },
-            { text: "family_invites", link: "/06_テーブル設計/tables/family_invites" },
-            { text: "recipes", link: "/06_テーブル設計/tables/recipes" },
-            { text: "categories", link: "/06_テーブル設計/tables/categories" },
-            { text: "ingredients", link: "/06_テーブル設計/tables/ingredients" },
-            { text: "recipe_categories", link: "/06_テーブル設計/tables/recipe_categories" },
-            { text: "recipe_ingredients", link: "/06_テーブル設計/tables/recipe_ingredients" },
-            { text: "recipe_instructions", link: "/06_テーブル設計/tables/recipe_instructions" },
-            { text: "recipe_favorites", link: "/06_テーブル設計/tables/recipe_favorites" },
-            { text: "accessible_recipe_ids", link: "/06_テーブル設計/tables/accessible_recipe_ids" },
-            { text: "recipe_summaries", link: "/06_テーブル設計/tables/recipe_summaries" },
-          ],
-        },
-      ],
-      "/07_外部サービス/": [
-        {
-          text: "外部サービス",
-          items: [{ text: "Storage セキュリティ", link: "/07_外部サービス/Storage画像セキュリティ設計" }],
-        },
-      ],
-      "/08_テスト/": [
-        {
-          text: "テスト",
-          items: [
-            { text: "方針", link: "/08_テスト/テスト戦略" },
-            { text: "範囲", link: "/08_テスト/テストスコープ" },
-            { text: "単体テスト観点表", link: "/08_テスト/単体テスト観点表" },
-            { text: "結合テスト（E2E）観点表", link: "/08_テスト/結合テスト観点表" },
-            { text: "E2E Playwright", link: "/08_テスト/E2EテストPlaywright" },
-            { text: "Incident: 家族 RLS", link: "/08_テスト/障害記録/家族作成RLS不整合" },
-            { text: "テスト設計の一覧", link: "/08_テスト/テスト設計/README" },
-          ],
-        },
-      ],
-      "/02_環境構築/": [
-        {
-          text: "環境構築",
-          items: [
-            { text: "ローカル", link: "/02_環境構築/ローカル環境構築" },
-            { text: "デプロイ", link: "/02_環境構築/本番デプロイ手順" },
-          ],
-        },
-      ],
-      "/03_開発規約/": [
-        {
-          text: "開発規約",
-          items: [
-            { text: "コーディング", link: "/03_開発規約/コーディング規約" },
-            { text: "Issue", link: "/03_開発規約/Issue起点の開発フロー" },
-            { text: "Git", link: "/03_開発規約/Gitブランチ運用" },
-            { text: "GitHub Actions", link: "/03_開発規約/GitHubActionsワークフロー" },
-            { text: "依存の向き", link: "/03_開発規約/ESLint依存方向チェック" },
-          ],
-        },
-      ],
-      "/97_ハーネス/": [
-        {
-          text: "ハーネス",
-          items: [
-            { text: "運用", link: "/97_ハーネス/README" },
-            { text: "配置", link: "/97_ハーネス/placement-criteria" },
-            { text: "採否", link: "/97_ハーネス/adoption-criteria" },
-            { text: "候補のひな形", link: "/97_ハーネス/candidate-template" },
-          ],
-        },
-      ],
-      "/98_リファレンス/": [
-        {
-          text: "VitePress",
-          items: [
-            { text: "使い方とコマンド", link: "/98_リファレンス/VitePress/使い方とコマンド" },
-            { text: "ページの追加と構成", link: "/98_リファレンス/VitePress/ページの追加と構成" },
-            { text: "図表の書き方", link: "/98_リファレンス/VitePress/図表の書き方" },
-            { text: "ビルドと公開", link: "/98_リファレンス/VitePress/ビルドと公開" },
-          ],
-        },
-        {
-          text: "アーキテクチャ・設計",
-          items: [
-            { text: "deps パターンと層の役割", link: "/98_リファレンス/アーキテクチャ/depsパターンと層の役割" },
-            { text: "ドメイン設計書の書き方", link: "/98_リファレンス/ドメイン設計書の書き方" },
-          ],
-        },
-        {
-          text: "運用・技術メモ",
-          items: [
-            { text: "ゲスト削除バッチ運用手順", link: "/98_リファレンス/ゲスト削除バッチ運用手順" },
-            { text: "メール確認と認証コールバック", link: "/98_リファレンス/技術メモ/メール確認と認証コールバック" },
-            { text: "画像アップロードとSupabaseStorage", link: "/98_リファレンス/技術メモ/画像アップロードとSupabaseStorage" },
-          ],
-        },
-      ],
-      "/09_ADR/": [
-        {
-          text: "ADR",
-          items: [
-            { text: "001 Next.js", link: "/09_ADR/001_Nextjs_AppRouter採用" },
-            { text: "002 Supabase", link: "/09_ADR/002_Supabase採用" },
-            { text: "003 Vercel", link: "/09_ADR/003_Vercel採用" },
-            { text: "004 Playwright", link: "/09_ADR/004_Playwright採用" },
-            { text: "005 家族機能", link: "/09_ADR/005_家族機能設計" },
-            { text: "006 RLS ヘルパー", link: "/09_ADR/006_RLSヘルパー関数採用" },
-            { text: "007 ゲストログイン", link: "/09_ADR/007_ゲストログイン" },
-            { text: "008 画像保存先", link: "/09_ADR/008_レシピ画像の保存先" },
-            { text: "009 AI 開発ハーネス", link: "/09_ADR/009_AI開発ハーネス" },
-            { text: "010 Issue 起点フロー", link: "/09_ADR/010_Issue起点の開発フロー" },
-            { text: "011 家族への招待と承認", link: "/09_ADR/011_家族への招待と承認" },
-            { text: "012 要件定義を設計の前に", link: "/09_ADR/012_要件定義を設計の前に置く" },
-            { text: "013 プロセスごとの Issue", link: "/09_ADR/013_プロセスごとのIssue分割" },
-            { text: "014 設計とテストの成果物", link: "/09_ADR/014_設計とテストの成果物を絞る" },
-            { text: "015 実装開始チェックリスト", link: "/09_ADR/015_実装開始チェックリスト廃止" },
-            { text: "016 家族作成は本人の1件", link: "/09_ADR/016_家族作成は本人1件に制限" },
-            { text: "017 src のディレクトリ", link: "/09_ADR/017_srcディレクトリ構成見直し" },
-          ],
-        },
-      ],
+    ignoreDeadLinks: true,
+    markdown: {
+      lineNumbers: true,
     },
-    socialLinks: [{ icon: "github", link: repo }],
-    footer: {
-      message: "食卓手帖 — ドキュメント",
-      copyright: "MIT",
+    mermaid: {},
+    vite: {
+      plugins: [serveUiDesignHtml()],
+      optimizeDeps: {
+        include: ["mermaid"],
+      },
+      ssr: {
+        noExternal: ["mermaid"],
+      },
     },
-    search: {
-      provider: "local",
+    themeConfig: {
+      siteTitle: "食卓手帖",
+      nav: [
+        { text: "システム構成", link: "/01_システム構成/アーキテクチャ概要" },
+        { text: "要件", link: "/04_要件/README" },
+        { text: "UIデザイン", link: "/05_UIデザイン/README" },
+        { text: "ドメイン", link: "/06_ドメイン/概要" },
+        { text: "テーブル設計", link: "/07_テーブル設計/ER図" },
+        { text: "テスト", link: "/09_テスト/テスト戦略" },
+        { text: "ADR", link: "/10_ADR/001_Nextjs採用" },
+        {
+          text: "開発",
+          items: [
+            { text: "環境構築", link: "/02_環境構築/ローカル環境" },
+            { text: "開発規約", link: "/03_開発規約/コーディング規約" },
+            { text: "外部サービス", link: "/08_外部サービス/Storageセキュリティ" },
+            { text: "ハーネス", link: "/97_ハーネス/README" },
+            { text: "リファレンス", link: "/98_リファレンス/VitePress/使い方とコマンド" },
+          ],
+        },
+        { text: "リポジトリ", link: repo },
+      ],
+      sidebar: buildAutoSidebar(),
+      socialLinks: [{ icon: "github", link: repo }],
+      footer: {
+        message: "食卓手帖 — ドキュメント",
+        copyright: "MIT",
+      },
+      search: {
+        provider: "local",
+      },
     },
-  },
-}),
+  }),
 );

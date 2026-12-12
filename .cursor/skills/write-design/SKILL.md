@@ -5,21 +5,21 @@ description: Writes only Architecture, database, and ADR for a planned slice who
 
 # 設計を書く
 
-実装しない。テストも書かない。テストは `/implement` がコードと一緒に書く。画面の見た目（HTML）は `.cursor/skills/write-ui-design/SKILL.md`。このスキルでは書かない。書くのは次だけ（[ADR 014](../../docs/09_ADR/014_設計とテストの成果物を絞る.md)）。
+実装しない。テストも書かない。テストは `/implement` がコードと一緒に書く。画面の見た目（HTML）は `.cursor/skills/write-ui-design/SKILL.md`。このスキルでは書かない。書くのは次だけ（[ADR 014](../../docs/10_ADR/014_成果物の絞り込み.md)）。
 
 | 書く | 書かない |
 | --- | --- |
-| `docs/01_システム構成`（構造やデータの流れが変わるとき） | `docs/01_システム構成/domain` |
-| `docs/06_テーブル設計` | 操作メモ |
-| `docs/09_ADR` | API メモ、画面説明 |
+| `docs/01_システム構成`（構造やデータの流れが変わるとき） | `docs/06_ドメイン` |
+| `docs/07_テーブル設計` | 操作メモ |
+| `docs/10_ADR` | API メモ、画面説明 |
 
 ドメインの既存文書は残す。操作メモと画面説明はこのプロセスで足さない。
 
-`docs/99_workspace/work/` への下書きは、閉じた Issue の代わりにしない。正本は `docs/01_システム構成`〜`docs/09_ADR`。
+`docs/99_workspace/work/` への下書きは、閉じた Issue の代わりにしない。正本は `docs/01_システム構成`〜`docs/10_ADR`。
 
-このスキルは、設計 Issue を作り、そのブランチで設計を書く（`docs/03_開発規約/Issue起点の開発フロー.md`）。次のプロセス（テスト）の Issue は作らない。
+このスキルは、設計 Issue を作り、そのブランチで設計を書く（`docs/03_開発規約/Issue運用フロー.md`）。次のプロセス（テスト）の Issue は作らない。
 
-点検は [authoring-checklist.md](authoring-checklist.md)。レビュー観点の正は `.cursor/skills/review-design/checklist.md`。
+点検は [authoring-checklist.md](./authoring-checklist.md)。レビュー観点の正は `.cursor/skills/review-design/checklist.md`。
 
 ## 始める前
 
@@ -30,7 +30,7 @@ description: Writes only Architecture, database, and ADR for a planned slice who
 
 ## 始め方
 
-`docs/03_開発規約/Issue起点の開発フロー.md` の「各プロセスの始め方」に従う。
+`docs/03_開発規約/Issue運用フロー.md` の「各プロセスの始め方」に従う。
 
 1. `git fetch origin` のあと、`develop` にいて、作業ツリーに無関係な変更が無いことを確かめる。違えば止まって聞く
 2. 要件定義 Issue が閉じていることを確かめる（`gh issue view {番号} --json state`）。開いていれば止まって聞く
@@ -47,7 +47,7 @@ description: Writes only Architecture, database, and ADR for a planned slice who
 
 ## テーブル定義
 
-`docs/06_テーブル設計/tables` は `.cursor/skills/write-table-definition/SKILL.md` に従う。
+`docs/07_テーブル設計/tables` は `.cursor/skills/write-table-definition/SKILL.md` に従う。
 
 ## 完了
 

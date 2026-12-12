@@ -11,7 +11,7 @@ description: After a slice, splits findings into harness candidates or learning 
 
 | 問い | 行き先 |
 | --- | --- |
-| 今の Rule / Skill / docs なら防げたか | `record-improvement-candidate` → `docs/97_ハーネス/candidates/` |
+| 今の Rule / Skill / docs なら防げたか | `record-improvement-candidate` → `docs/97_ハーネス/改善候補/` |
 | 人間が次に練習することか | `docs/99_workspace/learning/gaps/YYYYMMDD-short-description.md` |
 
 両方あり得る。GitHub Issue にはしない。

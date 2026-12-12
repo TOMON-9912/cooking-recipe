@@ -1,6 +1,6 @@
 # ローカルで開く URL
 
-起動は `npm run dev:start`、終了は `npm run dev:stop` です。Ctrl+C は Next.js と VitePress だけを止めます。手順は [環境構築](./ローカル環境構築.md) の「開発サーバーの開始と終了」にあります。
+起動は `npm run dev:start`、終了は `npm run dev:stop` です。Ctrl+C は Next.js と VitePress だけを止めます。手順は [環境構築](./ローカル環境.md) の「開発サーバーの開始と終了」にあります。
 
 `npm run docs:dev` のサイトにだけ出します。`vitepress build` ではこのページを外すので、デプロイした `/docs` には含まれません。
 

@@ -22,9 +22,9 @@ GitHub Issue（目的・なぜ・範囲・完了条件）
 | --- | --- | --- | --- |
 | Issue | GitHub | 開発対象。短い目的・理由・範囲・完了条件 | 要件の一覧、設計 |
 | 要件定義 | `04_要件` | 背景・目的、利用者の要求、要件、スコープ・制約、受け入れ条件。ほかは必要なときだけ | テーブル、画面部品、関数名、手順。空の節 |
-| 仕様 | `01_システム構成/domain` ほか | 要件を満たすためのルール・状態・権限・失敗の意味 | なぜ作るか（要件定義へ） |
-| 設計 | `01_システム構成`、`06_テーブル設計`、`09_ADR` | 内部でどう実現するか | 要求の再掲だけ |
-| テスト | `08_テスト` | 方針と、既存の操作ごとのテスト設計 | 受け入れ条件のコピー |
+| 仕様 | `06_ドメイン` ほか | 要件を満たすためのルール・状態・権限・失敗の意味 | なぜ作るか（要件定義へ） |
+| 設計 | `01_システム構成`、`07_テーブル設計`、`10_ADR` | 内部でどう実現するか | 要求の再掲だけ |
+| テスト | `09_テスト` | 方針と、既存の操作ごとのテスト設計 | 受け入れ条件のコピー |
 
 要件に無いものを、仕様や設計で足さない。足したくなったら、要件定義に戻して人間が決める。
 
@@ -62,10 +62,10 @@ GitHub Issue（目的・なぜ・範囲・完了条件）
 
 | 機能 | ファイル | Issue |
 | --- | --- | --- |
-| 家族グループへのメンバー追加 | [family-member-join.md](./家族グループへのメンバー追加.md) | [#37](https://github.com/TOMON-9912/cooking-recipe/issues/37) |
-| Node.js のセキュリティ更新への追従 | [node-security-update.md](./Nodejsセキュリティ更新.md) | [#46](https://github.com/TOMON-9912/cooking-recipe/issues/46) |
-| 2026年11月の Node.js セキュリティ更新への追従 | [node-november-security-update.md](./Nodejs2026年11月セキュリティ更新.md) | [#58](https://github.com/TOMON-9912/cooking-recipe/issues/58) |
-| 待ち時間のローディングスピナー | [loading-spinner.md](./ローディングスピナー表示.md) | [#53](https://github.com/TOMON-9912/cooking-recipe/issues/53) |
-| レシピ手順の画像追加機能の削除 | [recipe-instruction-image.md](./レシピ手順の画像追加UI削除.md) | [#65](https://github.com/TOMON-9912/cooking-recipe/issues/65) |
-| 家族作成を本人の1件に限る | [family-create-single.md](./家族作成を本人1件に制限.md) | [#74](https://github.com/TOMON-9912/cooking-recipe/issues/74) |
-| 開発者だけのドキュメント閲覧 | [developer-docs.md](./開発者向けドキュメント閲覧.md) | [#92](https://github.com/TOMON-9912/cooking-recipe/issues/92) |
+| 家族グループへのメンバー追加 | [家族メンバー追加.md](./家族メンバー追加.md) | [#37](https://github.com/TOMON-9912/cooking-recipe/issues/37) |
+| Node.js のセキュリティ更新への追従 | [Nodejsセキュリティ更新.md](./Nodejsセキュリティ更新.md) | [#46](https://github.com/TOMON-9912/cooking-recipe/issues/46) |
+| 2026年11月の Node.js セキュリティ更新への追従 | [Nodejs更新_2026年11月.md](./Nodejs更新_2026年11月.md) | [#58](https://github.com/TOMON-9912/cooking-recipe/issues/58) |
+| 待ち時間のローディングスピナー | [ローディング表示.md](./ローディング表示.md) | [#53](https://github.com/TOMON-9912/cooking-recipe/issues/53) |
+| レシピ手順の画像追加機能の削除 | [手順画像UI削除.md](./手順画像UI削除.md) | [#65](https://github.com/TOMON-9912/cooking-recipe/issues/65) |
+| 家族作成を本人の1件に限る | [家族作成1件制限.md](./家族作成1件制限.md) | [#74](https://github.com/TOMON-9912/cooking-recipe/issues/74) |
+| 開発者だけのドキュメント閲覧 | [開発者ドキュメント閲覧.md](./開発者ドキュメント閲覧.md) | [#92](https://github.com/TOMON-9912/cooking-recipe/issues/92) |

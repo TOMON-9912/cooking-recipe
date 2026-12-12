@@ -2,7 +2,7 @@
 
 ## Refactors
 
-- [x] auth の deps パターン統一（DIContainer → deps 直渡し）→ [ADR 001](docs/09_ADR/001-architecture.md)
+- [x] auth の deps パターン統一（DIContainer → deps 直渡し）→ [ADR 001](./docs/10_ADR/001-architecture.md)
 - [ ] 認証・認可まわりの責務整理（usecase / action / proxy の境界）
 
 ## Features

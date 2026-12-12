@@ -17,7 +17,7 @@ Next.js 16 &nbsp;|&nbsp; React 19 &nbsp;|&nbsp; TypeScript &nbsp;|&nbsp; Supabas
 
 未ログインではランディングページ（`/`）が表示されます。レシピの登録・家族機能などはアカウント作成後に利用できます。
 
-デプロイ手順・環境構成は [`docs/02_環境構築/本番デプロイ手順.md`](./docs/02_環境構築/本番デプロイ手順.md) を参照してください。
+デプロイ手順・環境構成は [`docs/02_環境構築/本番デプロイ.md`](./docs/02_環境構築/本番デプロイ.md) を参照してください。
 
 設計・ADR・テーブル定義などは **`npm run docs:dev`** で VitePress サイトとして閲覧できます（`docs/` 配下）。
 
@@ -117,7 +117,7 @@ Next.js 16 &nbsp;|&nbsp; React 19 &nbsp;|&nbsp; TypeScript &nbsp;|&nbsp; Supabas
 | ホスティング   | Vercel                                  | Next.js との親和性、エッジデプロイ          |
 | テスト         | Vitest                                  | 高速なユニットテスト、TypeScript ネイティブ |
 
-各技術の選定詳細は [`docs/09_ADR/`](./docs/09_ADR/) を参照してください。
+各技術の選定詳細は [`docs/10_ADR/`](./docs/10_ADR) を参照してください。
 
 ---
 
@@ -206,7 +206,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-本番・検証環境へのデプロイ手順は [`docs/02_環境構築/本番デプロイ手順.md`](./docs/02_環境構築/本番デプロイ手順.md) を参照してください。
+本番・検証環境へのデプロイ手順は [`docs/02_環境構築/本番デプロイ.md`](./docs/02_環境構築/本番デプロイ.md) を参照してください。
 
 ### テストの実行
 

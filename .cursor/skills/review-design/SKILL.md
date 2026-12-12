@@ -1,6 +1,6 @@
 ---
 name: review-design
-description: Reviews specification and design docs against confirmed requirements, with extra weight on authorization, RLS, PII, secrets, and information leakage. Use when reviewing docs/01_システム構成 or docs/06_テーブル設計, a design Issue, running /review-design, or when the user asks for a design review.
+description: Reviews specification and design docs against confirmed requirements, with extra weight on authorization, RLS, PII, secrets, and information leakage. Use when reviewing docs/01_システム構成 or docs/07_テーブル設計, a design Issue, running /review-design, or when the user asks for a design review.
 ---
 
 # 設計書レビュー
@@ -11,10 +11,10 @@ description: Reviews specification and design docs against confirmed requirement
 
 ## 参照（本文はここにコピーしない）
 
-- 観点の詳細: [checklist.md](checklist.md)
-- 要件・仕様・設計の分け方: `.cursor/skills/write-design/SKILL.md`、`docs/98_リファレンス/ドメイン設計書の書き方.md`
-- 対象機能の正本: `docs/04_要件`〜`docs/09_ADR` の該当ページ
-- ひな形: `docs/01_システム構成/ドメイン/_template.md`、`docs/06_テーブル設計/tables/_template.md`、`docs/09_ADR/_template.md`
+- 観点の詳細: [checklist.md](./checklist.md)
+- 要件・仕様・設計の分け方: `.cursor/skills/write-design/SKILL.md`、`docs/98_リファレンス/ドメイン設計の書き方.md`
+- 対象機能の正本: `docs/04_要件`〜`docs/10_ADR` の該当ページ
+- ひな形: `docs/06_ドメイン/_template.md`、`docs/07_テーブル設計/tables/_template.md`、`docs/10_ADR/_template.md`
 - ハーネス候補: `.cursor/skills/record-improvement-candidate/SKILL.md`
 
 ## 始める前
@@ -28,7 +28,7 @@ description: Reviews specification and design docs against confirmed requirement
 
 1. 要件の FR / NFR、受け入れ条件、未決を読む
 2. 変更した層の設計書（domain / database / application / ui / ADR）を、要件 ID と突き合わせる
-3. [checklist.md](checklist.md) の標準観点と、**セキュリティ観点を厚く**見る
+3. [checklist.md](./checklist.md) の標準観点と、**セキュリティ観点を厚く**見る
 4. 良い点と、重要度つきの改善点を書く。好みだけの指摘はしない
 5. このレビュー回の記録ファイルを **1 つ**作る（指摘をファイル分割しない）
 6. ハーネスのずれ・知識不足は、採否せず候補にする

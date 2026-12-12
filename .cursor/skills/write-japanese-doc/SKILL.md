@@ -1,6 +1,6 @@
 ---
 name: write-japanese-doc
-description: Guidelines for writing clear, natural, and professional Japanese technical documents. Use when writing, editing, or reviewing requirements (docs/04_要件), design docs (docs/01_システム構成, docs/06_テーブル設計), ADRs (docs/09_ADR), or GitHub Issues.
+description: Guidelines for writing clear, natural, and professional Japanese technical documents. Use when writing, editing, or reviewing requirements (docs/04_要件), design docs (docs/01_システム構成, docs/07_テーブル設計), ADRs (docs/10_ADR), or GitHub Issues.
 ---
 
 # 日本語技術文書の表現ガイド

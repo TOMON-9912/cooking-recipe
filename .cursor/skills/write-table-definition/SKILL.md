@@ -1,13 +1,13 @@
 ---
 name: write-table-definition
-description: Creates or updates a table definition under docs/06_テーブル設計/tables. Use when adding or editing a table definition, or when write-design changes one.
+description: Creates or updates a table definition under docs/07_テーブル設計/tables. Use when adding or editing a table definition, or when write-design changes one.
 ---
 
 # テーブル定義を書く
 
-`docs/06_テーブル設計/tables/{name}.md` は、できたあとの形だけを書く。削除する、これまで、今回変えない、といった経緯は書かない。
+`docs/07_テーブル設計/tables/{name}.md` は、できたあとの形だけを書く。削除する、これまで、今回変えない、といった経緯は書かない。
 
-新規は `docs/06_テーブル設計/tables/_template.md` をコピーし、同ディレクトリの `README.md` の一覧に 1 行足す。章立ては README のフォーマット。
+新規は `docs/07_テーブル設計/tables/_template.md` をコピーし、同ディレクトリの `README.md` の一覧に 1 行足す。章立ては README のフォーマット。
 
 ポリシーが無い操作は「ポリシーなし」だけ。理由や、代わりにどの関数が書くかは、その行に書かない。
 

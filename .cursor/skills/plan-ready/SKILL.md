@@ -14,7 +14,7 @@ description: Reads a GitHub Issue, determines change types, and lists required d
 ## 手順
 
 1. Issue の目的 / なぜ作るか / 含めること / 含めないこと / 完了条件を読む
-2. 既存の `docs/04_要件`〜`docs/09_ADR` と、関係する実装を必要な分だけ見る
+2. 既存の `docs/04_要件`〜`docs/10_ADR` と、関係する実装を必要な分だけ見る
 3. 変更種別を確定する（作成時のチェックを正解扱いしない）
 4. 必要な Requirements / Specification / Design / Test Design を、**理由つき**で出す。変更しない層は要求しない
 5. 不足があれば列挙して、戻る先を示す。**要件定義の不足は `/requirements` が先。設計は要件が確定してから**
@@ -45,10 +45,10 @@ description: Reads a GitHub Issue, determines change types, and lists required d
 | --- | --- |
 | Requirements | `docs/04_要件` |
 | Architecture | `docs/01_システム構成` |
-| Database | `docs/06_テーブル設計` |
-| ADR | `docs/09_ADR` |
+| Database | `docs/07_テーブル設計` |
+| ADR | `docs/10_ADR` |
 | 画面の見た目 | `docs/05_UIデザイン` の HTML。見た目を変えるときだけ |
-| Test | Vitest（モック）、Vitest（実 DB）、e2e。手順は `docs/08_テスト/テスト戦略.md` |
+| Test | Vitest（モック）、Vitest（実 DB）、e2e。手順は `docs/09_テスト/テスト戦略.md` |
 
 「お気に入りを足す」だけでは種別は決まらない。永続化が要るか、既存概念か、画面だけかを見てから書く。
 
@@ -78,7 +78,7 @@ description: Reads a GitHub Issue, determines change types, and lists required d
 現状: あり（path） / 不足 / 不要
 
 ## Required Design
-### docs/06_テーブル設計
+### docs/07_テーブル設計
 理由: …
 現状: あり（path） / 不足
 ### docs/05_UIデザイン
