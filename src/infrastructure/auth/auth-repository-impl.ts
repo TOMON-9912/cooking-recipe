@@ -1,7 +1,7 @@
 import type { LoginInput, SignupInput, User } from "@/domain/auth/auth-repository";
-import { AUTH_CALLBACK_PATH } from "@/constants/auth";
-import { getSiteOrigin } from "@/lib/site-url";
-import { createClient } from "@/lib/supabase/server";
+import { AUTH_CALLBACK_PATH } from "@/domain/shared/constants/auth";
+import { getSiteOrigin } from "@/infrastructure/config/site-url";
+import { createClient } from "@/infrastructure/supabase/server";
 
 /**
  * メールアドレスとパスワードでユーザーを新規登録する

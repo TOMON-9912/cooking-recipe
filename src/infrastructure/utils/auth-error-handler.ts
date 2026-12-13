@@ -1,5 +1,5 @@
 import { AuthError } from '@supabase/supabase-js';
-import { ERROR_MESSAGES } from '@/constants/error-messages';
+import { ERROR_MESSAGES } from '@/domain/shared/constants/error-messages';
 
 /**
  * エラーコードとメッセージのマッピング

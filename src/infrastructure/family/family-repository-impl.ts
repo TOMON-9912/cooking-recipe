@@ -1,6 +1,6 @@
 import type { Family } from "@/domain/family/family";
 import type { CreateFamilyInput } from "@/domain/family/family-repository";
-import { createAuthedClient } from "@/lib/supabase/server";
+import { createAuthedClient } from "@/infrastructure/supabase/server";
 
 type FamilyRow = {
     id: string;

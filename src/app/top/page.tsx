@@ -1,4 +1,4 @@
-import { TopScreen } from "@/features/recipe/top-screen";
+import { TopContainer } from "@/presentation/features/recipe/containers/TopContainer";
 
 /**
  * ログイン後のレシピ一覧。
@@ -6,5 +6,5 @@ import { TopScreen } from "@/features/recipe/top-screen";
  * @returns トップ
  */
 export default function TopPage() {
-  return <TopScreen />;
+  return <TopContainer />;
 }

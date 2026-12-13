@@ -1,8 +1,8 @@
 import type { Recipe } from "@/domain/recipe/recipe";
 import type { RecipeSearchQuery } from "@/domain/recipe/recipe-search-query";
 import type { RecipeSummary } from "@/domain/recipe/recipe-summary";
-import type { RecipeSummaryWithFavorite } from "@/types/recipe";
-import { createAuthedClient, createClient } from "@/lib/supabase/server";
+import type { RecipeSummaryWithFavorite } from "@/domain/shared/types/recipe";
+import { createAuthedClient, createClient } from "@/infrastructure/supabase/server";
 
 type RecipeSummaryViewRow = {
   id: string;

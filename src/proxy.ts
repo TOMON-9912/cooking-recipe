@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { AUTH_CALLBACK_PATH } from "@/constants/auth";
-import { canReadDeveloperDocs } from "@/lib/developer-access";
+import { AUTH_CALLBACK_PATH } from "@/domain/shared/constants/auth";
+import { canReadDeveloperDocs } from "@/infrastructure/docs/developer-access";
 
 /** 認証なしでアクセスできるパス */
 const PUBLIC_PATHS = [

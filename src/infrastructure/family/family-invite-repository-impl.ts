@@ -2,7 +2,7 @@ import type {
     FamilyInviteRecord,
     FamilyInviteSummary,
 } from "@/domain/family/family-invite";
-import { createAuthedClient } from "@/lib/supabase/server";
+import { createAuthedClient } from "@/infrastructure/supabase/server";
 import {
     FamilyInviteErrorCode,
     familyInviteError,

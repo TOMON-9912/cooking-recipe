@@ -1,14 +1,14 @@
 // npm run test:run -- src/app/auth/callback/route.test.ts
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import type { NextRequest } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { createClient } from "@/infrastructure/supabase/server";
 import { GET } from "./route";
 
-vi.mock("@/lib/supabase/server", () => ({
+vi.mock("@/infrastructure/supabase/server", () => ({
   createClient: vi.fn(),
 }));
 
-vi.mock("@/lib/site-url", () => ({
+vi.mock("@/infrastructure/config/site-url", () => ({
   getSiteOrigin: vi.fn().mockResolvedValue("https://example.com"),
 }));
 

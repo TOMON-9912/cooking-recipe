@@ -2,7 +2,7 @@ import {
   getRecipeThumbnailExtension,
   isAllowedRecipeThumbnailContentType,
   RECIPE_THUMBNAIL_MAX_BYTES,
-} from "@/constants/recipe-thumbnail-upload";
+} from "@/domain/shared/constants/recipe-thumbnail-upload";
 import type { RecipeThumbnailStorage } from "@/domain/recipe/recipe-thumbnail-storage";
 
 export type UploadRecipeThumbnailInput = {

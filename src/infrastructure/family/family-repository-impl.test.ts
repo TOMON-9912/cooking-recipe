@@ -1,11 +1,11 @@
 // npm run test:run -- src/infrastructure/family/family-repository-impl.test.ts
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { createAuthedClient } from "@/lib/supabase/server";
+import { createAuthedClient } from "@/infrastructure/supabase/server";
 import { createFamily, findFamilyByUserId } from "./family-repository-impl";
 import { createQueryBuilder } from "@/test-utils/supabase-mock";
 import type { CreateFamilyInput } from "@/domain/family/family-repository";
 
-vi.mock("@/lib/supabase/server", () => ({
+vi.mock("@/infrastructure/supabase/server", () => ({
     createAuthedClient: vi.fn(),
 }));
 

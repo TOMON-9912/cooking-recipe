@@ -1,7 +1,7 @@
 // npm run test:run -- src/infrastructure/recipe/favorite-repository-impl.test.ts
 // npm run test:coverage -- --coverage.include='src/infrastructure/recipe/favorite-repository-impl.ts' src/infrastructure/recipe/favorite-repository-impl.test.ts
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { createAuthedClient } from "@/lib/supabase/server";
+import { createAuthedClient } from "@/infrastructure/supabase/server";
 import {
   addFavorite,
   getFavoriteRecipeIds,
@@ -9,7 +9,7 @@ import {
 } from "./favorite-repository-impl";
 import { createQueryBuilder } from "@/test-utils/supabase-mock";
 
-vi.mock("@/lib/supabase/server", () => ({
+vi.mock("@/infrastructure/supabase/server", () => ({
   createAuthedClient: vi.fn(),
 }));
 

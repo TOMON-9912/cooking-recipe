@@ -3,14 +3,14 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { login, signInAnonymously, signup } from './auth-repository-impl';
 import { AuthError } from '@supabase/supabase-js';
-import { createClient } from '@/lib/supabase/server';
+import { createClient } from '@/infrastructure/supabase/server';
 
 // Supabaseクライアント全体をモック化
-vi.mock('@/lib/supabase/server', () => ({
+vi.mock('@/infrastructure/supabase/server', () => ({
     createClient: vi.fn(),
 }));
 
-vi.mock('@/lib/site-url', () => ({
+vi.mock('@/infrastructure/config/site-url', () => ({
     getSiteOrigin: vi.fn().mockResolvedValue('https://example.com'),
 }));
 

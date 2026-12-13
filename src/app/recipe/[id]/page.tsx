@@ -1,4 +1,4 @@
-import { RecipeDetailScreen } from "@/features/recipe/recipe-detail-screen";
+import { RecipeDetailContainer } from "@/presentation/features/recipe/containers/RecipeDetailContainer";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -11,5 +11,5 @@ type Props = {
  * @returns 詳細画面
  */
 export default function RecipeDetailPage({ params }: Props) {
-  return <RecipeDetailScreen params={params} />;
+  return <RecipeDetailContainer params={params} />;
 }

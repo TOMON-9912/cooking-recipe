@@ -1,6 +1,6 @@
 import type { FavoriteRepository } from "@/domain/recipe/favorite-repository";
 import type { RecipeReadRepository } from "@/domain/recipe/recipe-read-repository";
-import type { RecipeSummaryWithFavorite } from "@/types/recipe";
+import type { RecipeSummaryWithFavorite } from "@/domain/shared/types/recipe";
 
 /**
  * レシピサマリー一覧ユースケースの依存先

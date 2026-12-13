@@ -1,4 +1,4 @@
-import { FamilyJoinScreen } from "@/features/family/family-join-screen";
+import { FamilyJoinContainer } from "@/presentation/features/family/containers/FamilyJoinContainer";
 
 type Props = {
   searchParams: Promise<{ invite?: string }>;
@@ -11,5 +11,5 @@ type Props = {
  * @returns 参加画面
  */
 export default function FamilyJoinPage({ searchParams }: Props) {
-  return <FamilyJoinScreen searchParams={searchParams} />;
+  return <FamilyJoinContainer searchParams={searchParams} />;
 }

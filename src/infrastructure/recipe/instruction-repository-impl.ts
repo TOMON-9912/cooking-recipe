@@ -1,5 +1,5 @@
 import type { InstructionInput } from "@/domain/recipe/instruction-repository";
-import { createAuthedClient } from "@/lib/supabase/server";
+import { createAuthedClient } from "@/infrastructure/supabase/server";
 
 /**
  * レシピの手順を全削除してから入れ直す。
