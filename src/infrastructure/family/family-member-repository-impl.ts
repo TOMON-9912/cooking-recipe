@@ -1,5 +1,5 @@
 import type { FamilyMember } from "@/domain/family/family-member";
-import { createAuthedClient } from "@/lib/supabase/server";
+import { createAuthedClient } from "@/infrastructure/supabase/server";
 
 type FamilyMemberRow = {
     family_id: string;

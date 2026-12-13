@@ -4,11 +4,11 @@ import path from "path";
 const db = process.env.VITEST_DB === "1";
 
 const coverageInclude = [
-  "src/usecase/**/*.ts",
-  "src/utils/**/*.ts",
+  "src/application/**/*.ts",
+  "src/domain/**/*.ts",
   "src/infrastructure/**/*.ts",
+  "src/presentation/**/*.ts",
   "src/app/**/*.ts",
-  "src/lib/**/*.ts",
 ];
 
 export default defineConfig({

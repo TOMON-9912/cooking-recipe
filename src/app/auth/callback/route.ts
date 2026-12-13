@@ -3,9 +3,9 @@ import type { EmailOtpType } from "@supabase/supabase-js";
 import {
   AUTH_CALLBACK_ERROR_PATH,
   AUTH_CALLBACK_SUCCESS_PATH,
-} from "@/constants/auth";
-import { getSiteOrigin } from "@/lib/site-url";
-import { createClient } from "@/lib/supabase/server";
+} from "@/domain/shared/constants/auth";
+import { getSiteOrigin } from "@/infrastructure/config/site-url";
+import { createClient } from "@/infrastructure/supabase/server";
 
 const EMAIL_OTP_TYPES: EmailOtpType[] = [
   "signup",

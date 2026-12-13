@@ -1,4 +1,4 @@
-import { FamilyScreen } from "@/features/family/family-screen";
+import { FamilyContainer } from "@/presentation/features/family/containers/FamilyContainer";
 
 /**
  * 家族グループ画面。
@@ -6,5 +6,5 @@ import { FamilyScreen } from "@/features/family/family-screen";
  * @returns 家族グループ
  */
 export default function FamilyPage() {
-  return <FamilyScreen />;
+  return <FamilyContainer />;
 }

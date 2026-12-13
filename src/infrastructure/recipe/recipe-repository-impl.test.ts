@@ -1,7 +1,7 @@
 // npm run test:run -- src/infrastructure/recipe/recipe-repository-impl.test.ts
 // npm run test:coverage -- --coverage.include='src/infrastructure/recipe/recipe-repository-impl.ts' src/infrastructure/recipe/recipe-repository-impl.test.ts
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { createAuthedClient } from "@/lib/supabase/server";
+import { createAuthedClient } from "@/infrastructure/supabase/server";
 import { createRecipe, updateRecipeWithRelations } from "./recipe-repository-impl";
 import { createQueryBuilder } from "@/test-utils/supabase-mock";
 import type {
@@ -9,7 +9,7 @@ import type {
   UpdateRecipeInput,
 } from "@/domain/recipe/recipe-repository";
 
-vi.mock("@/lib/supabase/server", () => ({
+vi.mock("@/infrastructure/supabase/server", () => ({
   createAuthedClient: vi.fn(),
 }));
 

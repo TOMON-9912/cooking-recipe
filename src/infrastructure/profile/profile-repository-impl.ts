@@ -1,7 +1,7 @@
 import type { Profile } from "@/domain/profile/profile";
 import type { CreateProfileInput } from "@/domain/profile/profile-repository";
 import { isProfileAvatarIconKey } from "@/domain/profile/profile";
-import { createAuthedClient } from "@/lib/supabase/server";
+import { createAuthedClient } from "@/infrastructure/supabase/server";
 
 type ProfileRow = {
     id: string;

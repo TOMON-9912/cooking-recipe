@@ -1,5 +1,5 @@
-import { LoginForm } from "@/features/auth/components/login-form";
-import { ERROR_MESSAGES } from "@/constants/error-messages";
+import { LoginForm } from "@/presentation/features/auth/components/login-form";
+import { ERROR_MESSAGES } from "@/domain/shared/constants/error-messages";
 
 type Props = {
     searchParams: Promise<{ authError?: string }>;

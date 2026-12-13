@@ -1,7 +1,7 @@
 import type { SignupInput, User } from "@/domain/auth/auth-repository";
-import type { SignupResult } from "@/types/auth";
-import { isValidEmail, isValidPasswordLength } from "@/utils/validation";
-import { ERROR_MESSAGES } from "@/constants/error-messages";
+import type { SignupResult } from "@/domain/shared/types/auth";
+import { isValidEmail, isValidPasswordLength } from "@/domain/shared/validation";
+import { ERROR_MESSAGES } from "@/domain/shared/constants/error-messages";
 
 /** パスワードの最小文字数 */
 const PASSWORD_MIN_LENGTH = 8;

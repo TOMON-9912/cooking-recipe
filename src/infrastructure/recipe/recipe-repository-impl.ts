@@ -3,7 +3,7 @@ import type {
     RecipeInput,
     UpdateRecipeInput,
 } from "@/domain/recipe/recipe-repository";
-import { createAuthedClient } from "@/lib/supabase/server";
+import { createAuthedClient } from "@/infrastructure/supabase/server";
 
 type RecipeRow = {
     id: string;

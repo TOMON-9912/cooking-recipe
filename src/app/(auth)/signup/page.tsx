@@ -1,4 +1,4 @@
-import { SignupForm } from "@/features/auth/components/signup-form";
+import { SignupForm } from "@/presentation/features/auth/components/signup-form";
 
 /**
  * 会員登録画面。

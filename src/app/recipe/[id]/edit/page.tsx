@@ -1,4 +1,4 @@
-import { RecipeEditScreen } from "@/features/recipe/recipe-edit-screen";
+import { RecipeEditContainer } from "@/presentation/features/recipe/containers/RecipeEditContainer";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -11,5 +11,5 @@ type Props = {
  * @returns 編集画面
  */
 export default function RecipeEditPage({ params }: Props) {
-  return <RecipeEditScreen params={params} />;
+  return <RecipeEditContainer params={params} />;
 }

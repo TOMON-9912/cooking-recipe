@@ -1,13 +1,13 @@
 import fs from "node:fs/promises";
 import { NextResponse, type NextRequest } from "next/server";
-import { canReadDeveloperDocs } from "@/lib/developer-access";
+import { canReadDeveloperDocs } from "@/infrastructure/docs/developer-access";
 import {
     DOCS_DIST_DIR,
     contentTypeFor,
     docsDistReady,
     resolveDocsFile,
-} from "@/lib/developer-docs-files";
-import { createClient } from "@/lib/supabase/server";
+} from "@/infrastructure/docs/developer-docs-files";
+import { createClient } from "@/infrastructure/supabase/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

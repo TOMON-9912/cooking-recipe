@@ -1,4 +1,4 @@
-import { createAuthedClient } from "@/lib/supabase/server";
+import { createAuthedClient } from "@/infrastructure/supabase/server";
 
 /** ログインユーザーのお気に入りレシピ ID 一覧を取得 */
 export const getFavoriteRecipeIds = async (): Promise<string[]> => {

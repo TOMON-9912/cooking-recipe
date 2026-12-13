@@ -1,11 +1,11 @@
 // npm run test:run -- src/infrastructure/recipe/recipe-thumbnail-storage-impl.test.ts
 // npm run test:coverage -- --coverage.include='src/infrastructure/recipe/recipe-thumbnail-storage-impl.ts' src/infrastructure/recipe/recipe-thumbnail-storage-impl.test.ts
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { createAuthedClient } from "@/lib/supabase/server";
-import { RECIPE_THUMBNAIL_BUCKET } from "@/constants/recipe-thumbnail-upload";
+import { createAuthedClient } from "@/infrastructure/supabase/server";
+import { RECIPE_THUMBNAIL_BUCKET } from "@/domain/shared/constants/recipe-thumbnail-upload";
 import { recipeThumbnailStorageImpl } from "./recipe-thumbnail-storage-impl";
 
-vi.mock("@/lib/supabase/server", () => ({
+vi.mock("@/infrastructure/supabase/server", () => ({
   createAuthedClient: vi.fn(),
 }));
 

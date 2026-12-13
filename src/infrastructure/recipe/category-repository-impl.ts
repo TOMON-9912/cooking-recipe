@@ -1,5 +1,5 @@
 import type { CategoryInput } from "@/domain/recipe/category-repository";
-import { createAuthedClient } from "@/lib/supabase/server";
+import { createAuthedClient } from "@/infrastructure/supabase/server";
 
 /**
  * レシピのカテゴリを全削除してから入れ直す。

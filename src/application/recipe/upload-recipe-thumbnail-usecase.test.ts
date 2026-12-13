@@ -1,7 +1,7 @@
 // npm run test:run -- src/application/recipe/upload-recipe-thumbnail-usecase.test.ts
 // npm run test:coverage -- --coverage.include='src/application/recipe/upload-recipe-thumbnail-usecase.ts' src/application/recipe/upload-recipe-thumbnail-usecase.test.ts
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { RECIPE_THUMBNAIL_MAX_BYTES } from "@/constants/recipe-thumbnail-upload";
+import { RECIPE_THUMBNAIL_MAX_BYTES } from "@/domain/shared/constants/recipe-thumbnail-upload";
 import type { RecipeThumbnailStorage } from "@/domain/recipe/recipe-thumbnail-storage";
 import { uploadRecipeThumbnailUsecase } from "./upload-recipe-thumbnail-usecase";
 

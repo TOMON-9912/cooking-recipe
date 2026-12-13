@@ -3,7 +3,7 @@ import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 
 // =============================================================================
-// クリーンアーキテクチャ import 制限（保守性のため定義を一元化）
+// クリーンアーキテクチャ 4 層 + Presentation (features / shared) import 制限
 // 詳細: docs/03_開発規約/ESLint依存チェック.md
 // =============================================================================
 
@@ -31,52 +31,60 @@ const nextRuntime = {
   message: "この層は Next.js に依存できません",
 };
 
+const FEATURES = ["auth", "family", "landing", "profile", "recipe"];
+
+const otherFeatureGroups = (selfFeature) =>
+  FEATURES.filter((f) => f !== selfFeature).map((f) =>
+    pathGroup(
+      `@/presentation/features/${f}`,
+      `feature 間（${selfFeature} → ${f}）の直接 import は禁止です。共通部品は @/presentation/shared に置いてください`,
+    ),
+  );
+
 // 各層で禁止する import（重複を避けるためここで定義）
 const FORBIDDEN = {
   domain: [
     pathGroup("@/app", "domain は app に依存できません"),
-    pathGroup("@/features", "domain は features に依存できません"),
+    pathGroup("@/presentation", "domain は presentation に依存できません"),
     pathGroup("@/application", "domain は application に依存できません"),
     pathGroup("@/infrastructure", "domain は infrastructure に依存できません"),
-    pathGroup("@/lib", "domain は lib に依存できません"),
-    pathGroup("@/types", "domain は types に依存できません。ドメインは自己完結させてください"),
-    pathGroup("@/utils", "domain は utils に依存できません。ドメインは自己完結させてください"),
-    pathGroup("@/constants", "domain は constants に依存できません。ドメインは自己完結させてください"),
     nextRuntime,
   ],
   application: [
     pathGroup("@/app", "application は app に依存できません"),
-    pathGroup("@/features", "application は features に依存できません"),
+    pathGroup("@/presentation", "application は presentation に依存できません"),
     pathGroup("@/infrastructure", "application は infrastructure に依存できません。実装は deps で受け取ってください"),
-    pathGroup("@/lib", "application は lib（Supabase 等）に直接依存できません"),
     nextRuntime,
   ],
   infrastructure: [
     pathGroup("@/app", "infrastructure は app に依存できません"),
-    pathGroup("@/features", "infrastructure は features に依存できません"),
+    pathGroup("@/presentation", "infrastructure は presentation に依存できません"),
     nextRuntime,
   ],
-  // components だけでなく、actions と *-screen / *-shell 以外の features もここ
-  featureBoundary: [
-    pathGroup("@/infrastructure", "画面部品は infrastructure を import できません。呼ぶのは actions か *-screen.tsx / *-shell.tsx だけです"),
-    pathGroup("@/application", "画面部品は application を import できません。呼ぶのは actions か *-screen.tsx / *-shell.tsx だけです"),
-    pathGroup("@/lib/supabase", "画面部品は Supabase（@/lib/supabase）を直接 import できません"),
-    pathGroup("@/lib/get-signed-image-url", "画面部品は @/lib/get-signed-image-url を import できません"),
+  presentationShared: [
+    pathGroup("@/app", "presentation/shared は app に依存できません"),
+    pathGroup("@/presentation/features", "presentation/shared は features に依存できません"),
+    pathGroup("@/application", "presentation/shared は application に依存できません"),
+    pathGroup("@/infrastructure", "presentation/shared は infrastructure に依存できません"),
   ],
-  // actions と画面入口は infrastructure を呼んでよい。app の route へは戻さない
+  // components 等は infrastructure / application を呼べない
+  featureBoundary: [
+    pathGroup("@/app", "features は app の route を import できません"),
+    pathGroup("@/infrastructure", "UI コンポーネントは infrastructure を import できません。containers か actions 経由にしてください"),
+    pathGroup("@/application", "UI コンポーネントは application を import できません。containers か actions 経由にしてください"),
+  ],
+  // containers と actions は infrastructure / application を呼んでよい
   featureEntry: [
     pathGroup("@/app", "features は app の route を import できません"),
   ],
   appView: [
-    pathGroup("@/infrastructure", "page と layout は infrastructure を import できません。features の画面入口を呼んでください"),
-    pathGroup("@/application", "page と layout は application を import できません。features の画面入口を呼んでください"),
-    pathGroup("@/lib/supabase", "page と layout は Supabase を import できません。features の画面入口を呼んでください"),
-    pathGroup("@/lib/get-signed-image-url", "page と layout は @/lib/get-signed-image-url を import できません"),
+    pathGroup("@/infrastructure", "page と layout は infrastructure を import できません。containers を呼んでください"),
+    pathGroup("@/application", "page と layout は application を import できません。containers を呼んでください"),
   ],
 };
 
 /** no-restricted-imports ルールを生成。severity: "error" | "warn" */
-const restrictedImportRule = (patterns, severity = "warn") => [
+const restrictedImportRule = (patterns, severity = "error") => [
   severity,
   { patterns },
 ];
@@ -109,34 +117,75 @@ const eslintConfig = defineConfig([
       "no-restricted-imports": restrictedImportRule(FORBIDDEN.application, "error"),
     },
   },
-  // ---------- infrastructure: domain と lib。application の deps 型は import してよい
+  // ---------- infrastructure: domain と application の deps 型のみ
   {
     files: layer("src/infrastructure/**"),
     rules: {
       "no-restricted-imports": restrictedImportRule(FORBIDDEN.infrastructure, "error"),
     },
   },
-  // ---------- features: 画面部品からの Supabase / infrastructure 直呼びを止める
-  {
-    files: layer("src/features/**"),
-    rules: {
-      "no-restricted-imports": restrictedImportRule(FORBIDDEN.featureBoundary, "error"),
-    },
-  },
-  // 後勝ち。actions と画面入口だけ infrastructure を組み立ててよい
+  // Next.js の cookies() / headers() を使うサーバーアダプタのみ next/headers を許可
   {
     files: [
-      ...layer("src/features/*/actions/**"),
-      "src/features/*/*-screen.ts",
-      "src/features/*/*-screen.tsx",
-      "src/features/*/*-shell.ts",
-      "src/features/*/*-shell.tsx",
+      "src/infrastructure/supabase/server.ts",
+      "src/infrastructure/config/site-url.ts",
+      "src/infrastructure/config/site-url.test.ts",
     ],
     rules: {
-      "no-restricted-imports": restrictedImportRule(FORBIDDEN.featureEntry, "error"),
+      "no-restricted-imports": restrictedImportRule(
+        [
+          pathGroup("@/app", "infrastructure は app に依存できません"),
+          pathGroup("@/presentation", "infrastructure は presentation に依存できません"),
+        ],
+        "error",
+      ),
     },
   },
-  // ---------- app の page / layout は features を呼ぶだけ
+  // ---------- presentation/shared: 横断 UI 基盤。features や infra へ逆流しない
+  {
+    files: layer("src/presentation/shared/**"),
+    rules: {
+      "no-restricted-imports": restrictedImportRule(FORBIDDEN.presentationShared, "error"),
+    },
+  },
+  // RootShell だけはサーバー側で認証ユーザーを取得するため infrastructure/supabase を許可
+  {
+    files: ["src/presentation/shared/components/layout/RootShell.tsx"],
+    rules: {
+      "no-restricted-imports": restrictedImportRule(
+        [
+          pathGroup("@/app", "presentation/shared は app に依存できません"),
+          pathGroup("@/presentation/features", "presentation/shared は features に依存できません"),
+          pathGroup("@/application", "presentation/shared は application に依存できません"),
+        ],
+        "error",
+      ),
+    },
+  },
+  // ---------- presentation/features: デフォルトで UI コンポーネント扱い + feature 間横依存禁止
+  ...FEATURES.map((f) => ({
+    files: layer(`src/presentation/features/${f}/**`),
+    rules: {
+      "no-restricted-imports": restrictedImportRule(
+        [...FORBIDDEN.featureBoundary, ...otherFeatureGroups(f)],
+        "error",
+      ),
+    },
+  })),
+  // 後勝ち。containers と actions だけ infrastructure / application を組み立ててよい（feature 間横依存は引き続き禁止）
+  ...FEATURES.map((f) => ({
+    files: [
+      ...layer(`src/presentation/features/${f}/containers/**`),
+      ...layer(`src/presentation/features/${f}/actions/**`),
+    ],
+    rules: {
+      "no-restricted-imports": restrictedImportRule(
+        [...FORBIDDEN.featureEntry, ...otherFeatureGroups(f)],
+        "error",
+      ),
+    },
+  })),
+  // ---------- app の page / layout は containers 等を呼ぶだけ
   {
     files: [
       "src/app/**/page.tsx",

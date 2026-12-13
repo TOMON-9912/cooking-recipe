@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Noto_Serif_JP, Zen_Maru_Gothic } from "next/font/google";
 import "./globals.css";
-import { RootShell } from "@/features/shell/root-shell";
-import { APP_NAME, APP_TAGLINE } from "@/constants/app";
-import { Toaster } from "@/components/ui/sonner";
+import { RootShell } from "@/presentation/shared/components/layout/RootShell";
+import { logoutAction } from "@/presentation/features/auth/actions/logout.action";
+import { APP_NAME, APP_TAGLINE } from "@/presentation/shared/constants/app";
+import { Toaster } from "@/presentation/shared/components/ui/sonner";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -48,7 +49,7 @@ export default function RootLayout({
       <body
         className={`${zenMaru.className} ${geistSans.variable} ${geistMono.variable} ${notoSerifJP.variable} antialiased bg-amber-50/60 text-stone-700 min-h-screen flex flex-col`}
       >
-        <RootShell>{children}</RootShell>
+        <RootShell onLogout={logoutAction}>{children}</RootShell>
         <Toaster />
       </body>
     </html>

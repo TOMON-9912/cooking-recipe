@@ -2,8 +2,8 @@ import type {
   PutRecipeThumbnailPayload,
   RecipeThumbnailStorage,
 } from "@/domain/recipe/recipe-thumbnail-storage";
-import { RECIPE_THUMBNAIL_BUCKET } from "@/constants/recipe-thumbnail-upload";
-import { createAuthedClient } from "@/lib/supabase/server";
+import { RECIPE_THUMBNAIL_BUCKET } from "@/domain/shared/constants/recipe-thumbnail-upload";
+import { createAuthedClient } from "@/infrastructure/supabase/server";
 
 /**
  * サムネイルを Supabase Storage に原寸のまま保存する

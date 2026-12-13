@@ -1,7 +1,7 @@
 import type { LoginInput, User } from "@/domain/auth/auth-repository";
-import type { LoginResult } from "@/types/auth";
-import { isPasswordNotEmpty, isValidEmail } from "@/utils/validation";
-import { ERROR_MESSAGES } from "@/constants/error-messages";
+import type { LoginResult } from "@/domain/shared/types/auth";
+import { isPasswordNotEmpty, isValidEmail } from "@/domain/shared/validation";
+import { ERROR_MESSAGES } from "@/domain/shared/constants/error-messages";
 
 /**
  * ログインユースケースが依存する処理。

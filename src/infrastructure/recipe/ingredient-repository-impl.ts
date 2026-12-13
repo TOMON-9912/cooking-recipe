@@ -1,5 +1,5 @@
 import type { IngredientInput } from "@/domain/recipe/ingredient-repository";
-import { createAuthedClient } from "@/lib/supabase/server";
+import { createAuthedClient } from "@/infrastructure/supabase/server";
 
 /**
  * レシピの材料を全削除してから入れ直す。

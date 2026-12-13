@@ -1,5 +1,5 @@
 import type { RecipeSearchQuery } from "@/domain/recipe/recipe-search-query";
-import type { RecipeSummaryWithFavorite } from "@/types/recipe";
+import type { RecipeSummaryWithFavorite } from "@/domain/shared/types/recipe";
 
 type SearchRecipeSummariesDeps = {
   getRecipeSummariesWithFavoriteBySearchQuery: (

@@ -1,5 +1,5 @@
 import type { User } from "@/domain/auth/auth-repository";
-import type { GuestLoginResult } from "@/types/auth";
+import type { GuestLoginResult } from "@/domain/shared/types/auth";
 
 /**
  * ゲスト（匿名）ログインユースケースが依存する処理。

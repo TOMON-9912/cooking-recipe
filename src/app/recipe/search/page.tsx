@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { RecipeSearchScreen } from "@/features/recipe/recipe-search-screen";
-import { APP_NAME } from "@/constants/app";
+import { RecipeSearchContainer } from "@/presentation/features/recipe/containers/RecipeSearchContainer";
+import { APP_NAME } from "@/presentation/shared/constants/app";
 
 export const metadata: Metadata = {
   title: `レシピを探す | ${APP_NAME}`,
@@ -18,5 +18,5 @@ type Props = {
  * @returns 検索画面
  */
 export default function RecipeSearchRoutePage({ searchParams }: Props) {
-  return <RecipeSearchScreen searchParams={searchParams} />;
+  return <RecipeSearchContainer searchParams={searchParams} />;
 }
