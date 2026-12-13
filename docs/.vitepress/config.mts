@@ -141,7 +141,7 @@ function buildSidebarItems(dirAbs: string, relFromDocs: string): DefaultTheme.Si
     const subItems = buildSidebarItems(path.join(dirAbs, sub), subRel);
     if (subItems.length === 0) continue;
     items.push({
-      text: SUBDIR_LABELS[sub] ?? sub,
+      text: SUBDIR_LABELS[sub] ?? sub.replace(/^\d+_/, ""),
       collapsed: false,
       items: subItems,
     });
@@ -208,6 +208,12 @@ export default withMermaid(
       ...excludeLocalUrls,
     ],
     ignoreDeadLinks: true,
+    transformPageData(pageData) {
+      if (pageData.relativePath.startsWith("98_リファレンス/")) {
+        pageData.frontmatter.aside = false;
+        pageData.frontmatter.pageClass = "wide-doc-page";
+      }
+    },
     markdown: {
       lineNumbers: true,
     },
@@ -238,7 +244,7 @@ export default withMermaid(
             { text: "開発規約", link: "/03_開発規約/コーディング規約" },
             { text: "外部サービス", link: "/08_外部サービス/Storageセキュリティ" },
             { text: "ハーネス", link: "/97_ハーネス/README" },
-            { text: "リファレンス", link: "/98_リファレンス/VitePress/使い方とコマンド" },
+            { text: "リファレンス", link: "/98_リファレンス/01_アーキテクチャ/コードの配置ルール" },
           ],
         },
         { text: "リポジトリ", link: repo },

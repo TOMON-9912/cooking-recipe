@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 342" width="930" height="342" role="img" aria-label="src/proxy.ts（Next.js 16）によるリクエスト前処理">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#e11d48"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="930" height="342" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="18" font-weight="700" fill="#0f172a">src/proxy.ts（Next.js 16）によるリクエスト前処理</text>
+  <text x="28" y="59" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12.5" fill="#475569">すべてのページ表示の前に 3 つのチェックを通し、認証漏れやドキュメント誤公開を防ぐ</text>
+  <line x1="28" y1="72" x2="902" y2="72" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="28" y="128" width="140" height="100" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+  <text x="42" y="154" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="14" font-weight="700" fill="#334155">リクエスト到着</text>
+  <text x="42" y="174" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">ユーザーが URL を</text>
+  <text x="42" y="192" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">開いた瞬間</text>
+  <line x1="168" y1="178" x2="200" y2="178" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="200" y="114" width="195" height="128" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <rect x="214" y="126" width="114" height="20" rx="10" fill="#2563eb"/>
+  <text x="271.0" y="140" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">src/proxy.ts</text>
+  <text x="214" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="14" font-weight="700" fill="#1e40af">1. セッション更新</text>
+  <text x="214" y="186" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">Cookie から認証状態を取得</text>
+  <text x="214" y="204" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">supabase.auth.getUser()</text>
+  <text x="214" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">※createServerClient と</text>
+  <text x="214" y="240" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">  間に処理を挟まない</text>
+  <line x1="395" y1="178" x2="430" y2="178" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="430" y="114" width="210" height="128" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <rect x="444" y="126" width="64" height="20" rx="10" fill="#d97706"/>
+  <text x="476.0" y="140" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">認証ガード</text>
+  <text x="444" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="14" font-weight="700" fill="#92400e">2. 認証チェック</text>
+  <text x="444" y="186" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">PUBLIC_PATHS 以外で</text>
+  <text x="444" y="204" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">未ログインならブロック</text>
+  <text x="444" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">→ /login?redirectTo=...</text>
+  <text x="444" y="240" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">  へリダイレクト</text>
+  <line x1="640" y1="178" x2="675" y2="178" stroke="#059669" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+  <text x="657" y="171" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="11.5" font-weight="600" fill="#059669">通過</text>
+  <rect x="675" y="114" width="225" height="128" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <rect x="689" y="126" width="64" height="20" rx="10" fill="#7c3aed"/>
+  <text x="721.0" y="140" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">開発者限定</text>
+  <text x="689" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="14" font-weight="700" fill="#5b21b6">3. /docs 制御</text>
+  <text x="689" y="186" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">本番の /docs アクセス時</text>
+  <text x="689" y="204" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">DEVELOPER_USER_ID と</text>
+  <text x="689" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">一致しなければ 404 を返す</text>
+  <text x="689" y="240" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">（Cookie は忘れずコピー）</text>
+  <rect x="28" y="274" width="872" height="46" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="44" y="302" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12.5" font-weight="600" fill="#065f46">すべてのチェックを通過 → 目的のページ（page.tsx）や Route Handler へ到達（画像などの静的ファイルは matcher で対象外）</text>
+</svg>

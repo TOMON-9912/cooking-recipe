@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 380" width="930" height="380" role="img" aria-label="RLS と security definer 関数（RPC）の使い分け">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#e11d48"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="930" height="380" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="18" font-weight="700" fill="#0f172a">RLS と security definer 関数（RPC）の使い分け</text>
+  <text x="28" y="59" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12.5" fill="#475569">単純なアクセス制御は RLS、複数テーブル更新や人数上限ロックは DB 関数で守る</text>
+  <line x1="28" y1="72" x2="902" y2="72" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="28" y="100" width="240" height="118" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <rect x="42" y="112" width="74" height="20" rx="10" fill="#2563eb"/>
+  <text x="79.0" y="126" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">通常セッション</text>
+  <text x="42" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="14" font-weight="700" fill="#1e40af">通常の画面・Server Action</text>
+  <text x="42" y="172" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">Publishable Key ＋ ユーザーCookie</text>
+  <text x="42" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">Next.js サーバーから呼んでも</text>
+  <text x="42" y="208" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">必ず RLS が適用される</text>
+  <line x1="268" y1="159" x2="322" y2="159" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="295" y="152" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="11.5" font-weight="600" fill="#2563eb">クエリ</text>
+  <rect x="322" y="100" width="265" height="118" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <rect x="336" y="112" width="66" height="20" rx="10" fill="#059669"/>
+  <text x="369.0" y="126" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">アクセス制御</text>
+  <text x="336" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="14" font-weight="700" fill="#065f46">PostgreSQL RLS</text>
+  <text x="336" y="172" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">・SELECT / UPDATE / DELETE は</text>
+  <text x="336" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">  本人・同じ家族の行だけ通す</text>
+  <text x="336" y="208" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">・families 等の直接 INSERT は拒否</text>
+  <line x1="587" y1="159" x2="642" y2="159" stroke="#059669" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+  <text x="614" y="152" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="11.5" font-weight="600" fill="#059669">許可行のみ</text>
+  <rect x="642" y="100" width="258" height="118" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+  <rect x="656" y="112" width="64" height="20" rx="10" fill="#cbd5e1"/>
+  <text x="688.0" y="126" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">保護対象</text>
+  <text x="656" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="14" font-weight="700" fill="#0f172a">テーブルデータ</text>
+  <text x="656" y="172" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">他人の下書きや別家族のデータは</text>
+  <text x="656" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">SQL レベルで物理的に返らない</text>
+  <rect x="28" y="250" width="240" height="106" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <rect x="42" y="262" width="114" height="20" rx="10" fill="#7c3aed"/>
+  <text x="99.0" y="276" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">直接 INSERT 禁止</text>
+  <text x="42" y="302" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="14" font-weight="700" fill="#5b21b6">複雑な書き込み操作</text>
+  <text x="42" y="322" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">例：家族作成（1人1件制限）</text>
+  <text x="42" y="340" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">例：招待承認（人数上限＋同時ロック）</text>
+  <line x1="268" y1="303" x2="322" y2="303" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="295" y="296" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="11.5" font-weight="600" fill="#7c3aed">RPC 呼出</text>
+  <rect x="322" y="250" width="265" height="106" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <rect x="336" y="262" width="66" height="20" rx="10" fill="#d97706"/>
+  <text x="369.0" y="276" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">RPC 関数</text>
+  <text x="336" y="302" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="14" font-weight="700" fill="#92400e">DB 関数（security definer）</text>
+  <text x="336" y="322" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">create_family / approve_family_invite</text>
+  <text x="336" y="340" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">・FOR UPDATE で行ロック</text>
+  <text x="336" y="358" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">・検証＋複数テーブル更新を一括実行</text>
+  <line x1="587" y1="303" x2="642" y2="303" stroke="#059669" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+  <text x="614" y="296" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="11.5" font-weight="600" fill="#059669">安全に書込</text>
+  <rect x="642" y="250" width="258" height="106" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <rect x="656" y="262" width="98" height="20" rx="10" fill="#059669"/>
+  <text x="705.0" y="276" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">1 トランザクション</text>
+  <text x="656" y="302" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="14" font-weight="700" fill="#065f46">不変条件が壊れない</text>
+  <text x="656" y="322" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">同時実行や不正リクエストでも</text>
+  <text x="656" y="340" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">DB の整合性を確実に守れる</text>
+</svg>

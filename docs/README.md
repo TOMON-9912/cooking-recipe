@@ -15,7 +15,7 @@
 | [09_テスト](./09_テスト/テスト戦略.md) | テストの方針と、操作ごとのテスト設計 |
 | [10_ADR](./10_ADR/001_Nextjs採用.md) | **なぜその設計にしたか** |
 | [97_ハーネス](./97_ハーネス/README.md) | AI 開発の手順と改善候補 |
-| [98_リファレンス](./98_リファレンス/VitePress/使い方とコマンド.md) | 書き方、VitePress、個別の手順 |
+| [98_リファレンス](./98_リファレンス/08_VitePress/使い方とコマンド.md) | 書き方、VitePress、個別の手順 |
 | [99_workspace](./99_workspace/README.md) | 作業用（learning・QA・reviews・work） |
 
 ローカルでの執筆確認は `npm run docs:dev`（http://localhost:5173/docs/）。アプリと Supabase とドキュメントをまとめて起動するときは `npm run dev:start`、終了は `npm run dev:stop` です。手順は [環境構築](./02_環境構築/ローカル環境.md) の「開発サーバーの開始と終了」にあります。アプリの `next dev` では `/docs` を制限しない。公開したサイトでは、開発者のアカウントだけで開く。`99_workspace` はサイトビルド対象外。

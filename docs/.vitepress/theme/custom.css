@@ -152,14 +152,17 @@
   }
 }
 
-/* ---------- Wide page layout (ER / Table definitions) ---------- */
+/* ---------- Wide page layout (ER / Table definitions / Reference) ---------- */
 
 .er-page .VPDoc .container,
 .er-page .VPDoc .content,
 .er-page .VPDoc .content-container,
 .table-doc-page .VPDoc .container,
 .table-doc-page .VPDoc .content,
-.table-doc-page .VPDoc .content-container {
+.table-doc-page .VPDoc .content-container,
+.wide-doc-page .VPDoc .container,
+.wide-doc-page .VPDoc .content,
+.wide-doc-page .VPDoc .content-container {
   max-width: none !important;
 }
 
