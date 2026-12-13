@@ -9,12 +9,12 @@ description: Reviews application code against project architecture, naming, and 
 
 ## 参照（本文はここにコピーしない）
 
-- 観点一覧: `docs/90_workspace/reviews/00_レビュー観点.md`
-- 依存・層: `.cursor/rules/clean-architecture.mdc`、`docs/02_design/architecture/overview.md`
+- 観点一覧: `docs/99_workspace/reviews/00_レビュー観点.md`
+- 依存・層: `.cursor/rules/clean-architecture.mdc`、`docs/01_システム構成/アーキテクチャ概要.md`
 - 命名: `.cursor/rules/file-naming.mdc`
 - スタイル: `.cursor/rules/code-style.mdc`
 - UI: `.cursor/rules/ui-design.mdc`
-- 対象機能の正本: `docs/01_requirements`〜`docs/04_decisions` の該当ページ
+- 対象機能の正本: `docs/04_要件`〜`docs/10_ADR` の該当ページ
 
 ## 手順
 

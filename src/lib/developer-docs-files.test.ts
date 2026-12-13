@@ -44,11 +44,11 @@ describe("resolveDocsFile", () => {
 
     it("拡張子なしのパスは html に解決する", () => {
         const root = createDist({
-            "01_requirements/developer-docs.html": "body",
+            "04_要件/developer-docs.html": "body",
         });
-        expect(resolveDocsFile(root, ["01_requirements", "developer-docs"])).toBe(
+        expect(resolveDocsFile(root, ["04_要件", "developer-docs"])).toBe(
             fs.realpathSync(
-                path.join(root, "01_requirements", "developer-docs.html"),
+                path.join(root, "04_要件", "developer-docs.html"),
             ),
         );
     });

@@ -5,11 +5,11 @@ description: Writes a rough per-screen UI mock as one HTML file with embedded CS
 
 # 画面の見た目を書く
 
-実装しない。`src/` は変えない。画面の大まかな見た目を、1 画面 1 つの HTML に書く。クラスは Tailwind だけを使い、`<style>` で独自の CSS を書かない。遷移図は SVG のまま（`docs/02_design/ui/images/`）。画面のレイアウトを SVG の座標で描かない。
+実装しない。`src/` は変えない。画面の大まかな見た目を、1 画面 1 つの HTML に書く。クラスは Tailwind だけを使い、`<style>` で独自の CSS を書かない。画面のレイアウトを SVG の座標で描かない。
 
-`docs/02_design/ui` の Markdown は足さない（[ADR 014](../../docs/04_decisions/014-narrow-design-and-test-artifacts.md)）。Architecture、database、ADR が要るときは `/design`。このスキルでは書かない。
+画面説明の Markdown は足さない（[ADR 014](../../docs/10_ADR/014_成果物の絞り込み.md)）。Architecture、database、ADR が要るときは `/design`。このスキルでは書かない。
 
-正本の置き場は `docs/02_design/ui-design/{画面}.html`。画面の見た目だけの変更では ADR を書かない。
+正本の置き場は `docs/05_UIデザイン/{画面}.html`。画面の見た目だけの変更では ADR を書かない。
 
 ## 始める前
 
@@ -22,7 +22,7 @@ description: Writes a rough per-screen UI mock as one HTML file with embedded CS
 
 ## 始め方
 
-`docs/05_development/issue-workflow.md` の「各プロセスの始め方」に従う。
+`docs/03_開発規約/Issue運用フロー.md` の「各プロセスの始め方」に従う。
 
 1. `git fetch origin` のあと、`develop` にいて、作業ツリーに無関係な変更が無いことを確かめる。違えば止まって聞く
 2. 要件定義をスキップしないスライスでは、要件定義 Issue が閉じていることを確かめる。開いていれば止まって聞く
@@ -36,7 +36,7 @@ description: Writes a rough per-screen UI mock as one HTML file with embedded CS
 この HTML で、どの画面の見た目を決めるか（1〜2 文）
 
 ## 成果物
-- docs/02_design/ui-design/{画面}.html
+- docs/05_UIデザイン/{画面}.html
 
 ## 完了条件
 - [ ] ファーストビューに、その画面の主目的が分かる
@@ -55,7 +55,7 @@ description: Writes a rough per-screen UI mock as one HTML file with embedded CS
 - `lang="ja"`、charset、viewport を付ける
 - 見出しは 1 画面に `h1` が 1 つ。主ボタンの見た目は 1 つ。補助は枠線か文字とする
 - 画面に出す日本語は `.cursor/skills/write-japanese-ui-copy/SKILL.md` と `.cursor/skills/write-japanese-punctuation/SKILL.md` に従う。実装済みの機能と、確定した要件にあることだけを書く。機能を足したくなったら止まって聞く
-- 確認用の入り口 `docs/02_design/ui-design/index.html` と、VitePress の一覧 `docs/02_design/ui-design/README.md` に、画面名とファイルへの 1 行を足す。画面の中には案の名前を書かない
+- 確認用の入り口 `docs/05_UIデザイン/index.html` と、VitePress の一覧 `docs/05_UIデザイン/README.md` に、画面名とファイルへの 1 行を足す。画面の中には案の名前を書かない
 
 ## 完了
 

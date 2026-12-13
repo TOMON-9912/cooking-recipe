@@ -1,6 +1,6 @@
 ---
 name: write-japanese-doc
-description: Guidelines for writing clear, natural, and professional Japanese technical documents. Use when writing, editing, or reviewing requirements (docs/01_requirements), design docs (docs/02_design), ADRs (docs/04_decisions), or GitHub Issues.
+description: Guidelines for writing clear, natural, and professional Japanese technical documents. Use when writing, editing, or reviewing requirements (docs/04_要件), design docs (docs/01_システム構成, docs/07_テーブル設計), ADRs (docs/10_ADR), or GitHub Issues.
 ---
 
 # 日本語技術文書の表現ガイド
@@ -20,7 +20,7 @@ description: Guidelines for writing clear, natural, and professional Japanese te
 - ⭕ 良い例: `家族招待の取り消し機能`
 
 ### ドキュメント種別を重複させない
-ディレクトリ名やファイルパス（`docs/01_requirements/` など）で自明な種別を、H1 タイトルに重ねて書かない。Obsidian のノート名やアウトラインで見るときもノイズになる。
+ディレクトリ名やファイルパス（`docs/04_要件/` など）で自明な種別を、H1 タイトルに重ねて書かない。Obsidian のノート名やアウトラインで見るときもノイズになる。
 
 - ❌ 悪い例: `# レシピ手順の画像追加機能の削除（要件定義）`
 - ⭕ 良い例: `# レシピ手順の画像追加機能の削除`

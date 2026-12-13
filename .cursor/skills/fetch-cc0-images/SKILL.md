@@ -7,7 +7,7 @@ description: Searches, visually inspects, downloads, and records attribution-fre
 
 商用利用可・改変可・**サイト上へのクレジット表記不要**な写真素材だけを探して保存し、提供元サイトとライセンス確認リンクを管理ファイルに残す。
 
-UI デザインの検討段階では `src/` や `public/` を変更せず、`docs/02_design/ui-design/images/` に保存する（本番実装時に採用する画像だけ `public/images/` 等へコピーする）。
+UI デザインの検討段階では `src/` や `public/` を変更せず、`docs/05_UIデザイン/images/` に保存する（本番実装時に採用する画像だけ `public/images/` 等へコピーする）。
 
 ## 原則と禁止事項
 
@@ -47,7 +47,7 @@ UI デザインの検討段階では `src/` や `public/` を変更せず、`doc
 
 ### 4. 保存し、実体と拡張子を揃える
 
-- 採用した画像だけを保存先（既定: `docs/02_design/ui-design/images/`）へ、内容が分かる英小文字ケバブケース名で保存する（例: `japanese-home-table.webp`）
+- 採用した画像だけを保存先（既定: `docs/05_UIデザイン/images/`）へ、内容が分かる英小文字ケバブケース名で保存する（例: `japanese-home-table.webp`）
 - `file` コマンド等で実際の画像形式（JPEG / WebP / PNG）を確認し、拡張子を実体と一致させる（URL の末尾が `.jpg` でも実体が WebP の場合がある）
 
 ### 5. 提供元・ライセンス管理ファイル（`images/README.md`）を更新する

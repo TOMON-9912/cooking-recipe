@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 322" width="930" height="322" role="img" aria-label="Server Action と useActionState の 1 サイクル">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#e11d48"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="930" height="322" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="18" font-weight="700" fill="#0f172a">Server Action と useActionState の 1 サイクル</text>
+  <text x="28" y="59" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12.5" fill="#475569">REST API を自作せず、フォーム送信から画面の再描画までをシンプルにつなぐ流れ</text>
+  <line x1="28" y1="72" x2="902" y2="72" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="28" y="104" width="195" height="132" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <rect x="42" y="116" width="64" height="20" rx="10" fill="#2563eb"/>
+  <text x="74.0" y="130" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">ブラウザ</text>
+  <text x="42" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="14" font-weight="700" fill="#1e40af">1. フォーム送信</text>
+  <text x="42" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">Client Component</text>
+  <text x="42" y="194" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">useActionState で</text>
+  <text x="42" y="212" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">送信中（isPending）と</text>
+  <text x="42" y="230" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">エラー表示を管理</text>
+  <line x1="223" y1="170" x2="260" y2="170" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="241" y="163" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="11.5" font-weight="600" fill="#2563eb">FormData</text>
+  <rect x="260" y="104" width="210" height="132" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <rect x="274" y="116" width="64" height="20" rx="10" fill="#059669"/>
+  <text x="306.0" y="130" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">サーバー</text>
+  <text x="274" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="14" font-weight="700" fill="#065f46">2. Server Action</text>
+  <text x="274" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">actions/*.ts ('use server')</text>
+  <text x="274" y="194" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">・入力値を取り出す</text>
+  <text x="274" y="212" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">・application / infra 実行</text>
+  <text x="274" y="230" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">・最大 16MB まで画像可</text>
+  <line x1="470" y1="170" x2="507" y2="170" stroke="#059669" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+  <text x="488" y="163" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="11.5" font-weight="600" fill="#059669">保存</text>
+  <rect x="507" y="104" width="175" height="132" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+  <rect x="521" y="116" width="82" height="20" rx="10" fill="#64748b"/>
+  <text x="562.0" y="130" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">Supabase</text>
+  <text x="521" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="14" font-weight="700" fill="#334155">3. DB / Storage</text>
+  <text x="521" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">Supabase へ保存</text>
+  <text x="521" y="194" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">RLS と DB 関数で</text>
+  <text x="521" y="212" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">権限と整合性を検証</text>
+  <line x1="682" y1="170" x2="718" y2="170" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="700" y="163" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="11.5" font-weight="600" fill="#475569">結果</text>
+  <rect x="718" y="104" width="184" height="132" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <rect x="732" y="116" width="64" height="20" rx="10" fill="#d97706"/>
+  <text x="764.0" y="130" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">後処理</text>
+  <text x="732" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="14" font-weight="700" fill="#92400e">4. 画面を更新</text>
+  <text x="732" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">・revalidatePath() で</text>
+  <text x="732" y="194" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">  最新データへ再描画</text>
+  <text x="732" y="212" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">・redirect() で遷移</text>
+  <text x="732" y="230" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">  ※try/catch の外で呼ぶ</text>
+  <rect x="28" y="258" width="874" height="44" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="44" y="285" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12.5" fill="#92400e">ポイント：失敗したら &#123; error: "メッセージ" &#125; を返してフォームに赤字表示。成功したら revalidatePath や redirect で画面を更新する。</text>
+</svg>

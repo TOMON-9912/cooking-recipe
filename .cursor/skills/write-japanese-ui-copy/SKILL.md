@@ -1,6 +1,6 @@
 ---
 name: write-japanese-ui-copy
-description: Sets Japanese wording for screens and UI rules. Use when writing button labels, headings, empty states, landing copy, or Japanese in .cursor/rules/ui-design.mdc and docs/02_design/ui-design. Punctuation follows write-japanese-punctuation.
+description: Sets Japanese wording for screens and UI rules. Use when writing button labels, headings, empty states, landing copy, or Japanese in .cursor/rules/ui-design.mdc and docs/05_UIデザイン. Punctuation follows write-japanese-punctuation.
 ---
 
 # 画面の日本語

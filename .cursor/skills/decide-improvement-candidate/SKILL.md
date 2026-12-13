@@ -7,12 +7,12 @@ description: Applies a human Adopt, Defer, or Reject decision to one improvement
 
 人間が **ファイル** と **Adopt / Defer / Reject** を指定したときだけ動く。AI が結果を選ばない。指定が無ければ聞いて止める。
 
-基準の説明: `docs/90_workspace/harness/adoption-criteria.md`
-配置: `docs/90_workspace/harness/placement-criteria.md`
+基準の説明: `docs/97_ハーネス/採否基準.md`
+配置: `docs/97_ハーネス/配置基準.md`
 
 ## 共通
 
-1. 指定された `docs/90_workspace/harness/candidates/*.md` を読む
+1. 指定された `docs/97_ハーネス/改善候補/*.md` を読む
 2. 候補の Decision 欄を更新する（結果・日付・理由・実際に変えたファイル）
 3. Status を `adopted` / `deferred` / `rejected` にする
 
@@ -23,7 +23,7 @@ description: Applies a human Adopt, Defer, or Reject decision to one improvement
 - Target 別:
   - `Rule` → `.cursor/rules/` の該当 1 ファイル（新規 alwaysApply は原則作らない）
   - `Skill` → `.cursor/skills/` の該当 1 ファイル
-  - `Documentation` → `docs/01_requirements`〜`docs/04_decisions` の該当 1 ファイル
+  - `Documentation` → `docs/04_要件`〜`docs/10_ADR` の該当 1 ファイル
   - `Judgment` → ハーネス知識は更新しない。Decision に「今回限り」と書く
 - 仕様を Rule にコピーしない。既存文の重複・矛盾を増やさない
 - この Adopt は、Target が Rule / Skill ならハーネス変更の明示依頼とみなす

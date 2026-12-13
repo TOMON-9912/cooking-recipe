@@ -5,28 +5,28 @@ description: Writes the requirements definition (what to build and why) for one 
 
 # 要件定義を書く
 
-設計の前に、何を作るか・なぜ作るかをまとめる。実装しない。設計しない。書くのは `docs/01_requirements/{機能}.md` だけ。
+設計の前に、何を作るか・なぜ作るかをまとめる。実装しない。設計しない。書くのは `docs/04_要件/{機能}.md` だけ。
 
 レビューは人間がする。文書に草案や確定のステータスは書かない。AI は Issue のチェックを付けない。
 
-このスキルは、要件定義 Issue を作り、そのブランチで要件定義を書く（`docs/05_development/issue-workflow.md`）。次のプロセス（設計）の Issue は作らない。
+このスキルは、要件定義 Issue を作り、そのブランチで要件定義を書く（`docs/03_開発規約/Issue運用フロー.md`）。次のプロセス（設計）の Issue は作らない。
 
 ## 始め方（手順の前）
 
-`docs/05_development/issue-workflow.md` の「各プロセスの始め方」に従う。
+`docs/03_開発規約/Issue運用フロー.md` の「各プロセスの始め方」に従う。
 
 1. `git fetch origin` のあと、`develop` にいて、作業ツリーに無関係な変更が無いことを確かめる。違えば止まって聞く
 2. 親 Issue が開いていること（前のプロセスは無い）を確かめる
-3. 要件定義 Issue が無ければ、`.cursor/skills/create-issue/SKILL.md` に従って作る。成果物は `docs/01_requirements/{機能}.md`
+3. 要件定義 Issue が無ければ、`.cursor/skills/create-issue/SKILL.md` に従って作る。成果物は `docs/04_要件/{機能}.md`
 4. `git switch -c docs/{Issue}-requirements-{slug} origin/develop` で作業ブランチを切る。push しない
 
 ## 手順
 
 1. 親 Issue（目的 / なぜ作るか / 含めること / 含めないこと / 完了条件）を読む。番号が無ければ聞く
-2. `docs/01_requirements/` に既存の要件があれば、差分だけ直す
-3. 関係する ADR・`docs/02_design/domain`・現状の実装を、**現状の事実を確かめる分だけ**見る
-4. `docs/01_requirements/_template.md` をコピーして書く
-5. `docs/01_requirements/README.md` の一覧に 1 行足す
+2. `docs/04_要件/` に既存の要件があれば、差分だけ直す
+3. 関係する ADR・`docs/06_ドメイン`・現状の実装を、**現状の事実を確かめる分だけ**見る
+4. `docs/04_要件/_template.md` をコピーして書く
+5. `docs/04_要件/README.md` の一覧に 1 行足す
 6. 利用者がまだ決めていない判断（方式、範囲、優先度、期間など）は書かない。選択肢と推奨を示し、AskQuestion で聞いて止まる
 7. 書き終えたらレビューを求める。設計には進まない
 
@@ -58,11 +58,11 @@ description: Writes the requirements definition (what to build and why) for one 
 | --- | --- |
 | 利用者の言葉の要求、「〜できる」「〜であること」の要件 | テーブル、画面部品、関数名、実装手順 |
 | 利用者がすでに決めたこと（出典つき。理由は ADR へリンク） | 方式を AI が決めること |
-| 受け入れ条件（利用者から見て終わった状態） | テストケースの本文（`docs/03_test/design`） |
+| 受け入れ条件（利用者から見て終わった状態） | テストケースの本文（`docs/09_テスト/design`） |
 | 未決と、設計に持ち込まないこと | 未決を仮に決めて書くこと |
 
 - Issue と二重管理しない。受け入れ条件は Issue の完了条件と矛盾させない
-- 業務ルール（不変条件・状態・権限）は仕様。`docs/02_design/domain` に書く
+- 業務ルール（不変条件・状態・権限）は仕様。`docs/06_ドメイン` に書く
 - 要件に無いことを、あとの仕様・設計で足さない
 
 ## 完了

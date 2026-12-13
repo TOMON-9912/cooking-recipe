@@ -11,9 +11,9 @@ alwaysApply: true
 
 ## 正本
 
-- プロダクトの要件・仕様・判断理由は `docs/01_requirements`〜`docs/04_decisions`
+- プロダクトの要件・仕様・判断理由は `docs/04_要件`〜`docs/10_ADR`
 - 開発対象は GitHub Issue
-- ハーネスの運用説明は `docs/90_workspace/harness/README.md`
+- ハーネスの運用説明は `docs/97_ハーネス/README.md`
 - 仕様を Rule や Issue にコピーしない
 
 ## 実装開始
@@ -33,7 +33,7 @@ alwaysApply: true
 ## 改善の止め方
 
 ハーネスのずれは `.cursor/skills/record-improvement-candidate/SKILL.md` に従い **候補まで**。
-人間の学習の隙間は `docs/90_workspace/learning/`。どちらも Issue にしない。
+人間の学習の隙間は `docs/99_workspace/learning/`。どちらも Issue にしない。
 
 - Adopt / Defer / Reject を AI が決めない
 - 候補を Rule / Skill に自動反映しない
@@ -49,4 +49,4 @@ alwaysApply: true
 | Candidate | ハーネスの未採否の学び |
 | Learning | 人間が次に練習すること |
 
-判断に迷ったら `docs/90_workspace/harness/placement-criteria.md`。
+判断に迷ったら `docs/97_ハーネス/配置基準.md`。

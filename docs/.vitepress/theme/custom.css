@@ -5,6 +5,13 @@
   --vp-c-brand-soft: #d1fae5;
 }
 
+.dark {
+  --vp-c-brand-1: #34d399;
+  --vp-c-brand-2: #10b981;
+  --vp-c-brand-3: #059669;
+  --vp-c-brand-soft: rgba(16, 185, 129, 0.16);
+}
+
 .diagram-viewer {
   margin: 1.5rem 0 2rem;
   border: 1px solid var(--vp-c-divider);
@@ -145,11 +152,17 @@
   }
 }
 
-/* ---------- ER page layout ---------- */
+/* ---------- Wide page layout (ER / Table definitions / Reference) ---------- */
 
 .er-page .VPDoc .container,
 .er-page .VPDoc .content,
-.er-page .VPDoc .content-container {
+.er-page .VPDoc .content-container,
+.table-doc-page .VPDoc .container,
+.table-doc-page .VPDoc .content,
+.table-doc-page .VPDoc .content-container,
+.wide-doc-page .VPDoc .container,
+.wide-doc-page .VPDoc .content,
+.wide-doc-page .VPDoc .content-container {
   max-width: none !important;
 }
 
@@ -163,6 +176,7 @@
   --er-uk: #7c3aed;
   --er-line: #9ca3af;
   --er-line-active: #059669;
+  --er-row-active: #ecfdf5;
   margin: 16px 0 32px;
   border: 1px solid var(--vp-c-divider);
   border-radius: 12px;
@@ -175,6 +189,7 @@
   --er-fk: #34d399;
   --er-line: #6b7280;
   --er-line-active: #34d399;
+  --er-row-active: rgba(52, 211, 153, 0.18);
 }
 
 .er-toolbar {
@@ -285,7 +300,11 @@
 }
 
 .er-row.is-active .er-row-bg {
-  fill: var(--vp-c-brand-soft);
+  fill: var(--er-row-active);
+}
+
+.er-row.is-active .er-col-type {
+  fill: var(--vp-c-text-2);
 }
 
 .er-badge--pk { fill: var(--er-pk); background: var(--er-pk); }
@@ -411,6 +430,190 @@
 
 .er-relation-table code {
   white-space: nowrap;
+}
+
+/* ---------- RlsTable ---------- */
+
+.rls-table {
+  margin: 16px 0 28px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--vp-c-bg);
+}
+
+.rls-table-head,
+.rls-row {
+  display: grid;
+  grid-template-columns: 92px minmax(210px, 0.65fr) minmax(440px, 1.65fr);
+}
+
+.rls-table-head {
+  background: var(--vp-c-bg-soft);
+  border-bottom: 1px solid var(--vp-c-divider);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--vp-c-text-2);
+}
+
+.rls-table-head > div,
+.rls-row > div {
+  padding: 12px 14px;
+  min-width: 0;
+}
+
+.rls-table-head > div + div,
+.rls-row > div + div {
+  border-left: 1px solid var(--vp-c-divider);
+}
+
+.rls-row + .rls-row {
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.rls-col-op {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.rls-table-head .rls-col-op {
+  justify-content: center;
+}
+
+.rls-op-badge {
+  display: inline-block;
+  min-width: 68px;
+  text-align: center;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.rls-op-badge--select {
+  color: #0369a1;
+  background: rgba(14, 165, 233, 0.14);
+}
+
+.rls-op-badge--insert {
+  color: #047857;
+  background: rgba(16, 185, 129, 0.14);
+}
+
+.rls-op-badge--update {
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.15);
+}
+
+.rls-op-badge--delete {
+  color: #b91c1c;
+  background: rgba(239, 68, 68, 0.14);
+}
+
+.dark .rls-op-badge--select {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.16);
+}
+
+.dark .rls-op-badge--insert {
+  color: #34d399;
+  background: rgba(52, 211, 153, 0.16);
+}
+
+.dark .rls-op-badge--update {
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.16);
+}
+
+.dark .rls-op-badge--delete {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.16);
+}
+
+.rls-col-cond > :first-child {
+  margin-top: 0 !important;
+}
+
+.rls-col-cond > :last-child {
+  margin-bottom: 0 !important;
+}
+
+.rls-col-cond ul {
+  margin: 0 !important;
+  padding-left: 1.15em !important;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.rls-col-cond li + li {
+  margin-top: 4px;
+}
+
+.rls-col-sql div[class*="language-"] {
+  margin: 0 !important;
+  border-radius: 8px;
+}
+
+.rls-col-sql div[class*="language-"] + div[class*="language-"] {
+  margin-top: 8px !important;
+}
+
+.rls-col-sql div[class*="language-"] pre {
+  padding: 12px 0 !important;
+  overflow-x: auto !important;
+}
+
+.rls-col-sql div[class*="language-"] code {
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+  white-space: pre !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+}
+
+.rls-col-sql div[class*="language-"].line-numbers-mode pre {
+  padding-left: 38px !important;
+  padding-right: 16px !important;
+}
+
+.rls-col-sql div[class*="language-"].line-numbers-mode .line-numbers-wrapper {
+  width: 32px !important;
+  padding-top: 12px !important;
+  font-size: 11px !important;
+  line-height: 1.6 !important;
+}
+
+.rls-col-sql div[class*="language-"] > span.lang {
+  display: none;
+}
+
+.rls-no-policy {
+  display: inline-block;
+  font-size: 13px;
+  color: var(--vp-c-text-3);
+}
+
+@media (max-width: 900px) {
+  .rls-table-head {
+    display: none;
+  }
+
+  .rls-row {
+    grid-template-columns: 1fr;
+  }
+
+  .rls-row > div + div {
+    border-left: none;
+    border-top: 1px dashed var(--vp-c-divider);
+  }
+
+  .rls-col-op {
+    justify-content: flex-start;
+    padding-bottom: 6px;
+  }
 }
 
 /* ---------- Mermaid (```mermaid fences) ---------- */

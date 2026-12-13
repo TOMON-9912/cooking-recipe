@@ -24,4 +24,4 @@ description: Supports the user writing the code themselves. No complete source o
 - 大きなパッチや「代わりに実装」
 - 開いている Issue を、閉じたこととして扱うこと
 
-詰まった内容がハーネスの不足なら candidate、本人の練習なら `docs/90_workspace/learning/`。採否はしない。
+詰まった内容がハーネスの不足なら candidate、本人の練習なら `docs/99_workspace/learning/`。採否はしない。
