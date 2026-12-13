@@ -27,30 +27,30 @@
   <text x="42" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">直接呼ばない</text>
   <line x1="193" y1="151" x2="228" y2="151" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
   <rect x="228" y="92" width="200" height="118" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
-  <rect x="242" y="104" width="90" height="20" rx="10" fill="#2563eb"/>
-  <text x="287.0" y="118" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">2. Screen</text>
-  <text x="242" y="144" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="14" font-weight="700" fill="#1e40af">*-screen.tsx</text>
-  <text x="242" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">画面のエントリポイント</text>
+  <rect x="242" y="104" width="114" height="20" rx="10" fill="#2563eb"/>
+  <text x="299.0" y="118" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">2. Container</text>
+  <text x="242" y="144" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="14" font-weight="700" fill="#1e40af">features/*/containers</text>
+  <text x="242" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">データ取得の起点</text>
   <text x="242" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">初期データを取得して</text>
-  <text x="242" y="200" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">UI 部品へ props で渡す</text>
+  <text x="242" y="200" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">components へ props で渡す</text>
   <text x="242" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">（Server Component）</text>
   <line x1="428" y1="151" x2="463" y2="151" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
   <text x="445" y="144" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="11.5" font-weight="600" fill="#2563eb">props</text>
   <rect x="463" y="92" width="195" height="118" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
-  <rect x="477" y="104" width="122" height="20" rx="10" fill="#cbd5e1"/>
-  <text x="538.0" y="118" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">3. UI コンポーネント</text>
-  <text x="477" y="144" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="14" font-weight="700" fill="#0f172a">components/*</text>
+  <rect x="477" y="104" width="154" height="20" rx="10" fill="#cbd5e1"/>
+  <text x="554.0" y="118" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">3. Presentational</text>
+  <text x="477" y="144" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="14" font-weight="700" fill="#0f172a">features/*/components</text>
   <text x="477" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">UI 表示と入力を担当</text>
   <text x="477" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">DB や業務処理は</text>
   <text x="477" y="200" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">直接呼ばない</text>
-  <text x="477" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">（UI に専念）</text>
+  <text x="477" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">（Presentational）</text>
   <line x1="658" y1="151" x2="700" y2="151" stroke="#059669" stroke-width="2" marker-end="url(#arrow-emerald)"/>
   <text x="679" y="144" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="11.5" font-weight="600" fill="#059669">送信</text>
   <rect x="700" y="92" width="202" height="118" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
   <rect x="714" y="104" width="146" height="20" rx="10" fill="#059669"/>
   <text x="787.0" y="118" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">4. Server Action</text>
-  <text x="714" y="144" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="14" font-weight="700" fill="#065f46">actions/*</text>
-  <text x="714" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">データ更新のエントリ</text>
+  <text x="714" y="144" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="14" font-weight="700" fill="#065f46">features/*/actions</text>
+  <text x="714" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">データ更新の起点</text>
   <text x="714" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">入力整形・処理呼び出し</text>
   <text x="714" y="200" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">キャッシュ更新や遷移</text>
   <text x="714" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="12" fill="#334155">（Server Action）</text>
