@@ -9,7 +9,7 @@ on:
     branches: [main, develop]
 
 jobs:
-  # Lintとテストを実行
+  # Lint と単体テスト・実 DB 統合テストを実行
   lint-and-test:
     runs-on: ubuntu-latest
 
@@ -28,10 +28,21 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # Lintを実行
+      # Lint を実行
       - name: Run lint
         run: npm run lint
 
-      # テストを実行
-      - name: Run tests
+      # 単体テスト（DB 不要）を実行
+      - name: Run unit tests
         run: npm run test:run
+
+      # テスト専用 Supabase 環境を起動して実 DB 統合テストを実行
+      - name: Start dedicated test Supabase
+        run: npm run test:db:start
+
+      - name: Run integration tests (real DB)
+        run: npm run test:db
+
+      - name: Stop dedicated test Supabase
+        if: always()
+        run: npm run test:db:stop

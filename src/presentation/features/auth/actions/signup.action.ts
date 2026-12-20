@@ -1,8 +1,11 @@
-'use server';
-import { SignupResult } from "@/domain/shared/types/auth";
+"use server";
+
 import { redirect } from "next/navigation";
+import type { SignupResult } from "@/domain/shared/types/auth";
+import { createClient } from "@/infrastructure/supabase/server";
+import { getSiteOrigin } from "@/infrastructure/config/site-url";
+import { createSupabaseAuthRepository } from "@/infrastructure/auth/auth-repository-impl";
 import { getAuthErrorMessage } from "@/infrastructure/utils/auth-error-handler";
-import { signup } from "@/infrastructure/auth/auth-repository-impl";
 import { signupUsecase } from "@/application/auth/signup-usecase";
 import { isRedirectError } from "@/presentation/shared/utils/redirect";
 
@@ -14,23 +17,25 @@ import { isRedirectError } from "@/presentation/shared/utils/redirect";
  */
 export async function signupAction(
     _prevState: SignupResult | null,
-    formData: FormData
+    formData: FormData,
 ): Promise<SignupResult> {
-
-    const email = formData.get('email') as string | null;
-    const password = formData.get('password') as string | null;
+    const email = formData.get("email") as string | null;
+    const password = formData.get("password") as string | null;
 
     try {
+        const supabase = await createClient();
+        const origin = await getSiteOrigin();
+        const authRepo = createSupabaseAuthRepository(supabase, origin);
         const result = await signupUsecase(
             {
-                email: email ?? '',
-                password: password ?? ''
+                email: email ?? "",
+                password: password ?? "",
             },
-            { signup },
+            authRepo,
         );
 
         if (result.success) {
-            redirect('/signup/verify-email');
+            redirect("/signup/verify-email");
         }
         return result;
     } catch (error) {

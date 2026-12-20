@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import { createClient } from "@/infrastructure/supabase/server";
-import { AppFrame } from "@/presentation/shared/components/layout/AppFrame";
-import { Header } from "@/presentation/shared/components/layout/Header";
-import { LoadingOverlay } from "@/presentation/shared/components/layout/LoadingOverlay";
+import { AppFrame } from "@/presentation/shared/components/layout/AppFrame.client";
+import { Header } from "@/presentation/shared/components/layout/Header.client";
+import { LoadingOverlay } from "@/presentation/shared/components/layout/LoadingOverlay.client";
 
 type Props = {
   children: React.ReactNode;

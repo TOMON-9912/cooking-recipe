@@ -1,37 +1,24 @@
-import type { FamilyInviteSummary } from "@/domain/family/family-invite";
 import {
-    type FamilyInviteActorDeps,
-    assertOwner,
     normalizeInviteEmail,
-} from "./family-invite-guards";
+    type FamilyInviteSummary,
+} from "@/domain/family/family-invite";
+import type { FamilyInviteRepository } from "@/domain/family/family-invite-repository";
+import { assertOwner } from "./family-invite-guards";
 
 export type CreateFamilyInviteInput = {
     familyId: string;
     invitedEmail: string;
 };
 
-export type CreateFamilyInviteDeps = FamilyInviteActorDeps & {
-    createFamilyInvite: (input: {
-        familyId: string;
-        invitedEmail: string;
-    }) => Promise<FamilyInviteSummary>;
-};
-
 /**
  * オーナーが、宛先メールを指定して招待を 1 件発行する。
  * 同じ宛先の期限内未使用は、リポジトリ（DB 関数）が拒否する。
- * @param input 家族と宛先
- * @param deps 操作者の判定と発行
- * @returns 発行した招待
  */
 export async function createFamilyInviteUsecase(
     input: CreateFamilyInviteInput,
-    deps: CreateFamilyInviteDeps,
+    inviteRepo: FamilyInviteRepository,
 ): Promise<FamilyInviteSummary> {
-    await assertOwner(input.familyId, deps);
+    await assertOwner(input.familyId, inviteRepo);
     const invitedEmail = normalizeInviteEmail(input.invitedEmail);
-    return deps.createFamilyInvite({
-        familyId: input.familyId,
-        invitedEmail,
-    });
+    return inviteRepo.create(input.familyId, invitedEmail);
 }

@@ -4,16 +4,11 @@ import { redirect } from "next/navigation";
 import type { CreateFamilyResult } from "@/domain/shared/types/family";
 import { ERROR_MESSAGES } from "@/domain/shared/constants/error-messages";
 import { createAuthedClient } from "@/infrastructure/supabase/server";
-import { createFamily } from "@/infrastructure/family/family-repository-impl";
+import { createSupabaseFamilyRepository } from "@/infrastructure/family/family-repository-impl";
 import { createFamilyUsecase } from "@/application/family/create-family-usecase";
 import { isRedirectError } from "@/presentation/shared/utils/redirect";
 import { FAMILY_CREATED_REDIRECT_PATH } from "@/presentation/shared/constants/toast-messages";
 
-/**
- * 家族作成時のエラーをユーザー向けメッセージに変換する
- * @param error 捕捉したエラー
- * @returns 表示用メッセージ
- */
 function mapCreateFamilyError(error: unknown): string {
     if (error instanceof Error) {
         switch (error.message) {
@@ -41,9 +36,6 @@ function mapCreateFamilyError(error: unknown): string {
 
 /**
  * 家族グループ作成 Server Action
- * @param _prevState 直前の結果
- * @param formData フォーム入力
- * @returns 失敗時の結果。成功時はリダイレクトする
  */
 export async function createFamilyAction(
     _prevState: CreateFamilyResult | null,
@@ -52,12 +44,10 @@ export async function createFamilyAction(
     const name = formData.get("name") as string | null;
 
     try {
-        await createAuthedClient();
+        const { supabase } = await createAuthedClient();
+        const familyRepo = createSupabaseFamilyRepository(supabase);
 
-        await createFamilyUsecase(
-            { name: name ?? "" },
-            { createFamily },
-        );
+        await createFamilyUsecase({ name: name ?? "" }, familyRepo);
 
         redirect(FAMILY_CREATED_REDIRECT_PATH);
     } catch (error) {

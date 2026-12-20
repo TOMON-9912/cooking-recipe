@@ -1,38 +1,43 @@
-import { createAuthedClient } from "@/infrastructure/supabase/server";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { FavoriteRepository } from "@/domain/recipe/favorite-repository";
 
-/** ログインユーザーのお気に入りレシピ ID 一覧を取得 */
-export const getFavoriteRecipeIds = async (): Promise<string[]> => {
-  const { supabase, user } = await createAuthedClient();
+/**
+ * Supabase を用いた FavoriteRepository 実装を生成する。
+ * @param supabase 認証済み SupabaseClient
+ * @param userId ログイン中ユーザーの ID
+ * @returns FavoriteRepository 実装
+ */
+export function createSupabaseFavoriteRepository(
+  supabase: SupabaseClient,
+  userId: string,
+): FavoriteRepository {
+  return {
+    async getFavoriteRecipeIds(): Promise<string[]> {
+      const { data, error } = await supabase
+        .from("recipe_favorites")
+        .select("recipe_id")
+        .eq("user_id", userId);
 
-  const { data, error } = await supabase
-    .from("recipe_favorites")
-    .select("recipe_id")
-    .eq("user_id", user.id);
+      if (error) throw error;
+      return (data ?? []).map((row) => row.recipe_id);
+    },
 
-  if (error) throw error;
-  return (data ?? []).map((row) => row.recipe_id);
-};
+    async addFavorite(recipeId: string): Promise<void> {
+      const { error } = await supabase
+        .from("recipe_favorites")
+        .insert({ user_id: userId, recipe_id: recipeId });
 
-/** お気に入りに追加 */
-export const addFavorite = async (recipeId: string): Promise<void> => {
-  const { supabase, user } = await createAuthedClient();
+      if (error) throw error;
+    },
 
-  const { error } = await supabase
-    .from("recipe_favorites")
-    .insert({ user_id: user.id, recipe_id: recipeId });
+    async removeFavorite(recipeId: string): Promise<void> {
+      const { error } = await supabase
+        .from("recipe_favorites")
+        .delete()
+        .eq("user_id", userId)
+        .eq("recipe_id", recipeId);
 
-  if (error) throw error;
-};
-
-/** お気に入りから削除 */
-export const removeFavorite = async (recipeId: string): Promise<void> => {
-  const { supabase, user } = await createAuthedClient();
-
-  const { error } = await supabase
-    .from("recipe_favorites")
-    .delete()
-    .eq("user_id", user.id)
-    .eq("recipe_id", recipeId);
-
-  if (error) throw error;
-};
+      if (error) throw error;
+    },
+  };
+}

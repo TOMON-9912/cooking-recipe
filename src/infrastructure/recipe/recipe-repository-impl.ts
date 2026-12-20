@@ -1,9 +1,13 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Recipe } from "@/domain/recipe/recipe";
+import type { CategoryInput } from "@/domain/recipe/category-repository";
+import type { IngredientInput } from "@/domain/recipe/ingredient-repository";
+import type { InstructionInput } from "@/domain/recipe/instruction-repository";
 import type {
     RecipeInput,
+    RecipeRepository,
     UpdateRecipeInput,
 } from "@/domain/recipe/recipe-repository";
-import { createAuthedClient } from "@/infrastructure/supabase/server";
 
 type RecipeRow = {
     id: string;
@@ -18,12 +22,6 @@ type RecipeRow = {
     updated_at: string;
 };
 
-/**
- * recipes 行をドメインの Recipe に変換する。
- *
- * @param data Supabase から返った行
- * @returns 関連データを空にした Recipe
- */
 const toRecipe = (data: RecipeRow): Recipe => ({
     id: data.id,
     title: data.title,
@@ -40,68 +38,151 @@ const toRecipe = (data: RecipeRow): Recipe => ({
     updatedAt: new Date(data.updated_at),
 });
 
-export const createRecipe = async (input: RecipeInput): Promise<Recipe> => {
-    const { supabase } = await createAuthedClient();
-
-    const { data, error } = await supabase
-        .from("recipes")
-        .insert({
-            id: input.id,
-            title: input.title,
-            description: input.description,
-            thumbnail_url: input.thumbnailPath ?? null,
-            serving_count: input.servingCount,
-            preparation_time_minutes: input.preparationTimeMinutes,
-            is_draft: input.isDraft,
-            author_id: input.authorId,
-        })
-        .select()
-        .single();
-
-    if (error) throw error;
-    if (!data) throw new Error("INSERT_FAILED");
-
-    return toRecipe(data);
-};
-
 /**
- * レシピ本体と関連データを 1 トランザクションで更新する。
- * 関連データは全削除してから入れ直すため、途中で失敗しても更新前の状態へ戻るよう RPC 経由にする。
- *
- * @param input 更新内容
- * @returns 更新後のレシピ（関連データは空）
+ * Supabase を用いた RecipeRepository（書き込み系）実装を生成する。
+ * @param supabase 認証済み SupabaseClient
+ * @returns RecipeRepository 実装
  */
-export const updateRecipeWithRelations = async (
-    input: UpdateRecipeInput,
-): Promise<Recipe> => {
-    const { supabase } = await createAuthedClient();
+export function createSupabaseRecipeRepository(
+    supabase: SupabaseClient,
+): RecipeRepository {
+    return {
+        async create(input: RecipeInput): Promise<Recipe> {
+            const { data, error } = await supabase
+                .from("recipes")
+                .insert({
+                    id: input.id,
+                    title: input.title,
+                    description: input.description,
+                    thumbnail_url: input.thumbnailPath ?? null,
+                    serving_count: input.servingCount,
+                    preparation_time_minutes: input.preparationTimeMinutes,
+                    is_draft: input.isDraft,
+                    author_id: input.authorId,
+                })
+                .select()
+                .single();
 
-    const { data, error } = await supabase.rpc("update_recipe_with_relations", {
-        p_recipe_id: input.id,
-        p_title: input.title,
-        p_description: input.description,
-        p_thumbnail_url: input.thumbnailPath ?? null,
-        p_serving_count: input.servingCount,
-        p_preparation_time_minutes: input.preparationTimeMinutes,
-        p_is_draft: input.isDraft,
-        p_ingredients: input.ingredients.map((item) => ({
-            name: item.name,
-            quantity_display: item.quantityDisplay,
-            quantity_value: item.quantityValue ?? null,
-            unit: item.unit,
-            note: item.note ?? null,
-            order_position: item.order + 1,
-        })),
-        p_instructions: input.instructions.map((item) => ({
-            step_number: item.stepNumber,
-            description: item.description,
-            image_url: item.imageUrl ?? null,
-        })),
-        p_category_ids: input.categories.map((category) => category.id),
-    });
+            if (error) throw error;
+            if (!data) throw new Error("INSERT_FAILED");
 
-    if (error) throw error;
-    if (!data) throw new Error("UPDATE_FAILED");
+            return toRecipe(data as RecipeRow);
+        },
 
-    return toRecipe(data as RecipeRow);
-};
+        async saveIngredients(
+            recipeId: string,
+            ingredients: IngredientInput[],
+        ): Promise<void> {
+            const { error: deleteError } = await supabase
+                .from("recipe_ingredients")
+                .delete()
+                .eq("recipe_id", recipeId);
+
+            if (deleteError) throw deleteError;
+            if (ingredients.length === 0) return;
+
+            const insertData = ingredients.map((item) => ({
+                recipe_id: recipeId,
+                ingredient_id: item.ingredientId ?? null,
+                name: item.name,
+                quantity_display: item.quantityDisplay,
+                quantity_value: item.quantityValue ?? null,
+                unit: item.unit,
+                note: item.note ?? null,
+                order_position: item.order + 1,
+            }));
+
+            const { error } = await supabase
+                .from("recipe_ingredients")
+                .insert(insertData);
+
+            if (error) throw error;
+        },
+
+        async saveInstructions(
+            recipeId: string,
+            instructions: InstructionInput[],
+        ): Promise<void> {
+            const { error: deleteError } = await supabase
+                .from("recipe_instructions")
+                .delete()
+                .eq("recipe_id", recipeId);
+
+            if (deleteError) throw deleteError;
+            if (instructions.length === 0) return;
+
+            const insertData = instructions.map((instruction) => ({
+                recipe_id: recipeId,
+                step_number: instruction.stepNumber,
+                description: instruction.description,
+                image_url: instruction.imageUrl ?? null,
+            }));
+
+            const { error } = await supabase
+                .from("recipe_instructions")
+                .insert(insertData);
+
+            if (error) throw error;
+        },
+
+        async saveCategories(
+            recipeId: string,
+            categories: CategoryInput[],
+        ): Promise<void> {
+            const { error: deleteError } = await supabase
+                .from("recipe_categories")
+                .delete()
+                .eq("recipe_id", recipeId);
+
+            if (deleteError) throw deleteError;
+            if (categories.length === 0) return;
+
+            const insertData = categories.map((item) => ({
+                recipe_id: recipeId,
+                category_id: item.id,
+            }));
+
+            const { error } = await supabase
+                .from("recipe_categories")
+                .insert(insertData);
+
+            if (error) throw error;
+        },
+
+        async updateWithRelations(input: UpdateRecipeInput): Promise<Recipe> {
+            const { data, error } = await supabase.rpc(
+                "update_recipe_with_relations",
+                {
+                    p_recipe_id: input.id,
+                    p_title: input.title,
+                    p_description: input.description,
+                    p_thumbnail_url: input.thumbnailPath ?? null,
+                    p_serving_count: input.servingCount,
+                    p_preparation_time_minutes: input.preparationTimeMinutes,
+                    p_is_draft: input.isDraft,
+                    p_ingredients: input.ingredients.map((item) => ({
+                        name: item.name,
+                        quantity_display: item.quantityDisplay,
+                        quantity_value: item.quantityValue ?? null,
+                        unit: item.unit,
+                        note: item.note ?? null,
+                        order_position: item.order + 1,
+                    })),
+                    p_instructions: input.instructions.map((item) => ({
+                        step_number: item.stepNumber,
+                        description: item.description,
+                        image_url: item.imageUrl ?? null,
+                    })),
+                    p_category_ids: input.categories.map(
+                        (category) => category.id,
+                    ),
+                },
+            );
+
+            if (error) throw error;
+            if (!data) throw new Error("UPDATE_FAILED");
+
+            return toRecipe(data as RecipeRow);
+        },
+    };
+}

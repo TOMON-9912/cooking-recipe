@@ -1,11 +1,10 @@
-import { RecipeSearchView } from "@/presentation/features/recipe/components/RecipeSearchView";
-import {
-  getRecipeSummariesWithFavoriteBySearchQuery,
-  getCategoriesForSearchFilter,
-} from "@/infrastructure/recipe/recipe-read-repository-impl";
+import { RecipeSearchView } from "@/presentation/features/recipe/components/RecipeSearchView.client";
+import { createAuthedClient } from "@/infrastructure/supabase/server";
+import { createSupabaseRecipeReadRepository } from "@/infrastructure/recipe/recipe-read-repository-impl";
 import { searchRecipeSummaries } from "@/application/recipe/search-recipe-summaries-usecase";
 import { getSignedImageUrl } from "@/infrastructure/storage/get-signed-image-url";
 import type { RecipeSearchQuery } from "@/domain/recipe/recipe-search-query";
+import type { RecipeSummaryWithFavorite } from "@/domain/shared/types/recipe";
 
 type Props = {
   searchParams: Promise<{ q?: string; category?: string }>;
@@ -28,18 +27,27 @@ export async function RecipeSearchContainer({ searchParams }: Props) {
   const sp = await searchParams;
   const query = parseSearchParams(sp);
 
-  let categoryOptions: Awaited<
-    ReturnType<typeof getCategoriesForSearchFilter>
-  >;
-  let recipesWithUrls: Awaited<
-    ReturnType<typeof fetchSearchResultsWithUrls>
-  >;
+  let categoryOptions: { slug: string; name: string }[];
+  let recipesWithUrls: RecipeSummaryWithFavorite[];
 
   try {
-    [categoryOptions, recipesWithUrls] = await Promise.all([
-      getCategoriesForSearchFilter(),
-      fetchSearchResultsWithUrls(query),
+    const { supabase } = await createAuthedClient();
+    const recipeReadRepo = createSupabaseRecipeReadRepository(supabase);
+
+    const [categories, recipes] = await Promise.all([
+      recipeReadRepo.getCategoriesForSearchFilter(),
+      searchRecipeSummaries(query, recipeReadRepo),
     ]);
+
+    categoryOptions = categories;
+    recipesWithUrls = await Promise.all(
+      recipes.map(async (recipe) => ({
+        ...recipe,
+        thumbnailUrl: recipe.thumbnailPath
+          ? await getSignedImageUrl(supabase, recipe.thumbnailPath)
+          : undefined,
+      })),
+    );
   } catch {
     return (
       <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center px-4">
@@ -64,22 +72,5 @@ export async function RecipeSearchContainer({ searchParams }: Props) {
         />
       </div>
     </div>
-  );
-}
-
-async function fetchSearchResultsWithUrls(query: RecipeSearchQuery) {
-  const deps = {
-    getRecipeSummariesWithFavoriteBySearchQuery,
-  };
-
-  const recipes = await searchRecipeSummaries(query, deps);
-
-  return Promise.all(
-    recipes.map(async (recipe) => ({
-      ...recipe,
-      thumbnailUrl: recipe.thumbnailPath
-        ? await getSignedImageUrl(recipe.thumbnailPath)
-        : undefined,
-    })),
   );
 }

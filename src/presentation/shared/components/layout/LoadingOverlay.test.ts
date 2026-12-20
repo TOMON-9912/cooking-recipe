@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isNavigationPending } from "./LoadingOverlay";
+import { isNavigationPending } from "./LoadingOverlay.client";
 
 describe("isNavigationPending", () => {
     it("リンクを押した画面にいるあいだは待ち", () => {

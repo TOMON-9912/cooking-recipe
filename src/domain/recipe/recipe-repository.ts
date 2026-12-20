@@ -53,3 +53,12 @@ export type UpdateRecipeInput = {
 export type UpdateRecipeResult =
     | { success: true; recipe: Recipe }
     | { success: false; error: string };
+
+/** レシピ集約の書き込み契約 */
+export interface RecipeRepository {
+    create(input: RecipeInput): Promise<Recipe>;
+    saveIngredients(recipeId: string, ingredients: IngredientInput[]): Promise<void>;
+    saveInstructions(recipeId: string, instructions: InstructionInput[]): Promise<void>;
+    saveCategories(recipeId: string, categories: CategoryInput[]): Promise<void>;
+    updateWithRelations(input: UpdateRecipeInput): Promise<Recipe>;
+}

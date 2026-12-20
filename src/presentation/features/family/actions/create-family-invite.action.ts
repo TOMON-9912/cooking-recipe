@@ -2,11 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { familyInviteMessage } from "@/presentation/features/family/messages";
-import {
-    createFamilyInvite,
-    isOwnerOfFamily,
-    isPermanentUser,
-} from "@/infrastructure/family/family-invite-repository-impl";
+import { createAuthedClient } from "@/infrastructure/supabase/server";
+import { createSupabaseFamilyInviteRepository } from "@/infrastructure/family/family-invite-repository-impl";
 import { createFamilyInviteUsecase } from "@/application/family/create-family-invite-usecase";
 import { isRedirectError } from "@/presentation/shared/utils/redirect";
 
@@ -16,9 +13,6 @@ export type CreateFamilyInviteResult =
 
 /**
  * オーナーが宛先を指定して招待を発行する。
- * @param _prevState 直前の結果
- * @param formData 宛先メール
- * @returns 成功、または画面に出す失敗
  */
 export async function createFamilyInviteAction(
     _prevState: CreateFamilyInviteResult | null,
@@ -28,15 +22,10 @@ export async function createFamilyInviteAction(
     const invitedEmail = String(formData.get("invitedEmail") ?? "");
 
     try {
-        await createFamilyInviteUsecase(
-            { familyId, invitedEmail },
-            {
-                isPermanentUser,
-                isOwnerOfFamily,
-                createFamilyInvite: ({ familyId: id, invitedEmail: email }) =>
-                    createFamilyInvite(id, email),
-            },
-        );
+        const { supabase, user } = await createAuthedClient();
+        const inviteRepo = createSupabaseFamilyInviteRepository(supabase, user.id);
+
+        await createFamilyInviteUsecase({ familyId, invitedEmail }, inviteRepo);
         revalidatePath("/family");
         return { success: true };
     } catch (error) {

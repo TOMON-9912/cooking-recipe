@@ -11,25 +11,16 @@ export type UploadRecipeThumbnailInput = {
   contentType: string;
 };
 
-export type UploadRecipeThumbnailDeps = {
-  storage: RecipeThumbnailStorage;
-};
-
 export type UploadRecipeThumbnailResult =
   | { success: true; path: string }
   | { success: false; error: string };
 
 /**
  * レシピサムネイルのアップロード（バリデーション → ストレージへ委譲）。
- * 圧縮や形式変換はせず、検証を通ったバイト列をそのまま保存する。
- *
- * @param input 作者 ID と画像バイト列
- * @param deps 保存の実装
- * @returns 成功時は保存パス、失敗時はエラーメッセージ
  */
 export const uploadRecipeThumbnailUsecase = async (
   input: UploadRecipeThumbnailInput,
-  deps: UploadRecipeThumbnailDeps,
+  storage: RecipeThumbnailStorage,
 ): Promise<UploadRecipeThumbnailResult> => {
   if (input.body.byteLength === 0) {
     return { success: false, error: "画像ファイルが空です" };
@@ -50,7 +41,7 @@ export const uploadRecipeThumbnailUsecase = async (
   }
 
   try {
-    const { path } = await deps.storage.put({
+    const { path } = await storage.put({
       authorId: input.authorId,
       body: input.body,
       contentType: input.contentType,

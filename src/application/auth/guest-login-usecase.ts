@@ -1,22 +1,14 @@
-import type { User } from "@/domain/auth/auth-repository";
+import type { AuthRepository } from "@/domain/auth/auth-repository";
 import type { GuestLoginResult } from "@/domain/shared/types/auth";
 
 /**
- * ゲスト（匿名）ログインユースケースが依存する処理。
- * action 層で infrastructure の実装を渡す。
- */
-export type GuestLoginDeps = {
-    signInAnonymously: () => Promise<User>;
-};
-
-/**
  * 匿名サインインを実行する
- * @param deps 依存するリポジトリ操作
+ * @param authRepo 認証リポジトリ
  * @returns 成功時はユーザー情報
  */
 export const guestLoginUsecase = async (
-    deps: GuestLoginDeps,
+    authRepo: AuthRepository,
 ): Promise<GuestLoginResult> => {
-    const user = await deps.signInAnonymously();
+    const user = await authRepo.signInAnonymously();
     return { success: true, user };
 };

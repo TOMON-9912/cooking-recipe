@@ -4,7 +4,7 @@ import "./globals.css";
 import { RootShell } from "@/presentation/shared/components/layout/RootShell";
 import { logoutAction } from "@/presentation/features/auth/actions/logout.action";
 import { APP_NAME, APP_TAGLINE } from "@/presentation/shared/constants/app";
-import { Toaster } from "@/presentation/shared/components/ui/sonner";
+import { Toaster } from "@/presentation/shared/components/ui/sonner.client";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

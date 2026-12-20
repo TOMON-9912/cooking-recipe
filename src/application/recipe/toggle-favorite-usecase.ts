@@ -1,8 +1,4 @@
-export type ToggleFavoriteDeps = {
-  getFavoriteRecipeIds: () => Promise<string[]>;
-  addFavorite: (recipeId: string) => Promise<void>;
-  removeFavorite: (recipeId: string) => Promise<void>;
-};
+import type { FavoriteRepository } from "@/domain/recipe/favorite-repository";
 
 export type ToggleFavoriteResult = {
   isFavorited: boolean;
@@ -10,16 +6,16 @@ export type ToggleFavoriteResult = {
 
 export const toggleFavoriteUsecase = async (
   recipeId: string,
-  deps: ToggleFavoriteDeps
+  favoriteRepo: FavoriteRepository,
 ): Promise<ToggleFavoriteResult> => {
-  const favoriteIds = await deps.getFavoriteRecipeIds();
+  const favoriteIds = await favoriteRepo.getFavoriteRecipeIds();
   const currentlyFavorited = favoriteIds.includes(recipeId);
 
   if (currentlyFavorited) {
-    await deps.removeFavorite(recipeId);
+    await favoriteRepo.removeFavorite(recipeId);
     return { isFavorited: false };
-  } else {
-    await deps.addFavorite(recipeId);
-    return { isFavorited: true };
   }
+
+  await favoriteRepo.addFavorite(recipeId);
+  return { isFavorited: true };
 };

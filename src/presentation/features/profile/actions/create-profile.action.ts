@@ -3,21 +3,13 @@
 import { redirect } from "next/navigation";
 import type { CreateProfileResult } from "@/domain/shared/types/profile";
 import { ERROR_MESSAGES } from "@/domain/shared/constants/error-messages";
-import { createAuthedClient } from "@/infrastructure/supabase/server";
-import {
-    createProfile,
-    findProfileByUserId,
-} from "@/infrastructure/profile/profile-repository-impl";
-import { createProfileUsecase } from "@/application/profile/create-profile-usecase";
 import { isProfileAvatarIconKey } from "@/domain/profile/profile";
+import { createAuthedClient } from "@/infrastructure/supabase/server";
+import { createSupabaseProfileRepository } from "@/infrastructure/profile/profile-repository-impl";
+import { createProfileUsecase } from "@/application/profile/create-profile-usecase";
 import { isRedirectError } from "@/presentation/shared/utils/redirect";
 import { PROFILE_CREATED_REDIRECT_PATH } from "@/presentation/shared/constants/toast-messages";
 
-/**
- * プロフィール作成時のエラーをユーザー向けメッセージに変換する
- * @param error 捕捉したエラー
- * @returns 表示用メッセージ
- */
 function mapCreateProfileError(error: unknown): string {
     if (error instanceof Error) {
         switch (error.message) {
@@ -57,22 +49,20 @@ export async function createProfileAction(
     const avatarIcon = formData.get("avatarIcon") as string | null;
 
     try {
-        const { user } = await createAuthedClient();
+        const { supabase, user } = await createAuthedClient();
 
         if (!avatarIcon || !isProfileAvatarIconKey(avatarIcon)) {
             throw new Error("INVALID_AVATAR_ICON");
         }
 
+        const profileRepo = createSupabaseProfileRepository(supabase);
         await createProfileUsecase(
             {
                 userId: user.id,
                 displayName: displayName ?? "",
                 avatarIcon,
             },
-            {
-                findProfileByUserId,
-                createProfile,
-            },
+            profileRepo,
         );
 
         redirect(PROFILE_CREATED_REDIRECT_PATH);

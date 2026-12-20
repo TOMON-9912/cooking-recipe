@@ -14,6 +14,7 @@ const coverageInclude = [
 export default defineConfig({
   test: {
     environment: "node",
+    testTimeout: db ? 30_000 : 5_000,
     include: db
       ? ["src/**/*.db.test.ts"]
       : ["src/**/*.test.ts", "src/**/*.test.tsx"],
@@ -25,7 +26,6 @@ export default defineConfig({
       exclude: [
         "src/**/*.test.ts",
         "src/**/*.test.tsx",
-        "src/**/*-deps-for-test.ts",
         "src/test-utils/**",
       ],
       thresholds: {

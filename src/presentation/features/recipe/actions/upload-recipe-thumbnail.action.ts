@@ -12,7 +12,7 @@ import {
   assertRecipeThumbnailUploadRateLimit,
   logRecipeThumbnailUploadAudit,
 } from "@/presentation/features/recipe/recipe-thumbnail-upload-controls";
-import { recipeThumbnailStorageImpl } from "@/infrastructure/recipe/recipe-thumbnail-storage-impl";
+import { createSupabaseRecipeThumbnailStorage } from "@/infrastructure/recipe/recipe-thumbnail-storage-impl";
 import { uploadRecipeThumbnailUsecase } from "@/application/recipe/upload-recipe-thumbnail-usecase";
 
 const FILE_FIELD = "file";
@@ -30,11 +30,13 @@ export type UploadRecipeThumbnailActionResult =
 export async function uploadRecipeThumbnailAction(
   formData: FormData,
 ): Promise<UploadRecipeThumbnailActionResult> {
+  let supabase: Awaited<ReturnType<typeof createAuthedClient>>["supabase"];
   let userId: string | undefined;
 
   try {
-    const { user } = await createAuthedClient();
-    userId = user.id;
+    const authed = await createAuthedClient();
+    supabase = authed.supabase;
+    userId = authed.user.id;
   } catch {
     logRecipeThumbnailUploadAudit({ event: "reject_unauthorized" });
     return { success: false, error: "ログインが必要です" };
@@ -88,15 +90,14 @@ export async function uploadRecipeThumbnailAction(
     return { success: false, error: "画像の読み込みに失敗しました" };
   }
 
+  const storage = createSupabaseRecipeThumbnailStorage(supabase);
   const result = await uploadRecipeThumbnailUsecase(
     {
       authorId: userId,
       body,
       contentType: raw.type || "application/octet-stream",
     },
-    {
-      storage: recipeThumbnailStorageImpl,
-    },
+    storage,
   );
 
   if (!result.success) {

@@ -11,7 +11,7 @@ import {
   Users,
 } from "lucide-react";
 import { cn } from "@/presentation/shared/utils/cn";
-import { Reveal } from "./Reveal";
+import { Reveal } from "./Reveal.client";
 
 const zenMaru = Zen_Maru_Gothic({
   subsets: ["latin"],

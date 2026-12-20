@@ -1,10 +1,7 @@
 "use server";
 
-import {
-  getFavoriteRecipeIds,
-  addFavorite,
-  removeFavorite,
-} from "@/infrastructure/recipe/favorite-repository-impl";
+import { createAuthedClient } from "@/infrastructure/supabase/server";
+import { createSupabaseFavoriteRepository } from "@/infrastructure/recipe/favorite-repository-impl";
 import { toggleFavoriteUsecase } from "@/application/recipe/toggle-favorite-usecase";
 
 export type ToggleFavoriteActionResult =
@@ -12,16 +9,13 @@ export type ToggleFavoriteActionResult =
   | { success: false; error: string };
 
 export async function toggleFavoriteAction(
-  recipeId: string
+  recipeId: string,
 ): Promise<ToggleFavoriteActionResult> {
   try {
-    const deps = {
-      getFavoriteRecipeIds,
-      addFavorite,
-      removeFavorite,
-    };
+    const { supabase, user } = await createAuthedClient();
+    const favoriteRepo = createSupabaseFavoriteRepository(supabase, user.id);
 
-    const result = await toggleFavoriteUsecase(recipeId, deps);
+    const result = await toggleFavoriteUsecase(recipeId, favoriteRepo);
     return { success: true, isFavorited: result.isFavorited };
   } catch (error) {
     const message =

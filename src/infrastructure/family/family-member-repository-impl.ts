@@ -1,5 +1,6 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
 import type { FamilyMember } from "@/domain/family/family-member";
-import { createAuthedClient } from "@/infrastructure/supabase/server";
+import type { FamilyMemberRepository } from "@/domain/family/family-member-repository";
 
 type FamilyMemberRow = {
     family_id: string;
@@ -14,44 +15,45 @@ const mapFamilyMemberRow = (row: FamilyMemberRow): FamilyMember => ({
 });
 
 /**
- * 家族作成時にオーナー本人を所属させる。
- * 招待からの参加は approve_family_invite が行い、この INSERT は使わない。
- * @param familyId 家族グループ ID
- * @param userId 追加するユーザー ID
+ * Supabase を用いた FamilyMemberRepository 実装を生成する。
+ * @param supabase 認証済み SupabaseClient
+ * @returns FamilyMemberRepository 実装
  */
-export const addFamilyMember = async (
-    familyId: string,
-    userId: string,
-): Promise<void> => {
-    const { supabase } = await createAuthedClient();
+export function createSupabaseFamilyMemberRepository(
+    supabase: SupabaseClient,
+): FamilyMemberRepository {
+    return {
+        async findByFamilyId(familyId: string): Promise<FamilyMember[]> {
+            const { data, error } = await supabase
+                .from("family_members")
+                .select("family_id, user_id, joined_at")
+                .eq("family_id", familyId)
+                .order("joined_at", { ascending: true });
 
-    const { error } = await supabase
-        .from("family_members")
-        .insert({
-            family_id: familyId,
-            user_id: userId,
-        });
+            if (error) throw error;
 
-    if (error) throw error;
-};
+            return (data ?? []).map((row) =>
+                mapFamilyMemberRow(row as FamilyMemberRow),
+            );
+        },
 
-/**
- * 家族グループのメンバー一覧を取得する
- * @param familyId 家族グループ ID
- * @returns メンバー一覧（参加日時の昇順）
- */
-export const findFamilyMembersByFamilyId = async (
-    familyId: string,
-): Promise<FamilyMember[]> => {
-    const { supabase } = await createAuthedClient();
+        async add(familyId: string, userId: string): Promise<void> {
+            const { error } = await supabase.from("family_members").insert({
+                family_id: familyId,
+                user_id: userId,
+            });
 
-    const { data, error } = await supabase
-        .from("family_members")
-        .select("family_id, user_id, joined_at")
-        .eq("family_id", familyId)
-        .order("joined_at", { ascending: true });
+            if (error) throw error;
+        },
 
-    if (error) throw error;
+        async remove(familyId: string, userId: string): Promise<void> {
+            const { error } = await supabase
+                .from("family_members")
+                .delete()
+                .eq("family_id", familyId)
+                .eq("user_id", userId);
 
-    return (data ?? []).map((row) => mapFamilyMemberRow(row as FamilyMemberRow));
-};
+            if (error) throw error;
+        },
+    };
+}

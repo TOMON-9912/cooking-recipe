@@ -3,27 +3,15 @@ import type { RecipeReadRepository } from "@/domain/recipe/recipe-read-repositor
 import type { RecipeSummaryWithFavorite } from "@/domain/shared/types/recipe";
 
 /**
- * レシピサマリー一覧ユースケースの依存先
- * app 層で infrastructure の実装を渡す
- */
-export type GetRecipeSummariesDeps = {
-  getRecipeSummaries: RecipeReadRepository["getRecipeSummaries"];
-  getFavoriteRecipeIds: FavoriteRepository["getFavoriteRecipeIds"];
-};
-
-/**
- * レシピサマリー一覧を取得
- * お気に入りフラグを付与してreturnする
- *
- * @param deps - サマリー取得とお気に入り ID 取得
- * @returns お気に入りフラグ付きのレシピサマリー一覧
+ * レシピサマリー一覧を取得し、お気に入りフラグを付与して返す。
  */
 export const getRecipeSummariesUsecase = async (
-  deps: GetRecipeSummariesDeps,
+  recipeReadRepo: RecipeReadRepository,
+  favoriteRepo: FavoriteRepository,
 ): Promise<RecipeSummaryWithFavorite[]> => {
   const [summaries, favoriteIds] = await Promise.all([
-    deps.getRecipeSummaries(),
-    deps.getFavoriteRecipeIds(),
+    recipeReadRepo.getRecipeSummaries(),
+    favoriteRepo.getFavoriteRecipeIds(),
   ]);
 
   const favoriteSet = new Set(favoriteIds);

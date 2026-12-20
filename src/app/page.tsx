@@ -1,4 +1,4 @@
-import { GuestLoginButton } from "@/presentation/features/auth/components/guest-login-button";
+import { GuestLoginButton } from "@/presentation/features/auth/components/guest-login-button.client";
 import { LandingView } from "@/presentation/features/landing/components/LandingView";
 
 /**

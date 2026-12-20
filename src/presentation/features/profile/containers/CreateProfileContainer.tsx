@@ -1,15 +1,16 @@
 import { redirect } from "next/navigation";
 import { createAuthedClient } from "@/infrastructure/supabase/server";
-import { findProfileByUserId } from "@/infrastructure/profile/profile-repository-impl";
-import { CreateProfileForm } from "@/presentation/features/profile/components/CreateProfileForm";
+import { createSupabaseProfileRepository } from "@/infrastructure/profile/profile-repository-impl";
+import { CreateProfileForm } from "@/presentation/features/profile/components/CreateProfileForm.client";
 
 /**
  * プロフィール作成画面。
  * 作成済みの場合は /top へリダイレクトする。
  */
 export async function CreateProfileContainer() {
-    const { user } = await createAuthedClient();
-    const profile = await findProfileByUserId(user.id);
+    const { supabase, user } = await createAuthedClient();
+    const profileRepo = createSupabaseProfileRepository(supabase);
+    const profile = await profileRepo.findByUserId(user.id);
 
     if (profile !== null) {
         redirect("/top");

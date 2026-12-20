@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { CreateFamilyForm } from "@/presentation/features/family/components/CreateFamilyForm";
+import { CreateFamilyForm } from "@/presentation/features/family/components/CreateFamilyForm.client";
 import { FamilyOverviewSection } from "@/presentation/features/family/components/FamilyOverviewSection";
-import { InviteFamilyForm } from "@/presentation/features/family/components/InviteFamilyForm";
-import { CancelFamilyInviteButton } from "@/presentation/features/family/components/CancelFamilyInviteButton";
+import { InviteFamilyForm } from "@/presentation/features/family/components/InviteFamilyForm.client";
+import { CancelFamilyInviteButton } from "@/presentation/features/family/components/CancelFamilyInviteButton.client";
 import type { Family } from "@/domain/family/family";
 import type { FamilyMember } from "@/domain/family/family-member";
 import type { FamilyInviteSummary, MyFamilyInvite } from "@/domain/family/family-invite";

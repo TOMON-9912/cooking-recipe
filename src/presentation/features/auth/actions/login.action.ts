@@ -1,9 +1,11 @@
-'use server';
-import { getAuthErrorMessage } from "@/infrastructure/utils/auth-error-handler";
-import { login } from "@/infrastructure/auth/auth-repository-impl";
-import { loginUsecase } from "@/application/auth/login-usecase";
-import { LoginResult } from "@/domain/shared/types/auth";
+"use server";
+
 import { redirect } from "next/navigation";
+import type { LoginResult } from "@/domain/shared/types/auth";
+import { createClient } from "@/infrastructure/supabase/server";
+import { createSupabaseAuthRepository } from "@/infrastructure/auth/auth-repository-impl";
+import { getAuthErrorMessage } from "@/infrastructure/utils/auth-error-handler";
+import { loginUsecase } from "@/application/auth/login-usecase";
 import { isRedirectError } from "@/presentation/shared/utils/redirect";
 
 /**
@@ -14,23 +16,24 @@ import { isRedirectError } from "@/presentation/shared/utils/redirect";
  */
 export async function loginAction(
     _prevState: LoginResult | null,
-    formData: FormData
+    formData: FormData,
 ): Promise<LoginResult> {
-
-    const email = formData.get('email') as string | null;
-    const password = formData.get('password') as string | null;
+    const email = formData.get("email") as string | null;
+    const password = formData.get("password") as string | null;
 
     try {
+        const supabase = await createClient();
+        const authRepo = createSupabaseAuthRepository(supabase);
         const result = await loginUsecase(
             {
-                email: email ?? '',
-                password: password ?? ''
+                email: email ?? "",
+                password: password ?? "",
             },
-            { login },
+            authRepo,
         );
 
         if (result.success) {
-            redirect('/top');
+            redirect("/top");
         }
 
         return result;
