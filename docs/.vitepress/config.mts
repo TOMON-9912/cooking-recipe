@@ -89,7 +89,16 @@ const SUBDIR_LABELS: Record<string, string> = {
 };
 
 /** サイドバー上で先頭に固定したいファイル名（優先順） */
-const PRIORITY_FILES = ["README.md", "概要.md", "アーキテクチャ概要.md", "ER図.md"];
+const PRIORITY_FILES = [
+  "README.md",
+  "概要.md",
+  "アーキテクチャ概要.md",
+  "ER図.md",
+  "テスト方針.md",
+  "単体テスト.md",
+  "統合テスト.md",
+  "E2Eテスト.md",
+];
 
 function formatFileLabel(fileName: string): string {
   if (fileName === "README.md") return "一覧・概要";
@@ -235,8 +244,8 @@ export default withMermaid(
         { text: "UIデザイン", link: "/05_UIデザイン/README" },
         { text: "ドメイン", link: "/06_ドメイン/概要" },
         { text: "テーブル設計", link: "/07_テーブル設計/ER図" },
-        { text: "テスト", link: "/09_テスト/テスト戦略" },
-        { text: "ADR", link: "/10_ADR/001_Nextjs採用" },
+        { text: "テスト", link: "/09_テスト/テスト方針" },
+        { text: "ADR", link: "/10_ADR/README" },
         {
           text: "開発",
           items: [

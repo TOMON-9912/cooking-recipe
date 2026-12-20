@@ -1,161 +1,69 @@
-# E2E テスト（Playwright）の使い方
+# E2E テスト
 
-ブラウザを実際に動かして画面をまたぐ挙動を検証する E2E テストの手順です。
-ツール選定の経緯は [ADR 004](../10_ADR/004_Playwright採用.md) を参照してください。
+全体原則と他テストとの役割分担は [テスト方針](./テスト方針.md) を参照してください。本ドキュメントでは、**E2E テスト**の実施方針・対象スコープ・検証観点・記述および実行ルールを定めます。
 
----
+## 1. 位置づけと目的
 
-## 構成
+実際のブラウザ（Playwright）から稼働中のアプリケーションを操作し、**ルーティング・認証ガード・サーバー描画・クライアント操作・フォーム送信・画面遷移**が一体として機能することを利用者視点で保証します。
 
-```
-cooking-recipe/
-├── playwright.config.ts        # E2E 設定（dev サーバー起動・baseURL など）
-└── e2e/
-    ├── landing.spec.ts         # ランディングページの表示・導線
-    ├── auth-navigation.spec.ts # ログイン/新規登録画面の表示・遷移
-    └── protected-routes.spec.ts# 未ログイン時のルート保護（リダイレクト）
-```
+E2E テストは最も実行コストが高く環境要因の影響を受けやすいため、単体テストや統合テストでは検証できない**「画面をまたぐ主要な業務導線（クリティカルパス）とフレームワーク境界の結合」**に対象を絞って運用します。
 
-- 単体テスト（Vitest）は `src/**/*.test.ts`、E2E は `e2e/**/*.spec.ts` と置き場所で棲み分けています。
-- そのため `npm run test:run`（Vitest）が E2E を拾うことはありません。
+## 2. 対象スコープ
 
----
+### 対象とするもの
 
-## 前提条件
+- **認証ガードとリダイレクト**: 未認証状態での保護ページアクセスに対するログイン誘導、ログイン・ゲスト利用・ログアウトの一連の画面遷移
+- **主要機能のクリティカルパス**: 主要機能における「画面表示 → 入力・操作 → サーバー送信 → 完了後の画面反映・通知表示」の代表的な正常フロー
+- **権限・データ状態に応じた画面表示**: 権限やアカウント種別に応じた操作 UI（ボタン・フォーム）の出し分け、データ 0 件時の空状態（Empty State）表示、代表的なエラー発生時の画面内案内
 
-| 項目 | 備考 |
-|------|------|
-| 依存パッケージのインストール | `npm install` 済みであること |
-| ブラウザバイナリ | 初回のみ `npx playwright install chromium` が必要 |
-| `.env.local` | dev サーバー起動に必要（`proxy.ts` が Supabase の環境変数を参照するため）。公開ページ・認証画面・ルート保護のテストはダミー値でも動作します |
+### 対象外とするもの（他テストへの委譲）
 
-### 初回セットアップ
+- **入力バリデーションパターンの網羅**: 文字数境界や形式エラーの全パターンは [単体テスト](./単体テスト.md) に委譲し、E2E では「エラー時に画面上で理由が案内され、再操作できること」の代表確認にとどめる。
+- **UI を経由しないアクセス制御・競合制御**: 直接クエリに対する RLS 拒否、DB 制約、同時実行時の排他制御は [統合テスト](./統合テスト.md) に委譲する。
+- **視覚デザインの全網羅**: ピクセル単位の見た目比較や全画面サイズでのレイアウト網羅は対象外とする。
+
+## 3. 検証観点
+
+画面や導線の追加・変更時は、以下の観点を点検します。
+
+| 観点 | 確認する内容 |
+| --- | --- |
+| **導線とルート保護** | 認証必須 URL が未ログイン時に保護され、ログイン後の遷移先（元の画面への復帰／固定先への遷移）が仕様どおり制御されること |
+| **一連の操作の完走** | フォーム入力・送信のあと、リダイレクトや画面データの再取得を経て、更新後の結果を利用者が同じアプリ画面上で確認できること |
+| **状態フィードバック** | データが無い場合の空状態と次の行動導線（CTA）、失敗時のエラー案内、処理待機中のローディング表示や二重送信防止が機能すること |
+| **表示制御と情報秘匿** | 実行権限のないユーザーには操作 UI を表示しない（または代替案内を出す）こと。他者の非公開情報や内部識別子が画面に露出しないこと |
+
+## 4. 実装規約と実行方法
+
+### 配置と実行コマンド
+
+- **配置**: `e2e/**/*.spec.ts`（設定は `playwright.config.ts`）
+- **初回セットアップ**:
 
 ```bash
-# 依存をインストール（未実施の場合）
 npm install
-
-# ブラウザ（Chromium）を取得
 npx playwright install chromium
 ```
 
----
-
-## 実行方法
-
-| コマンド | 説明 |
-|----------|------|
-| `npm run test:e2e` | E2E テストを一括実行（dev サーバーは自動起動・自動終了） |
-| `npm run test:e2e:ui` | UI モードで起動。テストの選択・ステップ確認・タイムトラベルができる |
-| `npm run test:e2e:report` | 直近の実行結果（HTML レポート）をブラウザで開く |
-
-### よく使う実行オプション
+| コマンド | 用途 |
+| --- | --- |
+| `npm run test:e2e` | 全 E2E テストをヘッドレスで一括実行 |
+| `npm run test:e2e:ui` | UI モードで起動（ステップ実行・タイムトラベル確認） |
+| `npm run test:e2e:report` | 直近の実行レポート（HTML）をブラウザで表示 |
 
 ```bash
-# 特定ファイルだけ実行
+# 特定ファイルのみ実行
 npm run test:e2e -- e2e/landing.spec.ts
 
-# テスト名で絞り込む（部分一致）
-npm run test:e2e -- -g "ルート保護"
-
-# ブラウザを表示して実行（ヘッドあり）
+# ブラウザを表示して実行
 npm run test:e2e -- --headed
-
-# デバッグ（ステップ実行）
-npm run test:e2e -- --debug
 ```
 
-### すでに dev サーバーを起動している場合
+### 記述ルール
 
-`playwright.config.ts` は `reuseExistingServer`（ローカル時）に対応しているため、
-`npm run dev` を別ターミナルで起動済みでも、そのサーバーを再利用します。
-
-別ホスト/ポートに当てたい場合は `E2E_BASE_URL` を指定します（この場合サーバーは自動起動しません）。
-
-```bash
-E2E_BASE_URL=http://localhost:3000 npm run test:e2e
-```
-
----
-
-## 結果の確認
-
-- 実行後、`playwright-report/` に HTML レポートが生成されます（`npm run test:e2e:report` で表示）。
-- 失敗時はスクリーンショットと、再試行時のトレースが `test-results/` に保存されます。
-- これらの成果物（`playwright-report/`・`test-results/`）は `.gitignore` 済みです。
-
----
-
-## テストの書き方（最小例）
-
-```ts
-import { expect, test } from "@playwright/test";
-
-test("ログイン画面が表示される", async ({ page }) => {
-  await page.goto("/login");
-  await expect(page.getByRole("heading", { name: "ログイン" })).toBeVisible();
-});
-```
-
-### 方針・コツ
-
-- **ロケータはアクセシビリティ優先**: `getByRole` / `getByLabel` を基本にし、CSS クラス依存を避ける。
-- **ヘッダーと本文の重複に注意**: 「ログイン」「新規登録」はヘッダーにも本文にも存在するため、本文を対象にしたい場合は `page.getByRole("main").getByRole("link", { name: "ログイン" })` のように領域で絞る。
-- **自動待機を活かす**: `expect(locator).toBeVisible()` などは自動で待つので、固定 `waitForTimeout` は使わない。
-- **baseURL を使う**: `page.goto("/login")` のように相対パスで書く（baseURL は config 側で解決）。
-
----
-
-## 認証後フロー（ヘッダー導線など）
-
-ログインが必要な E2E（`e2e/header-navigation.spec.ts` など）では、`.env.local` にテストユーザーを設定します。
-
-```env
-E2E_TEST_EMAIL=your-test-user@example.com
-E2E_TEST_PASSWORD=your-password
-```
-
-- ローカル Supabase で手動登録したユーザーを使う
-- 未設定の場合、ログイン後のテストは **skip** され、未ログインのテストのみ実行される
-- `playwright.config.ts` 起動時に `.env.local` を読み込む
-
-### 実行例
-
-```bash
-npm run test:e2e -- e2e/header-navigation.spec.ts
-```
-
-### 今後の拡張
-
-- `storageState` でセッションを再利用し、各テストのログイン時間を短縮
-- テストデータの投入・後始末（各テストの独立性を担保）
-
-導入する際は本ドキュメントと ADR を更新してください。
-
----
-
-## CI で実行する場合（任意）
-
-現状の CI（`.github/workflows/ci.yml`）は Lint と単体テストのみです。E2E を追加する場合の例:
-
-```yaml
-- name: Install Playwright browsers
-  run: npx playwright install --with-deps chromium
-
-- name: Run E2E tests
-  run: npm run test:e2e
-  env:
-    NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
-    NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
-```
-
-- ブラウザ取得に時間がかかるため、`actions/cache` でのキャッシュや公式 Docker イメージの利用を検討してください。
-- 認証後フローを含める場合は、テスト用の Supabase 資格情報を Secrets に登録します。
-
----
-
-## 関連ドキュメント
-
-- [ADR 004: E2E テストに Playwright を採用](../10_ADR/004_Playwright採用.md)
-- [GitHub Actions ワークフローの導入](../03_開発規約/GitHubActions.md)
-- [Playwright 公式ドキュメント](https://playwright.dev/)
+1. **利用者視点（アクセシビリティ基準）のロケーター指定**
+   - CSS クラス名や DOM 階層構造に依存せず、`getByRole`・`getByLabel`・`getByText` など利用者が認識する役割・ラベルで要素を特定する。ヘッダーと本文に同名要素がある場合は `getByRole("main")` 等のランドマークで領域を絞る。
+2. **固定時間スリープの禁止**
+   - `waitForTimeout` による固定秒数待機はフレーキー化の原因となるため使用せず、`expect(locator).toBeVisible()` や URL 待機などの自動リトライ待機を使用する。
+3. **環境とデータの独立性**
+   - データの作成・変更を伴うシナリオは手動確認用環境を汚染しないテスト環境で実行し、他のテストケースの実行順序に依存しない構成とする。
