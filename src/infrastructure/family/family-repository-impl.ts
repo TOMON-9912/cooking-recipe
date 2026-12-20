@@ -1,6 +1,9 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Family } from "@/domain/family/family";
-import type { CreateFamilyInput } from "@/domain/family/family-repository";
-import { createAuthedClient } from "@/infrastructure/supabase/server";
+import type {
+    CreateFamilyInput,
+    FamilyRepository,
+} from "@/domain/family/family-repository";
 
 type FamilyRow = {
     id: string;
@@ -16,32 +19,6 @@ const mapFamilyRow = (row: FamilyRow): Family => ({
     createdAt: new Date(row.created_at),
 });
 
-/**
- * ユーザーが所属する家族グループを取得する
- * @param userId ユーザー ID
- * @returns 所属家族。未所属の場合は null
- */
-export const findFamilyByUserId = async (userId: string): Promise<Family | null> => {
-    const { supabase } = await createAuthedClient();
-
-    const { data, error } = await supabase
-        .from("family_members")
-        .select("families(id, name, owner_id, created_at)")
-        .eq("user_id", userId)
-        .maybeSingle();
-
-    if (error) throw error;
-
-    const familyRow = data?.families as FamilyRow | null | undefined;
-    if (!familyRow) return null;
-
-    return mapFamilyRow(familyRow);
-};
-
-/**
- * PostgREST の失敗を家族作成の失敗コードへ揃える。
- * @param error クライアントが返した失敗
- */
 function throwMappedCreateFamilyError(error: {
     message: string;
     details?: string | null;
@@ -57,32 +34,52 @@ function throwMappedCreateFamilyError(error: {
 }
 
 /**
- * 家族グループを作成する
- * @param input 作成入力
- * @returns 作成された家族グループ
+ * Supabase を用いた FamilyRepository 実装を生成する。
+ * @param supabase 認証済み SupabaseClient
+ * @returns FamilyRepository 実装
  */
-export const createFamily = async (input: CreateFamilyInput): Promise<Family> => {
-    const { supabase } = await createAuthedClient();
+export function createSupabaseFamilyRepository(
+    supabase: SupabaseClient,
+): FamilyRepository {
+    return {
+        async findByUserId(userId: string): Promise<Family | null> {
+            const { data, error } = await supabase
+                .from("family_members")
+                .select("families(id, name, owner_id, created_at)")
+                .eq("user_id", userId)
+                .maybeSingle();
 
-    const { data: familyId, error } = await supabase.rpc("create_family", {
-        p_name: input.name,
-    });
+            if (error) throw error;
 
-    if (error) {
-        throwMappedCreateFamilyError(error);
-    }
-    if (typeof familyId !== "string") {
-        throw new Error("INSERT_FAILED");
-    }
+            const familyRow = data?.families as FamilyRow | null | undefined;
+            if (!familyRow) return null;
 
-    const { data, error: selectError } = await supabase
-        .from("families")
-        .select("id, name, owner_id, created_at")
-        .eq("id", familyId)
-        .single();
+            return mapFamilyRow(familyRow);
+        },
 
-    if (selectError) throw selectError;
-    if (!data) throw new Error("INSERT_FAILED");
+        async create(input: CreateFamilyInput): Promise<Family> {
+            const { data: familyId, error } = await supabase.rpc(
+                "create_family",
+                { p_name: input.name },
+            );
 
-    return mapFamilyRow(data);
-};
+            if (error) {
+                throwMappedCreateFamilyError(error);
+            }
+            if (typeof familyId !== "string") {
+                throw new Error("INSERT_FAILED");
+            }
+
+            const { data, error: selectError } = await supabase
+                .from("families")
+                .select("id, name, owner_id, created_at")
+                .eq("id", familyId)
+                .single();
+
+            if (selectError) throw selectError;
+            if (!data) throw new Error("INSERT_FAILED");
+
+            return mapFamilyRow(data as FamilyRow);
+        },
+    };
+}

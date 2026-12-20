@@ -1,9 +1,9 @@
+import { notFound } from "next/navigation";
 import { RecipeDetailView } from "@/presentation/features/recipe/components/RecipeDetailView";
-import { getRecipeById } from "@/infrastructure/recipe/recipe-read-repository-impl";
+import { createAuthedClient } from "@/infrastructure/supabase/server";
+import { createSupabaseRecipeReadRepository } from "@/infrastructure/recipe/recipe-read-repository-impl";
 import { getRecipeDetailUsecase } from "@/application/recipe/get-recipe-detail-usecase";
 import { getSignedImageUrl } from "@/infrastructure/storage/get-signed-image-url";
-import { createAuthedClient } from "@/infrastructure/supabase/server";
-import { notFound } from "next/navigation";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -11,18 +11,18 @@ type Props = {
 
 export async function RecipeDetailContainer({ params }: Props) {
   const { id } = await params;
+  const { supabase, user } = await createAuthedClient();
+  const recipeReadRepo = createSupabaseRecipeReadRepository(supabase);
 
   let recipe: Awaited<ReturnType<typeof getRecipeDetailUsecase>>;
   try {
-    recipe = await getRecipeDetailUsecase(id, { getRecipeById });
+    recipe = await getRecipeDetailUsecase(id, recipeReadRepo);
   } catch {
     notFound();
   }
 
-  const { user } = await createAuthedClient();
-
   const thumbnailUrl = recipe.thumbnailPath
-    ? await getSignedImageUrl(recipe.thumbnailPath)
+    ? await getSignedImageUrl(supabase, recipe.thumbnailPath)
     : undefined;
 
   return (

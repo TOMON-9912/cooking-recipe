@@ -12,6 +12,8 @@
 
 # testing
 /coverage
+supabase-test/supabase/.temp
+supabase-test/supabase/.branches
 
 # playwright (e2e)
 /test-results/

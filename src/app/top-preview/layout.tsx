@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { TopPreviewSwitcher } from "@/presentation/features/recipe/components/previews/TopPreviewSwitcher";
+import { TopPreviewSwitcher } from "@/presentation/features/recipe/components/previews/TopPreviewSwitcher.client";
 
 export const metadata: Metadata = {
   title: "TOP ヒーロー デザイン検証",

@@ -1,12 +1,9 @@
 import type { Recipe } from "@/domain/recipe/recipe";
-
-type GetRecipeDetailDeps = {
-  getRecipeById: (id: string) => Promise<Recipe>;
-};
+import type { RecipeReadRepository } from "@/domain/recipe/recipe-read-repository";
 
 export const getRecipeDetailUsecase = async (
   id: string,
-  deps: GetRecipeDetailDeps
+  recipeReadRepo: RecipeReadRepository,
 ): Promise<Recipe> => {
-  return deps.getRecipeById(id);
+  return recipeReadRepo.getRecipeById(id);
 };

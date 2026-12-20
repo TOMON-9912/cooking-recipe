@@ -1,16 +1,11 @@
 import type { Recipe } from "@/domain/recipe/recipe";
-import type { UpdateRecipeInput } from "@/domain/recipe/recipe-repository";
+import type { RecipeReadRepository } from "@/domain/recipe/recipe-read-repository";
+import type {
+  RecipeRepository,
+  UpdateRecipeInput,
+} from "@/domain/recipe/recipe-repository";
+import type { RecipeThumbnailStorage } from "@/domain/recipe/recipe-thumbnail-storage";
 import { validateRecipeContent } from "@/domain/recipe/recipe-input-validation";
-
-/**
- * レシピ更新ユースケースが依存する処理。
- * action 層で infrastructure の実装を渡す。
- */
-export type UpdateRecipeDeps = {
-  getRecipeById: (id: string) => Promise<Recipe>;
-  updateRecipeWithRelations: (input: UpdateRecipeInput) => Promise<Recipe>;
-  removeThumbnail: (path: string) => Promise<void>;
-};
 
 export type UpdateRecipeUsecaseInput = UpdateRecipeInput & {
   actorId: string;
@@ -18,23 +13,21 @@ export type UpdateRecipeUsecaseInput = UpdateRecipeInput & {
 
 /**
  * 作者本人のレシピを更新する。
- *
- * @param input 更新内容と操作者
- * @param deps 取得・更新・サムネイル削除
- * @returns 更新後のレシピ
  */
 export const updateRecipeUsecase = async (
   input: UpdateRecipeUsecaseInput,
-  deps: UpdateRecipeDeps,
+  recipeReadRepo: RecipeReadRepository,
+  recipeRepo: RecipeRepository,
+  thumbnailStorage: RecipeThumbnailStorage,
 ): Promise<Recipe> => {
   const { title } = validateRecipeContent(input);
 
-  const existing = await deps.getRecipeById(input.id);
+  const existing = await recipeReadRepo.getRecipeById(input.id);
   if (existing.authorId !== input.actorId) {
     throw new Error("RECIPE_UPDATE_FORBIDDEN");
   }
 
-  const recipe = await deps.updateRecipeWithRelations({
+  const recipe = await recipeRepo.updateWithRelations({
     id: input.id,
     title,
     description: input.description,
@@ -47,34 +40,16 @@ export const updateRecipeUsecase = async (
     categories: input.categories,
   });
 
-  await removeReplacedThumbnail(existing.thumbnailPath, recipe.thumbnailPath, deps);
+  if (existing.thumbnailPath && existing.thumbnailPath !== recipe.thumbnailPath) {
+    try {
+      await thumbnailStorage.remove(existing.thumbnailPath);
+    } catch (error) {
+      console.error("failed to remove replaced thumbnail", {
+        path: existing.thumbnailPath,
+        error,
+      });
+    }
+  }
 
   return recipe;
-};
-
-/**
- * 差し替え・削除で参照されなくなったサムネイルを消す。
- * 消せなくても更新自体は成功しているため、失敗は握ってログに残す。
- *
- * @param previousPath 更新前のパス
- * @param currentPath 更新後のパス
- * @param deps サムネイル削除を持つ依存
- */
-const removeReplacedThumbnail = async (
-  previousPath: string | undefined,
-  currentPath: string | undefined,
-  deps: UpdateRecipeDeps,
-): Promise<void> => {
-  if (!previousPath || previousPath === currentPath) {
-    return;
-  }
-
-  try {
-    await deps.removeThumbnail(previousPath);
-  } catch (error) {
-    console.error("failed to remove replaced thumbnail", {
-      path: previousPath,
-      error,
-    });
-  }
 };

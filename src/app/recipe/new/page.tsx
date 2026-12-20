@@ -1,4 +1,4 @@
-import { RecipeForm } from "@/presentation/features/recipe/components/RecipeForm";
+import { RecipeForm } from "@/presentation/features/recipe/components/RecipeForm.client";
 
 export default function Page() {
     return (

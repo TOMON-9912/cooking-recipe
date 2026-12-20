@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Search } from "lucide-react";
-import { ToastFromSearchParams } from "@/presentation/shared/components/layout/ToastFromSearchParams";
+import { ToastFromSearchParams } from "@/presentation/shared/components/layout/ToastFromSearchParams.client";
 import type { RecipeSummaryWithFavorite } from "@/domain/shared/types/recipe";
 
 const NOTICES = [

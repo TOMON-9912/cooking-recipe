@@ -1,12 +1,9 @@
 import Link from "next/link";
 import { createAuthedClient } from "@/infrastructure/supabase/server";
-import { findFamilyByUserId } from "@/infrastructure/family/family-repository-impl";
-import {
-    isPermanentUser,
-    listMyFamilyInvites,
-} from "@/infrastructure/family/family-invite-repository-impl";
+import { createSupabaseFamilyRepository } from "@/infrastructure/family/family-repository-impl";
+import { createSupabaseFamilyInviteRepository } from "@/infrastructure/family/family-invite-repository-impl";
 import { listMyFamilyInvitesUsecase } from "@/application/family/list-my-family-invites-usecase";
-import { JoinFamilyForm } from "@/presentation/features/family/components/JoinFamilyForm";
+import { JoinFamilyForm } from "@/presentation/features/family/components/JoinFamilyForm.client";
 
 type Props = {
     searchParams: Promise<{ invite?: string }>;
@@ -31,14 +28,14 @@ function formatExpiresAt(date: Date): string {
  */
 export async function FamilyJoinContainer({ searchParams }: Props) {
     const { invite } = await searchParams;
-    const permanent = await isPermanentUser();
-    const { user } = await createAuthedClient();
-    const family = permanent ? await findFamilyByUserId(user.id) : null;
+    const { supabase, user } = await createAuthedClient();
+    const familyRepo = createSupabaseFamilyRepository(supabase);
+    const inviteRepo = createSupabaseFamilyInviteRepository(supabase, user.id);
+
+    const permanent = await inviteRepo.isPermanentUser();
+    const family = permanent ? await familyRepo.findByUserId(user.id) : null;
     const invites = permanent
-        ? await listMyFamilyInvitesUsecase({
-              isPermanentUser,
-              listMyFamilyInvites,
-          })
+        ? await listMyFamilyInvitesUsecase(inviteRepo)
         : [];
 
     return (

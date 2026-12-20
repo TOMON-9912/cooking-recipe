@@ -1,25 +1,17 @@
-import type { LoginInput, User } from "@/domain/auth/auth-repository";
+import type { AuthRepository, LoginInput } from "@/domain/auth/auth-repository";
 import type { LoginResult } from "@/domain/shared/types/auth";
 import { isPasswordNotEmpty, isValidEmail } from "@/domain/shared/validation";
 import { ERROR_MESSAGES } from "@/domain/shared/constants/error-messages";
 
 /**
- * ログインユースケースが依存する処理。
- * action 層で infrastructure の実装を渡す。
- */
-export type LoginDeps = {
-    login: (input: LoginInput) => Promise<User>;
-};
-
-/**
  * 入力を検証したうえでログインする
  * @param input メールアドレスとパスワード
- * @param deps 依存するリポジトリ操作
+ * @param authRepo 認証リポジトリ
  * @returns 成功時はユーザー情報、失敗時はエラーメッセージ
  */
 export const loginUsecase = async (
     input: LoginInput,
-    deps: LoginDeps,
+    authRepo: AuthRepository,
 ): Promise<LoginResult> => {
     if (!isValidEmail(input.email)) {
         return {
@@ -35,6 +27,6 @@ export const loginUsecase = async (
         };
     }
 
-    const user = await deps.login(input);
+    const user = await authRepo.login(input);
     return { success: true, user };
 };

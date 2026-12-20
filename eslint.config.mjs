@@ -31,6 +31,12 @@ const nextRuntime = {
   message: "この層は Next.js に依存できません",
 };
 
+/** Supabase SDK。domain / application への漏れ出しを禁止する */
+const supabaseRuntime = {
+  group: ["@supabase", "@supabase/*"],
+  message: "この層は @supabase/* に依存できません",
+};
+
 const FEATURES = ["auth", "family", "landing", "profile", "recipe"];
 
 const otherFeatureGroups = (selfFeature) =>
@@ -49,16 +55,19 @@ const FORBIDDEN = {
     pathGroup("@/application", "domain は application に依存できません"),
     pathGroup("@/infrastructure", "domain は infrastructure に依存できません"),
     nextRuntime,
+    supabaseRuntime,
   ],
   application: [
     pathGroup("@/app", "application は app に依存できません"),
     pathGroup("@/presentation", "application は presentation に依存できません"),
-    pathGroup("@/infrastructure", "application は infrastructure に依存できません。実装は deps で受け取ってください"),
+    pathGroup("@/infrastructure", "application は infrastructure に依存できません。domain の Repository 契約を受け取ってください"),
     nextRuntime,
+    supabaseRuntime,
   ],
   infrastructure: [
     pathGroup("@/app", "infrastructure は app に依存できません"),
     pathGroup("@/presentation", "infrastructure は presentation に依存できません"),
+    pathGroup("@/application", "infrastructure は application に依存できません。domain の Repository 契約を実装してください"),
     nextRuntime,
   ],
   presentationShared: [
@@ -110,11 +119,25 @@ const eslintConfig = defineConfig([
       "no-restricted-imports": restrictedImportRule(FORBIDDEN.domain, "error"),
     },
   },
-  // ---------- application: 複数段の操作だけ。infrastructure は deps
+  // ---------- application: 複数段の操作だけ。infrastructure と @supabase/* は禁止
   {
     files: layer("src/application/**"),
     rules: {
       "no-restricted-imports": restrictedImportRule(FORBIDDEN.application, "error"),
+    },
+  },
+  // 実 DB 統合テスト（*.db.test.ts）だけは Composition Root として実 Repository を組み立てるため infrastructure を許可
+  {
+    files: ["src/application/**/*.db.test.ts"],
+    rules: {
+      "no-restricted-imports": restrictedImportRule(
+        [
+          pathGroup("@/app", "application は app に依存できません"),
+          pathGroup("@/presentation", "application は presentation に依存できません"),
+          nextRuntime,
+        ],
+        "error",
+      ),
     },
   },
   // ---------- infrastructure: domain と application の deps 型のみ
@@ -136,6 +159,7 @@ const eslintConfig = defineConfig([
         [
           pathGroup("@/app", "infrastructure は app に依存できません"),
           pathGroup("@/presentation", "infrastructure は presentation に依存できません"),
+          pathGroup("@/application", "infrastructure は application に依存できません。domain の Repository 契約を実装してください"),
         ],
         "error",
       ),

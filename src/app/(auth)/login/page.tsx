@@ -1,4 +1,4 @@
-import { LoginForm } from "@/presentation/features/auth/components/login-form";
+import { LoginForm } from "@/presentation/features/auth/components/login-form.client";
 import { ERROR_MESSAGES } from "@/domain/shared/constants/error-messages";
 
 type Props = {

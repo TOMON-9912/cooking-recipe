@@ -1,5 +1,7 @@
 import type { Family } from "@/domain/family/family";
 import type { FamilyMember } from "@/domain/family/family-member";
+import type { FamilyRepository } from "@/domain/family/family-repository";
+import type { FamilyMemberRepository } from "@/domain/family/family-member-repository";
 
 /** 所属家族とメンバー一覧の表示用データ */
 export type FamilyOverview = {
@@ -8,31 +10,24 @@ export type FamilyOverview = {
 };
 
 /**
- * 家族グループ表示ユースケースが依存する処理。
- * app 層で infrastructure の実装を渡す。
- */
-export type GetFamilyOverviewDeps = {
-    findFamilyByUserId: (userId: string) => Promise<Family | null>;
-    findFamilyMembersByFamilyId: (familyId: string) => Promise<FamilyMember[]>;
-};
-
-/**
  * ユーザーの所属家族とメンバー一覧を取得する
  * @param userId ユーザー ID
- * @param deps 依存するリポジトリ操作
+ * @param familyRepo 家族リポジトリ
+ * @param memberRepo 家族メンバーリポジトリ
  * @returns 家族概要。未所属の場合は family が null
  */
 export const getFamilyOverviewUsecase = async (
     userId: string,
-    deps: GetFamilyOverviewDeps,
+    familyRepo: FamilyRepository,
+    memberRepo: FamilyMemberRepository,
 ): Promise<FamilyOverview> => {
-    const family = await deps.findFamilyByUserId(userId);
+    const family = await familyRepo.findByUserId(userId);
 
     if (family === null) {
         return { family: null, members: [] };
     }
 
-    const members = await deps.findFamilyMembersByFamilyId(family.id);
+    const members = await memberRepo.findByFamilyId(family.id);
 
     return { family, members };
 };

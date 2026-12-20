@@ -2,11 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { familyInviteMessage } from "@/presentation/features/family/messages";
-import {
-    cancelFamilyInvite,
-    isOwnerOfFamily,
-    isPermanentUser,
-} from "@/infrastructure/family/family-invite-repository-impl";
+import { createAuthedClient } from "@/infrastructure/supabase/server";
+import { createSupabaseFamilyInviteRepository } from "@/infrastructure/family/family-invite-repository-impl";
 import { cancelFamilyInviteUsecase } from "@/application/family/cancel-family-invite-usecase";
 import { isRedirectError } from "@/presentation/shared/utils/redirect";
 
@@ -16,9 +13,6 @@ export type CancelFamilyInviteResult =
 
 /**
  * オーナーが未使用の招待を取り消す。
- * @param _prevState 直前の結果
- * @param formData 家族と招待
- * @returns 成功、または画面に出す失敗
  */
 export async function cancelFamilyInviteAction(
     _prevState: CancelFamilyInviteResult | null,
@@ -28,14 +22,10 @@ export async function cancelFamilyInviteAction(
     const inviteId = String(formData.get("inviteId") ?? "");
 
     try {
-        await cancelFamilyInviteUsecase(
-            { familyId, inviteId },
-            {
-                isPermanentUser,
-                isOwnerOfFamily,
-                cancelFamilyInvite,
-            },
-        );
+        const { supabase, user } = await createAuthedClient();
+        const inviteRepo = createSupabaseFamilyInviteRepository(supabase, user.id);
+
+        await cancelFamilyInviteUsecase({ familyId, inviteId }, inviteRepo);
         revalidatePath("/family");
         return { success: true };
     } catch (error) {

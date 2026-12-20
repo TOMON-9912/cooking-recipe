@@ -1,4 +1,4 @@
-import type { SignupInput, User } from "@/domain/auth/auth-repository";
+import type { AuthRepository, SignupInput } from "@/domain/auth/auth-repository";
 import type { SignupResult } from "@/domain/shared/types/auth";
 import { isValidEmail, isValidPasswordLength } from "@/domain/shared/validation";
 import { ERROR_MESSAGES } from "@/domain/shared/constants/error-messages";
@@ -7,22 +7,14 @@ import { ERROR_MESSAGES } from "@/domain/shared/constants/error-messages";
 const PASSWORD_MIN_LENGTH = 8;
 
 /**
- * ユーザー登録ユースケースが依存する処理。
- * action 層で infrastructure の実装を渡す。
- */
-export type SignupDeps = {
-    signup: (input: SignupInput) => Promise<User>;
-};
-
-/**
  * 入力を検証したうえでユーザーを登録する
  * @param input メールアドレスとパスワード
- * @param deps 依存するリポジトリ操作
+ * @param authRepo 認証リポジトリ
  * @returns 成功時はユーザー情報、失敗時はエラーメッセージ
  */
 export const signupUsecase = async (
     input: SignupInput,
-    deps: SignupDeps,
+    authRepo: AuthRepository,
 ): Promise<SignupResult> => {
     if (!isValidEmail(input.email)) {
         return {
@@ -38,6 +30,6 @@ export const signupUsecase = async (
         };
     }
 
-    const user = await deps.signup(input);
+    const user = await authRepo.signup(input);
     return { success: true, user };
 };
